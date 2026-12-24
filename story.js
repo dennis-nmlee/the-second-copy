@@ -56,15 +56,15 @@ const SCENES = (() => {
     ),
     scene(
       ['Ren calls from inside a lift. Every few seconds he asks if you’re still there.','徐任从电梯里打来电话。每隔几秒就问一句：“还在吗？”'],
-      ['His maintenance round passed a clinic just as it opened. He chose it for convenience.','那天他巡检经过一家刚开门的诊所，图近，就在那儿看了。'],
+      ['“There’s a clinic on my maintenance round. Going there saved me twenty minutes.”','“巡检路上就有家诊所。就近看了，省了二十分钟。”'],
       ['The network desk sends the opening records for both clinics on his plan.','定点服务台调来他那份计划里两家诊所的营业记录。'],
-      ['“Right. I saved twenty minutes.” A ding. “You still there?”','“行，省了二十分钟。”叮的一声。“还在吗？”'],
+      ['“Right. Worth it.” A ding. “You still there?”','“行。那也值。”叮的一声。“还在吗？”'],
       ['Ada checks both opening logs. The lift makes another trip while Ren waits.','纪安重核两份营业记录。徐任等的工夫，电梯又跑了一个来回。'],
       ['Ada reads him the outside rate. “I’ll write that inside the cover,” he says.','纪安念出非定点比例。“我把它记封皮里面。”']
     ),
     scene(
       ['At four in the afternoon Yan opens her breakfast. Three missed calls, all while she slept after cleaning the store overnight.','下午四点，罗燕打开早饭。三个未接来电，全在她做完夜班保洁补觉的时候。'],
-      ['“Try me after four. Please don’t ask me to bring the same thing twice.”','“过了四点再打。别又叫我把交过的东西交一遍。”'],
+      ['“Call after four. I took a morning off to bring that in. Please don’t make me do it twice.”','“过了四点再打吧。上回交这张纸就请了半天假。别又让我跑一趟。”'],
       ['Her appeal includes yellow receipt W-184. It lists referral R-6. The image slot where the referral should be is empty.','申诉里附着黄联 W-184，上面列有转诊单 R-6。该放转诊单影像的地方却是空的。'],
       ['“So you’ll ask your own people first?” You tell her who will check and take down her number again, this time with an hour beside it.','“那你们先找自己人问？”你告诉她由谁核查，再记了一遍号码，这次旁边多了个时间。'],
       ['Ada stops the draft and asks records to trace the attachment. Yan puts her chopsticks down until she hears the appeal is still open.','纪安拦下草稿，请档案组追查附件。听到申诉还在办，罗燕才重新拿起筷子。'],
@@ -116,11 +116,11 @@ const SCENES = (() => {
     // 13–16 · One hundred per cent
     scene(
       ['Your invitation to celebrate a successful migration doubles as a cake voucher. On the other side of the frosted glass, someone is counting forks.','庆祝系统迁移成功的请柬还兼作蛋糕券。磨砂玻璃另一边，有人在数叉子。'],
-      ['Jun calls from the stockroom. An extra night on the ward left his family with two bags packed for the same journey home.','苏俊从库房打来电话。多住了一晚，家里人为了接他出院，前后收拾了两回行李。'],
+      ['Jun calls from the stockroom. “That extra night in December? Ask my wife. She still talks about the chair.”','苏俊从库房打来电话。“十二月多住的那晚？问我爱人吧。那把椅子她到现在还念叨。”'],
       ['His receipt tells you the price of that night. “Do you need me to tell you what happened?”','收据上印着那晚的价钱。“要我把那晚的事讲一遍吗？”'],
       ['“We’ll ask the ward for the note. You can get back to work.” Jun puts the phone back on the loading desk.','“我们找病区调记录。您先忙吧。”苏俊把电话放回收货台。'],
       ['Ada catches the missing review. Jun has to take a second call over the noise of a pallet truck.','纪安发现还缺一次评估。苏俊只好在搬运车的噪声里再接一次电话。'],
-      ['Ada requests the note. “So I can put these bags away?” Jun asks again. You confirm the hospital will handle it.','纪安调取记录。“那我能把包收起来了？”苏俊又问了一次。你确认由医院接手。'],
+      ['Ada requests the note. Jun has dialled half his wife’s number when you tell him the hospital will handle it.','纪安调取记录。苏俊拨爱人的号码拨到一半，听你说医院会办，就把电话放下了。'],
       ['Ada taps Thursday’s “211 of 211 complete”. The report starts from linked files. Of Monday’s 228 packets, any without a link could never appear in its total.','纪安点了点星期四报表上的“211 份中完成 211 份”。报表从已关联的记录起算。星期一收到的 228 份里，没关联的根本进不了分母。']
     ),
     scene(
@@ -158,7 +158,7 @@ const SCENES = (() => {
       ['“I’ll put the smaller number on the outside. Less to hope for.” He grins.','“小数朝外吧。省得盼太多。”他咧嘴一笑。'],
       ['Ada sets the first insurer’s transfer beside the bill. Ren turns the sleeve over a third time.','纪安把首家转账单摆到账单边上。徐任第三次翻过透明袋。'],
       ['Ada finds the remaining expense. Ren borrows a marker to write the difference on the sleeve.','纪安核出余下的费用。徐任借了支笔，把差额写在透明袋上。'],
-      ['Shu comes up with the authorised duplicate contents manifest. “The other signature you were all waiting for.” The depot signed for sealed C17. The manifest lists 17 numbered packets routed to an exception tray. Their scans sat in an unassigned queue. Her team stops packing.','温舒按授权带来留存的内容清单副本。“喏，你们嫌耽误事的那个签名。”接收站签收了封箱的 C17。清单列出 17 份有编号的材料，另转异常件托盘。扫描件全留在未分配队列里。她那组人放下了打包的纸箱。']
+      ['Shu brings the authorised duplicate manifest for 4 January. “They sighed last Monday too.” Two signatures. The depot took C17, seal 405 intact. All 17 packets on the list went to the exception tray. The routing log puts their scans in the unassigned queue. Her team stops packing.','温舒按授权带来 1 月 4 日留存的内容清单副本。“上个星期一，他们也叹气。”两个签名都在。接收站签收 C17，封签 405 完好。清单上 17 份材料全进了异常件托盘。分拣日志显示，扫描件留在未分配队列。她那组人放下了打包的纸箱。']
     ),
     scene(
       ['Dong sends a voice note. A milk steamer shrieks through the first attempt.','余冬发来一段语音，头一遍全是蒸汽打奶的尖啸。'],
@@ -172,7 +172,7 @@ const SCENES = (() => {
     scene(
       ['Jun’s name comes back in the tray from the independent necessity reviewer.','独立必要性评估员送回的文件盘里，又见到苏俊的名字。'],
       ['The missing ward note is attached. Beneath it the hospital has separated a charge for a guest.','缺的病区记录附在上面。下方，医院把陪护费用单列了出来。'],
-      ['“My wife sat in that chair all night. She says they should pay her.”','“我爱人在那把椅子上坐了一夜。她说，该给她发钱才是。”'],
+      ['“Remember that chair? My wife sat in it all night. She says they should pay her.”','“还记得那把椅子吗？我爱人坐了一夜。她说，该给她发钱才是。”'],
       ['Jun laughs at the sound of his own joke coming back through the speaker. You can close the request you opened yesterday.','听筒里传回自己那句玩笑，苏俊先笑出了声。昨天的补件单，今天可以销了。'],
       ['Ada separates the guest charge. Jun asks you to read the two lines again, slowly.','纪安分出陪护费。苏俊请你把两行再念一遍，慢一点。'],
       ['Ada cancels the second assessment request. Jun puts his coat back on and gets home in time for dinner.','纪安取消重复评估。苏俊穿回外套，赶得上回家吃饭。']
@@ -226,8 +226,8 @@ const SCENES = (() => {
     scene(
       ['After four, as promised. Yan picks up on the third ring. In the background someone is fitting a bin liner with a snap.','按约定，过了四点才打。响到第三声，罗燕接了。那头有人啪地一下抖开垃圾袋。'],
       ['Records matched R-6 inside C17 to W-184. The issuing clinic authenticated the original referral dated 15 December.','档案组将 C17 里的 R-6 与 W-184 核上。开具诊所核实了日期为 12 月 15 日的转诊单原件。'],
-      ['The visit was on the 17th. “Just a minute,” Yan says. “Let me get my pen.”','就诊是 17 日。“等我一下，”罗燕说，“我拿支笔。”'],
-      ['You wait for a thank-you. “So I can stay on the rota tomorrow?” You say yes. One stroke of her pen crosses out a leave request.','你以为会听到一声谢谢。“那我明早不用请假了？”你说，不用。她提笔，在请假单上划了一道。'],
+      ['The visit was on the 17th. “Hang on. I’ve got my leave form here somewhere.”','就诊是 17 日。“等我一下。请假单就搁这儿了。”'],
+      ['You almost say “You’re welcome.” Yan asks, “So I can stay on the rota tomorrow?” “Yes,” Ada says. One stroke through the leave request.','你差点把“不客气”说出了口。罗燕问：“那我明早不用请假了？”“不用。”纪安说。罗燕在请假单上划了一道。'],
       ['Ada checks the timely delivery against the appeal clause. You call back before Yan hands in her leave request. “So I can work tomorrow?” Yes. She strikes it out.','纪安对照申诉条款核准按时交件。你赶在罗燕交请假单前回了电话。“那我明早不用请假了？”不用。她一笔划掉了它。'],
       ['Ada cancels the request for a fresh referral. “We have the original.” Yan asks, “So I can stay on the rota tomorrow?” You say yes. She crosses out the leave form.','纪安取消重开转诊单的要求。“原件就在这儿。”罗燕问：“那我明早不用请假了？”你说，不用。她划掉了请假单。'],
       ['You file a scan of the yellow copy beside the referral. At the other end of the line, the pen clicks shut.','你把黄联扫描件和转诊单并排归入申诉卷。电话那头，笔尖咔哒一声收了回去。']
@@ -343,14 +343,14 @@ const BRIDGES = [
   {
     file:13,
     recap:[
-      ['Jun’s ward received your precise request in time for the evening records round.','苏俊所在病区收到你写明的调阅要求，正赶上晚间取档。'],
-      ['Ada’s amended request missed the first collection. The ward adds it to the evening records round.','纪安改好的申请错过了头一趟取档。病区把它补进晚间那一趟。']
+      ['Your request for Jun’s stay note is first in the envelope for tonight’s hospital courier.','今晚发往医院的专递信封里，头一份就是你调阅苏俊延住记录的申请。'],
+      ['The hospital courier holds the lift while Ada seals Jun’s corrected request in a fresh envelope.','去医院的专递员按住电梯开门键，等纪安把苏俊更正后的调阅申请装进新信封。']
     ],
     close:['The last slice of cake sits on a paper plate. Shu phones from the room below. “Do you still need that second signature?”','最后一块蛋糕搁在纸碟里。温舒从楼下打来电话。“那个签名，你们还要不要？”'],
     callbacks:[
       ['With Jun’s permission, his family gets a clear update. The ward will send the note directly.','经苏俊同意，家属收到确切消息。病区会直接发送记录。'],
-      ['Your revised form names the missing stay note. The ward no longer has to guess which page to copy.','修改后的表格点明缺的是哪份住院记录。病区不用再猜该复印哪页。'],
-      ['Your partner gets Jun’s request to ward records just before the collection cart leaves.','同事把苏俊的调阅单送到病区档案室，刚好赶上取件车。']
+      ['The ward clerk reads your revised form and turns straight to the extension note. “Usually I have to ring back.”','病区档案员看了改过的表格，一下就翻到延住记录。“平常都得再打个电话问。”'],
+      ['Your partner tracks Jun’s envelope to the hospital mailroom and gets it to ward records on the first morning round.','同事追到医院收发室，让苏俊的调阅单赶上了早班第一趟，送到病区档案室。']
     ]
   },
   {
@@ -403,7 +403,7 @@ const ENDS = [
   {
     title:['Seventeen','第十七份'],
     clue:['Build a paper trail and make careful integrity calls.','理清凭证来路，审慎处理异常。'],
-    text:['The completion certificate is withdrawn. Sun keeps the old workflow available for an independent lookback. You leave the store desk for a temporary assignment tracing earlier batches. At another branch a records worker puts down a carton with the same exception label. “Can you find a second copy?” you ask. She calls up a scan a member supplied on appeal. “Which month?” The January count is settled. Nobody has counted the months yet.','完成证明被撤回。孙主任保留旧流程，供独立回查使用。你离开商场柜台，临时调去追溯更早的批次。另一家分店的档案员放下一箱材料，贴着同样的异常标签。“能找到第二联吗？”你问。她调出会员申诉时提交的黄联扫描件。“要几月份的？”一月的数对清了。还没人数过要查几个月。']
+    text:['The completion certificate is withdrawn. Sun keeps the old workflow available for an independent lookback. The temporary desk closes. You take a short assignment tracing earlier batches. At another branch a records worker sets down a carton with the same exception label. “Can you find a second copy?” you ask. “Which month?” She brings up an index of scans members supplied on appeal. You can account for 4 January. Nobody has counted the months yet.','完成证明被撤回。孙主任保留旧流程，供独立回查使用。临时柜台撤了，你暂时调去追溯更早的批次。另一家分店的档案员放下一箱材料，贴着同样的异常标签。“能找到第二联吗？”你问。“要几月份的？”她调出一份索引，列的全是会员申诉时提交的黄联扫描件。1 月 4 日这一天的数对清了。还得往前查几个月，谁也说不准。']
   },
   {
     title:['After Six','六点以后'],
@@ -418,7 +418,7 @@ const ENDS = [
   {
     title:['A Second Chair','第二把椅子'],
     clue:['Invest in the team and work in pairs.','多给团队添工具，常安排双人复核。'],
-    text:['Sun retires the old queue once both teams sign for every open item. Your temporary desk closes. The central unit gives your team a permanent second seat for independent review. Shu teaches both shifts her countersignature procedure. On your first day off, a member asks when a packet arrived. “Can you match her second copy to our white one?” your colleague asks records. A drawer opens, two dates agree and your phone stays on the kitchen table, quiet all afternoon.','两组逐项签妥未结清单后，孙主任停用旧队列。临时柜台撤了。中央组给你们固定增设一个独立复核席。温舒把双签交接教给两个班。你休假的第一天，有会员来问一份材料哪天交的。“能用她的第二联跟我们的白联对一下吗？”同事问档案组。抽屉拉开，两个日期一致。你的手机放在厨房桌上，安静了整个下午。']
+    text:['Sun retires the old queue once both teams sign for every open item. Your temporary desk closes. You lead a claims desk at the central unit, this time with a permanent seat for an independent second examiner. Shu teaches both shifts her countersignature procedure. On your first day off, a member asks when a packet arrived. “Can you match her second copy to our white one?” your colleague asks records. A drawer opens, two dates agree and your phone stays on the kitchen table, quiet all afternoon.','两组逐项签妥未结清单后，孙主任停用旧队列。临时柜台撤了。你调到中央组带班，身边固定多了一个独立复核席。温舒把双签交接教给两个班。你休假的第一天，有会员来问一份材料哪天交的。“能用她的第二联跟我们的白联对一下吗？”同事问档案组。抽屉拉开，两个日期一致。你的手机放在厨房桌上，安静了整个下午。']
   },
   {
     title:['Forwarding Address','转交地址'],

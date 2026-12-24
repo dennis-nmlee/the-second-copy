@@ -1,5 +1,7 @@
 # The Second Copy | 第二联
 
+**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [20 playtest repairs · 复测修复记录](docs/playtest.md)
+
 [Controls and rules · 操作与规则](docs/controls.md) · [Test results · 测试记录](docs/QA.md) · [Illustration inventory · 插画索引](docs/illustrations.tsv)
 
 ![Mei at the counter · 柜台前的乔梅](art/title.webp)

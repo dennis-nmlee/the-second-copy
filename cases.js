@@ -297,8 +297,8 @@ const CASES = [
       "街对面的诊所"
     ],
     "facts": [
-      "A routine visit at an outside clinic cost $150. Both clinics contracted under this district benefit were accessible at the time.",
-      "本次在网外诊所常规就诊，费用 $150。就诊时，本区这项保障下的两家签约诊所都能接诊。"
+      "Ren chose Elm Clinic outside his plan at 10:00. The $150 visit was routine. Both contracted clinics in his district were taking patients then.",
+      "徐任上午 10 时在网外的榆树诊所常规就诊，收费 $150。当时区内两家签约诊所都能接诊。"
     ],
     "rule": [
       "Outside care pays 60%. With confirmed lack of network access, pay 100% up to $175.",
@@ -353,30 +353,30 @@ const CASES = [
       "申诉中的附件"
     ],
     "facts": [
-      "Open appeal. Planned specialist visit $140. The note mentions a referral. Counter receipt W-184 lists referral R-6, accepted 4 Jan before the 6 Jan deadline. The copy cannot be found. Closure notice 7 Jan, challenged 8 Jan.",
-      "申诉在审。预约专科就诊 $140，病历提及转诊。指定柜台回执 W-184 列明转诊单 R-6，1 月 4 日已收，早于 6 日截止日。原件暂未找到。7 日发出程序结案通知，8 日收到申诉。"
+      "Open appeal. A note for the planned $140 specialist visit mentions a referral. Counter receipt W-184 lists R-6, accepted 4 Jan, due 6 Jan. No image found. Closure notice 7 Jan, challenged 8 Jan.",
+      "申诉在审。$140 的预约专科就诊记录提及转诊。指定柜台回执 W-184 列明 1 月 4 日收转诊单 R-6，截止日为 6 日。影像未查到。7 日发出结案通知，8 日收到申诉。"
     ],
     "rule": [
-      "Keep the appeal open. A counter stamp proves delivery of listed items. Verify a dated referral issued before the visit through an authorised source. Trace any prior submission.",
-      "申诉期间保留案件。指定柜台印章证明所列材料已交。须向获授权的来源核验就诊前签发的转诊单，查找已交材料。"
+      "A counter stamp proves delivery. Trace the submission and verify a pre-visit referral with an authorised source. Keep the appeal open.",
+      "收件章证明交件。申诉时须追查已交材料，向获授权的来源核实转诊单在就诊前签发。核验期间保留申诉。"
     ],
     "choices": [
       [
-        "Trace the packet, seek a verified copy and keep appeal open",
-        "追查原件并向授权方核验副本，保留申诉"
+        "Trace R-6. Verify with issuer. Keep appeal open.",
+        "保留申诉，追查 R-6 并向签发方核实"
       ],
       [
-        "Pay $140",
-        "赔付 $140"
+        "Accept the stamp as proof of referral. Pay $140.",
+        "凭收件章认定转诊有效，赔付 $140"
       ],
       [
-        "Ask Yan to start a new claim",
-        "要求罗燕重新申请"
+        "Ask Yan to file again with a fresh referral copy.",
+        "请罗燕另交转诊单副本，重新申请"
       ]
     ],
     "hint": [
-      "A reference to a document is different from the document itself.",
-      "记录中提到转诊，是否等于已提交转诊单？"
+      "The stamp dates delivery. Who can confirm the issue date?",
+      "柜台能证明收过什么。谁能证实单据何时签发？"
     ],
     "why": [
       "The receipt settles timely delivery. Records must trace R-6 and obtain the dated copy for verification. The appeal stays open without a new application.",
@@ -467,30 +467,30 @@ const CASES = [
       "更早的信封"
     ],
     "facts": [
-      "This separate routine visit and hand-in both fell on 30 Dec, policy day 30. Routine cover began on 31 Dec, day 31. Both the received and index fields show 4 Jan (day 35).",
-      "另一次常规就诊，12 月 30 日就诊并交件，均为保单第 30 天。常规保障从 12 月 31 日即第 31 天起生效。系统收件栏和索引栏都显示 1 月 4 日（第 35 天）。"
+      "Routine visit and hand-in on 30 Dec, day 30. Both system fields show the index date, 4 Jan (day 35). The counter stamp says 30 Dec.",
+      "常规就诊和交件均在 12 月 30 日，即保单第 30 天。系统收件栏和索引栏都显示 1 月 4 日（第 35 天）。柜台章为 12 月 30 日。"
     ],
     "rule": [
-      "Correct receipt to the counter stamp. Use service date for the waiting period. Give reasons and appeal rights for any exclusion.",
-      "按柜台收件章更正收件日。等待期以就诊日为准。如不在保障期内，应说明理由并告知申诉途径。"
+      "Correct receipt to the counter stamp. Routine cover starts with care on 31 Dec (day 31). Give reasons and appeal rights for any exclusion.",
+      "按柜台章更正收件日。常规保障从 12 月 31 日（第 31 天）起按就诊日计算。拒赔须说明理由并告知申诉途径。"
     ],
     "choices": [
       [
-        "Correct receipt, decline with reasons and appeal rights",
+        "Correct receipt. Explain refusal and appeal rights.",
         "更正收件日，说明拒赔原因及申诉途径"
       ],
       [
-        "Use day 35 to pay",
-        "按第 35 天赔付"
+        "Correct receipt. Pay using day 35 as the coverage date.",
+        "更正收件日，按第 35 天判定在保障期内并赔付"
       ],
       [
-        "Ask for a fresh filing dated after the wait",
-        "要求用等待期满后的日期重新交件"
+        "Correct receipt. Wait for a new filing after day 31.",
+        "更正收件日，等待会员在第 31 天后重新提交"
       ]
     ],
     "hint": [
-      "Find the date the service happened, not the date the form arrived.",
-      "看服务发生日，而非申请送达日。"
+      "Which event must fall inside cover, the visit or the filing?",
+      "保障生效后才算数的是哪一天，就诊日还是交件日？"
     ],
     "why": [
       "Correct receipt to 30 Dec. Day 30 was one day too early for routine cover. Explain the exclusion in writing and preserve the right to appeal.",
@@ -1159,21 +1159,21 @@ const CASES = [
       "另一次就诊。同一诊所为八名会员开出的账单都显示发票编号 B8，时间戳也相同。初核无法解释。"
     ],
     "rule": [
-      "Send unresolved cross-member patterns to the integrity team. Keep individual claims open during review.",
-      "跨会员异常经初核仍无法解释时，交专项调查组复核。期间保留每份申请。"
+      "The integrity team investigates unresolved patterns across members. Each decision requires evidence specific to that member.",
+      "会员之间出现无法解释的共同异常，由专项核查组调查。个人结论须有该会员本人的证据。"
     ],
     "choices": [
       [
-        "Refer the pattern, keep all files open",
-        "转专项核查，八份申请均保留"
+        "Refer pattern. Keep all eight files open.",
+        "转交专项核查，八份申请分别待审"
       ],
       [
-        "Reject all eight claims",
-        "拒赔全部八份申请"
+        "Decline all eight bills as duplicate charges.",
+        "按重复收费处理，拒赔这八份申请"
       ],
       [
-        "Merge into one claim",
-        "合并为一份申请"
+        "Merge matching bills into one open file.",
+        "将同票号账单合为一份待审申请"
       ]
     ],
     "hint": [
@@ -1181,8 +1181,8 @@ const CASES = [
       "涉及八名不同的会员，也可能是统一开票出错。"
     ],
     "why": [
-      "The pattern needs investigation. It cannot establish fraud or erase eight separate members’ rights.",
-      "异常模式需要调查。仅凭这一点无法认定欺诈，也不能取消八名会员各自的权益。"
+      "Send the pattern to integrity. One repeated field pair proves neither duplicate visits nor misconduct. Keep each file open.",
+      "将共同异常转交专项核查。两个字段相同，无法认定重复就诊或违规。各份申请分别待审。"
     ],
     "paid": 0,
     "disposition": "pending",
@@ -1399,21 +1399,21 @@ const CASES = [
     ],
     "choices": [
       [
-        "Reopen and pay $140",
-        "重审并赔付 $140"
+        "Reopen on both records. Pay $140.",
+        "凭两份材料重开并赔付 $140"
       ],
       [
-        "Uphold the closure",
-        "维持结案"
+        "Use the index date. Uphold closure.",
+        "按录入日期维持逾期结案"
       ],
       [
-        "Require a new referral",
-        "要求重新开转诊单"
+        "Keep the appeal open for a new referral.",
+        "保留申诉，等新开转诊单"
       ]
     ],
     "hint": [
-      "Separate the date of issue from the date of upload.",
-      "区分签发日期和上传日期。"
+      "Which date proves the referral preceded care? Which stamp proves it arrived by 6 Jan? Indexing answers neither.",
+      "看哪个日期能确认先转诊后就诊？哪个章能证明 1 月 6 日之前或当天已交件？录入日无法回答这两个问题。"
     ],
     "why": [
       "W-184 proves delivery by the deadline. R-6 proves the referral existed two days before care. Only together do they settle both questions. Reopen and pay $140.",
@@ -1430,12 +1430,12 @@ const CASES = [
     ],
     "errors": [
       [
-        "The 7 Jan notice missed a timely delivery on 4 Jan.",
-        "1 月 7 日的通知漏看了 4 日按时提交的材料。"
+        "The 18 Jan index records when R-6 became searchable. The counter accepted it on 4 Jan, before the 6 Jan deadline.",
+        "1 月 18 日录入只说明那天才查得到 R-6。柜台 4 日已收，早于 6 日截止日。"
       ],
       [
-        "A new referral could not establish a prior issue date. R-6 already does.",
-        "新开的单据无法证明当时已转诊，R-6 已能证明。"
+        "The original from 15 Dec already establishes prior referral. A replacement issued today could not do that.",
+        "12 月 15 日的原件已经证明提前转诊。今天新开的转诊单无法证明这一点。"
       ]
     ]
   },
@@ -1688,21 +1688,21 @@ const CASES = [
       "另一次住院花费 $300，未事先获批，已核实为急诊。独立临床复核员尚未出具住院必要性意见。"
     ],
     "rule": [
-      "Emergency status waives advance approval only. Every admission needs a necessity finding before payment.",
-      "急诊只免除预先授权。每次住院均须在赔付前完成必要性复核。"
+      "A certified emergency substitutes for advance approval. A qualified reviewer must establish the need for every admission before payment.",
+      "急诊证明可替代预先授权。每次住院在赔付前均须由有资质的复核员确认必要性。"
     ],
     "choices": [
       [
-        "Await the necessity review",
-        "等待必要性复核结果"
+        "Waive approval. Await the necessity review.",
+        "免预先授权，等候必要性复核"
       ],
       [
-        "Pay $300 now",
-        "立即赔付 $300"
+        "Waive both checks. Pay $300 for emergency care.",
+        "急诊免两项审核，赔付 $300"
       ],
       [
-        "Decline for no approval",
-        "因未预授权拒赔"
+        "Apply the approval rule. Decline this stay.",
+        "仍须预先授权，拒赔本次住院"
       ]
     ],
     "hint": [
@@ -1812,16 +1812,16 @@ const CASES = [
     ],
     "choices": [
       [
-        "Pay $320",
-        "赔付 $320"
+        "Pay $320 · deduct both $50 items before 80%",
+        "赔付 $320 · 两笔 $50 都在乘 80% 前扣"
       ],
       [
-        "Pay $340",
-        "赔付 $340"
+        "Pay $340 · keep the guest fee and apply the cap",
+        "赔付 $340 · 保留陪护费后按上限赔付"
       ],
       [
-        "Pay $310",
-        "赔付 $310"
+        "Pay $310 · apply 80% before the deductible",
+        "赔付 $310 · 先乘 80% 再扣免赔额"
       ]
     ],
     "hint": [
@@ -1829,8 +1829,8 @@ const CASES = [
       "先减去三笔金额，再乘 80%，最后与剩余额度比较。"
     ],
     "why": [
-      "Bill $600 − guest fee $50 − other plan $100 − policy deductible $50 = $400. At 80%, that is $320, within $340. Balance left $20.",
-      "账单 $600 − 陪护费 $50 − 他保已赔 $100 − 本保单免赔额 $50 = $400。按 80% 赔付 $320，未超过 $340，剩余额度 $20。"
+      "Bill $600 − guest fee $50 − other plan $100 − policy deductible $50 = $400. At 80%, $320 is below the $340 cap. Balance left $20.",
+      "账单 $600 − 陪护费 $50 − 他保已赔 $100 − 本保单免赔额 $50 = $400。按 80% 赔付 $320，低于 $340 上限，剩余额度 $20。"
     ],
     "paid": 320,
     "dates": [
@@ -1845,12 +1845,12 @@ const CASES = [
     ],
     "errors": [
       [
-        "The guest fee must come off even with a separate deductible. The cap is only a limit.",
-        "另扣免赔额也要先剔除陪护费。额度只是上限。"
+        "Including the guest fee produces $360 before the cap. The hospital identifies it as a separate, ineligible charge.",
+        "把陪护费算进去，封顶前会得到 $360。医院明细已单列该项，属于保障外费用。"
       ],
       [
-        "That takes the policy’s $50 off after applying 80%. It belongs before the percentage.",
-        "把本保单的 $50 免赔额放在乘 80% 后扣了，应该先扣再乘。"
+        "Applying 80% to $450 gives $360. Taking the deductible off afterwards charges Mei the full $50 instead of reducing the reimbursable base.",
+        "先用 $450 乘 80% 得 $360，再扣免赔额，等于从赔款里直接减 $50。应先从可报销费用中扣。"
       ]
     ]
   }

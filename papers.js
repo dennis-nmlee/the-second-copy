@@ -35,59 +35,59 @@ const PAPERS = [
   // File 06
   {
     "q": [
-      "What verifies Elm’s non-network status and access elsewhere at 10:00?",
-      "哪两份记录证明所选诊所不在网内，且 10 时网内能接诊？"
+      "Which records prove Elm’s status and actual network access at 10:00?",
+      "哪两份记录能证实榆树诊所是否在网，以及 10 时网内能否接诊？"
     ],
     "docs": [
       [
-        "5 Jan directory · Elm Clinic outside Ren’s plan",
-        "1 月 5 日名录 · 榆树诊所不在徐任的签约名单内"
+        "5 Jan plan directory · Elm outside Ren’s network",
+        "1 月 5 日签约名录 · 榆树诊所不在徐任的网络内"
       ],
       [
-        "5 Jan access log · both contracted clinics taking patients, 09:00–17:00",
-        "1 月 5 日接诊记录 · 两家签约诊所 9 至 17 时均可接诊"
+        "5 Jan access log · both network clinics accepting patients from 09:00",
+        "1 月 5 日接诊日志 · 两家签约诊所自 9 时起均正常接诊"
       ],
       [
-        "Elm receipt · $150 paid, 10:24",
-        "榆树诊所收据 · 10 时 24 分支付 $150"
+        "5 Jan Elm receipt · $150 paid at 10:24",
+        "1 月 5 日榆树诊所收据 · 10 时 24 分支付 $150"
       ],
       [
-        "November rota · network hours 09:00–17:00",
-        "11 月排班表 · 网内营业时间 9 至 17 时"
+        "5 Jan duty rota · both clinics due to open 09:00",
+        "1 月 5 日排班表 · 两家签约诊所计划 9 时开诊"
       ]
     ],
     "why": [
-      "Use that day’s directory and access log. Old hours cannot confirm access.",
-      "核对当天的签约名录和接诊记录。旧排班表无法证明当天可以接诊。"
+      "The directory gives network status. The log confirms actual access. A duty rota only tells us what was scheduled.",
+      "名录确认是否签约，接诊日志确认实际接诊情况。排班表只说明计划开诊时间。"
     ]
   },
   // File 07
   {
     "q": [
-      "What proves R-6 arrived but remains unlocated?",
-      "哪两份记录既能证明交过 R-6，又能说明为何申诉仍要查件？"
+      "What proves R-6 reached the counter but has no image linked to W-184?",
+      "哪两份记录证明柜台收过 R-6，而 W-184 项下查无对应影像？"
     ],
     "docs": [
       [
-        "Counter duplicate W-184 · R-6 accepted, 4 Jan",
-        "柜台第二联 W-184 · 1 月 4 日收转诊单 R-6"
+        "Stamped W-184 · R-6 accepted 4 Jan",
+        "盖章回执 W-184 · 1 月 4 日收 R-6"
       ],
       [
-        "Attachment search · W-184, R-6 image missing",
-        "附件查询 · W-184 项下查无 R-6 影像"
+        "Image index W-184 · R-6 image missing",
+        "影像索引 W-184 · 未匹配到 R-6"
       ],
       [
-        "Visit note · referral mentioned",
-        "就诊记录 · 提及转诊"
+        "Specialist note · referral R-6 mentioned",
+        "专科记录 · 提及转诊单 R-6"
       ],
       [
-        "Appeal receipt · 8 Jan, review opened",
-        "申诉回执 · 1 月 8 日受理"
+        "Appeal W-184 · review opened 8 Jan",
+        "申诉记录 W-184 · 1 月 8 日受理"
       ]
     ],
     "why": [
-      "The stub lists R-6. Its image is missing. Neither record authenticates the referral.",
-      "柜台列明收过，检索显示缺图。两者都不能核实转诊单本身。"
+      "The stamp proves receipt. A missing image proves a search gap. The paper could still be in records.",
+      "收件章证明已收。影像检索无结果，只能说明系统查不到，纸件仍可能在档案中。"
     ]
   },
   // File 08
@@ -639,33 +639,33 @@ const PAPERS = [
     ],
     "docs": [
       [
-        "Verified referral R-6 · issued 15 Dec",
-        "已核验转诊单 R-6 · 12 月 15 日签发"
+        "Verified R-6 · signed and issued 15 Dec",
+        "转诊单 R-6 · 核实于 12 月 15 日签发"
       ],
       [
         "Specialist register · seen 17 Dec, $140",
         "专科登记 · 12 月 17 日就诊，$140"
       ],
       [
-        "Counter duplicate W-184 · R-6 received 4 Jan",
-        "柜台第二联 W-184 · 1 月 4 日收 R-6"
+        "W-184 · R-6 accepted 4 Jan",
+        "回执 W-184 · 1 月 4 日收 R-6"
       ],
       [
-        "Closure notice · dated 7 Jan",
-        "结案通知 · 1 月 7 日发出"
+        "Clinic appointment · booked 14 Dec",
+        "门诊预约 · 12 月 14 日办理预约"
       ],
       [
-        "Appeal log · challenge filed 8 Jan",
-        "申诉日志 · 1 月 8 日提出异议"
+        "Copy of R-6 · printed 18 Dec",
+        "R-6 副本 · 12 月 18 日打印"
       ],
       [
-        "C17 search log · R-6 linked 18 Jan",
-        "C17 检索日志 · 1 月 18 日关联 R-6"
+        "C17 index · R-6 linked 18 Jan",
+        "C17 索引 · 1 月 18 日关联 R-6"
       ]
     ],
     "why": [
-      "Only the referral and visit register establish the two-day lead. W-184 answers a different question about timely delivery.",
-      "转诊单和就诊登记证明提前了两天。黄联 W-184 回答的是有没有按时交件。"
+      "Issue on 15 Dec precedes care on 17 Dec. Booking and printing dates cannot prove that. W-184 answers only the delivery question.",
+      "15 日签发，17 日就诊。预约日和打印日不能证明先后。W-184 只能证明交件时间。"
     ]
   },
   // File 26
@@ -989,29 +989,29 @@ const PUZZLES = [
   {
     "q": [
       "Which lists identify every 4 Jan packet still unlinked by Thursday, across all counters?",
-      "要找出所有柜台 1 月 4 日收下、截至周四仍未关联的每一份材料，应对照哪两份清单？"
+      "要找出所有柜台 1 月 4 日收下、截至周四仍未关联的每份材料，应对照哪两份清单？"
     ],
     "docs": [
       [
-        "Complete acceptance register · 4 Jan, all counters, packet IDs",
-        "完整收件簿 · 1 月 4 日，全部柜台，含收件编号"
+        "Complete intake · 4 Jan, all counters, accepted IDs",
+        "1 月 4 日收件簿 · 全部柜台，所有实收编号"
       ],
       [
-        "Linked IDs at 7 Jan close · 4 Jan intake, all counters",
-        "截至 1 月 7 日已关联编号表 · 4 日收件，全部柜台"
+        "Linked IDs by 7 Jan close · 4 Jan intake, all counters",
+        "1 月 7 日收市 · 全部柜台 4 日收件中的已关联编号"
       ],
       [
-        "Print-room totals · 4 Jan, all counters, no IDs",
-        "打印室汇总 · 1 月 4 日，全部柜台，无编号"
+        "7 Jan activity · all counters, IDs linked that day only",
+        "1 月 7 日操作表 · 全部柜台，仅当天建立的关联编号"
       ],
       [
-        "Unlinked list · 4 Jan, upstairs counter only",
-        "未关联表 · 1 月 4 日，仅楼上柜台"
+        "4 Jan intake · unresolved IDs at the upstairs counter",
+        "1 月 4 日收件簿 · 仅楼上柜台的未关联编号"
       ]
     ],
     "why": [
-      "Match the same cohort by number. Accepted IDs absent from the linked list identify missing packets. They cannot tell us how many people were affected.",
-      "按编号核对同一批次。收件簿有、关联表没有的就是缺项，不能由此推断受影响人数。"
+      "Compare all accepted IDs with all links by Thursday. Thursday’s activity alone misses earlier links. One counter misses other branches.",
+      "对照全部实收编号和截至周四的所有关联。只查周四操作会漏掉此前已关联的材料，只查一个柜台会漏掉其他分店。"
     ]
   },
   {
@@ -1072,58 +1072,58 @@ const PUZZLES = [
   },
   {
     "q": [
-      "What pinpoints where eight distinct entries acquired identical invoice IDs and timestamps?",
-      "哪两份证据能定位八条不同源记录在哪一步变成相同发票号和时间戳？"
+      "Which pair proves eight distinct inputs and isolates the export version that repeated the ID and time?",
+      "哪两份材料能证明八条输入原本各异，并定位重复编号和时间戳的导出版本？"
     ],
     "docs": [
       [
-        "Masked encounter register · eight unique source ID and time pairs",
-        "脱敏就诊登记 · 八组各不相同的原始编号和时间"
+        "Encounter register · rows 41–48, eight unique source ID and time pairs",
+        "原始就诊簿 · 第 41 至 48 行的八组编号和时间各不相同"
       ],
       [
-        "Versioned export comparison · same eight source keys, repeated B8 and time only in new output",
-        "带版本的导出对照 · 同八个源键，仅新版输出重复 B8 和时间"
+        "Versioned export · rows 41–48, eight pairs in v2, repeated B8 at 09:14 in v3",
+        "对照导出 · 第 41 至 48 行，v2 有八组数据，v3 全为 B8、09:14"
       ],
       [
-        "Billing screenshot · eight matching output rows",
-        "收费画面 · 八行输出相同"
+        "Source register · rows 31–38 have eight unique ID and time pairs",
+        "原始就诊簿 · 第 31 至 38 行的八组编号和时间各不相同"
       ],
       [
-        "Service notice · clinic updated software in January",
-        "服务通知 · 诊所一月更新软件"
+        "Billing printout · rows 41–48 all show B8 at 09:14, version absent",
+        "收费打印件 · 第 41 至 48 行均为 B8、09:14，未列版本"
       ]
     ],
     "why": [
-      "Distinct inputs plus a reproducible change in output isolate the export fault. Matching a particular bill to a person still takes a separate check.",
-      "不同输入经新版导出才出现可复现的重复，故障定位在导出环节。具体账单与个人的对应关系仍须另查。"
+      "Use the same rows in both records. Only v3 repeats the pair. The other register covers different visits. Each bill still needs an individual match.",
+      "两份材料要核同一组行号。只有 v3 重复。另一份登记对应其他就诊。每张账单仍须单独匹配。"
     ]
   },
   {
     "q": [
-      "Who takes each open exception? Which records let us check?",
-      "哪两份清单可逐项核实每件未结异常是否都有接手人？"
+      "Which signed records let you verify a new owner for every open item at handover?",
+      "哪两份签字记录能逐项核实交接时每件未结异常都有接手人？"
     ],
     "docs": [
       [
-        "Reconciled exception inventory · open IDs at handover",
-        "核对后的异常清册 · 交接时所有未结编号"
+        "Reconciled inventory · signed list of open IDs at transfer",
+        "签字核对清册 · 交接时全部未结异常编号"
       ],
       [
-        "Successor queue acknowledgement · accepted open IDs and assigned owners",
-        "接收队列签收表 · 已接手的未结编号及负责人"
+        "Successor receipt · accepted open IDs and assigned owners",
+        "接收组签收表 · 接手编号和对应负责人"
       ],
       [
-        "Queue dashboard · same total, no references",
-        "队列看板 · 总数相同，无编号"
+        "Successor dashboard · signed total by team, no IDs",
+        "接收组看板 · 各组签认总数，无编号"
       ],
       [
-        "Draft retirement memo · proposed switch time",
-        "旧流程停用草案 · 拟切换时间"
+        "Prior-day receipt · yesterday’s accepted IDs and owners",
+        "前一日签收表 · 昨天接手的编号和负责人"
       ]
     ],
     "why": [
-      "Compare each open ID with a signed acceptance and owner. Identical totals can hide substitutions. The independent lead decides on retirement.",
-      "逐项对照未结编号、签收和负责人。总数相同仍可能有错漏。是否停用旧流程由独立负责人决定。"
+      "Match current IDs to named owners. A signed total can hide substitutions. Yesterday’s receipt predates today’s changes. The incident lead decides whether to retire the queue.",
+      "按最新编号逐项核对接手人。签认总数可能掩盖错漏，昨天的签收表也无法反映今天的变化。旧队列是否停用由事件负责人决定。"
     ]
   }
 ]

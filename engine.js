@@ -26,15 +26,30 @@ const H = ((cases) => {
     }
     return a
   }
-  function start(seed=1,daily=false){
-    const r=random(seed), deck=cases.map((_,i)=>i)
-    if(daily) {
-      // Two distinct selections from each category; no repeats.
+  // Keep the original draw for an in-progress challenge and its same-day
+  // retries. A new UTC day gets the balanced schedule regardless of history.
+  function start(seed=1,daily=false,previous=null){
+    const legacy=previous?.daily&&previous.v===2&&previous.seed===seed
+    return deal(seed,daily,daily&&!legacy?3:2)
+  }
+  function deal(seed,daily,v){
+    const deck=cases.map((_,i)=>i)
+    if(daily){
+      // Adjacent YYYYMMDD numbers can give nearly identical first random
+      // draws. Instead shuffle each family once per four-day UTC interval,
+      // then deal two unused files per family each day. This also spans
+      // month ends and leap days. Numeric non-calendar seeds support QA.
+      const legacy=v===2
+      const day=seed>=10000101&&seed<=99991231?
+        Date.UTC(Math.floor(seed/10000),Math.floor(seed/100)%100-1,seed%100)/86400000:seed
+      const block=Math.floor(day/4), offset=legacy?0:2*(day-4*block)
+      const r=random(legacy?seed:Math.imul(block,2654435761))
       const pick=['pay','terms','integrity','review'].map(cat=>shuffle(deck.filter(i=>cases[i].cat===cat),r))
-      deck.splice(0,deck.length,...[0,1].flatMap(k=>shuffle(pick.map(group=>group[k]),r)))
+      const sort=legacy?r:random(Math.imul(day,2246822519))
+      deck.splice(0,deck.length,...[0,1].flatMap(k=>shuffle(pick.map(group=>group[offset+k]),sort)))
     }
     const coins=daily?35:10
-    return {v:2,seed,daily,early:false,log:[],peak:daily?32:70,deck,pos:0,phase:'play',trust:daily?32:70,coins,earned:coins,used:0,
+    return {v,seed,daily,early:false,log:[],peak:daily?32:70,deck,pos:0,phase:'play',trust:daily?32:70,coins,earned:coins,used:0,
       score:0,streak:0,best:0,right:0,paid:0,owned:[],hinted:false,removed:-1,focus:1,
       history:[],plan:-1,guard:false,bonus:0,healed:0,packets:Array(7).fill(null),pins:[],
       ...(daily?{}:{route:[]})}
@@ -247,9 +262,9 @@ const H = ((cases) => {
     return keys.length===Object.keys(y).length&&keys.every(k=>Object.hasOwn(y,k)&&same(x[k],y[k]))
   }
   function valid(s){
-    if(!s||s.v!==2||typeof s.daily!=='boolean'||typeof s.early!=='boolean'||
+    if(!s||!(s.v===2||s.daily&&s.v===3)||typeof s.daily!=='boolean'||typeof s.early!=='boolean'||
        !Number.isSafeInteger(s.seed)||s.seed<0||!Array.isArray(s.log)||s.log.length>190)return false
-    const t=start(s.seed,s.daily)
+    const t=deal(s.seed,s.daily,s.v)
     t.early=true
     for(const item of s.log){
       if(!Array.isArray(item)||item.length>3)return false

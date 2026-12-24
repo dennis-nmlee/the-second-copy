@@ -1,7 +1,17 @@
 'use strict'
 const doc=document, $=s=>doc.querySelector(s), main=$('#main'), panel=$('#panel'), head=$('#head')
 const d=Vault.read(), pref=d.prefs
-let run=d[d.view]||null, modal='', detail=0, showScene=false, lastTap=null, subtraction='', returnFocus=null
+// File text retained for already-stamped reviews from the first publication.
+// Only new decisions use revised options and response wording.
+const [firstClaims,firstScenes,firstBridges]=[{"5":{"facts":["A routine visit at an outside clinic cost $150. Both clinics contracted under this district benefit were accessible at the time.","本次在网外诊所常规就诊，费用 $150。就诊时，本区这项保障下的两家签约诊所都能接诊。"]},"6":{"choices":[["Trace the packet, seek a verified copy and keep appeal open","追查原件并向授权方核验副本，保留申诉"],["Pay $140","赔付 $140"],["Ask Yan to start a new claim","要求罗燕重新申请"]],"facts":["Open appeal. Planned specialist visit $140. The note mentions a referral. Counter receipt W-184 lists referral R-6, accepted 4 Jan before the 6 Jan deadline. The copy cannot be found. Closure notice 7 Jan, challenged 8 Jan.","申诉在审。预约专科就诊 $140，病历提及转诊。指定柜台回执 W-184 列明转诊单 R-6，1 月 4 日已收，早于 6 日截止日。原件暂未找到。7 日发出程序结案通知，8 日收到申诉。"],"rule":["Keep the appeal open. A counter stamp proves delivery of listed items. Verify a dated referral issued before the visit through an authorised source. Trace any prior submission.","申诉期间保留案件。指定柜台印章证明所列材料已交。须向获授权的来源核验就诊前签发的转诊单，查找已交材料。"]},"8":{"choices":[["Correct receipt, decline with reasons and appeal rights","更正收件日，说明拒赔原因及申诉途径"],["Use day 35 to pay","按第 35 天赔付"],["Ask for a fresh filing dated after the wait","要求用等待期满后的日期重新交件"]],"facts":["This separate routine visit and hand-in both fell on 30 Dec, policy day 30. Routine cover began on 31 Dec, day 31. Both the received and index fields show 4 Jan (day 35).","另一次常规就诊，12 月 30 日就诊并交件，均为保单第 30 天。常规保障从 12 月 31 日即第 31 天起生效。系统收件栏和索引栏都显示 1 月 4 日（第 35 天）。"],"rule":["Correct receipt to the counter stamp. Use service date for the waiting period. Give reasons and appeal rights for any exclusion.","按柜台收件章更正收件日。等待期以就诊日为准。如不在保障期内，应说明理由并告知申诉途径。"]},"20":{"choices":[["Refer the pattern, keep all files open","转专项核查，八份申请均保留"],["Reject all eight claims","拒赔全部八份申请"],["Merge into one claim","合并为一份申请"]],"why":["The pattern needs investigation. It cannot establish fraud or erase eight separate members’ rights.","异常模式需要调查。仅凭这一点无法认定欺诈，也不能取消八名会员各自的权益。"],"rule":["Send unresolved cross-member patterns to the integrity team. Keep individual claims open during review.","跨会员异常经初核仍无法解释时，交专项调查组复核。期间保留每份申请。"]},"24":{"choices":[["Reopen and pay $140","重审并赔付 $140"],["Uphold the closure","维持结案"],["Require a new referral","要求重新开转诊单"]],"errors":[["The 7 Jan notice missed a timely delivery on 4 Jan.","1 月 7 日的通知漏看了 4 日按时提交的材料。"],["A new referral could not establish a prior issue date. R-6 already does.","新开的单据无法证明当时已转诊，R-6 已能证明。"]]},"29":{"choices":[["Await the necessity review","等待必要性复核结果"],["Pay $300 now","立即赔付 $300"],["Decline for no approval","因未预授权拒赔"]],"rule":["Emergency status waives advance approval only. Every admission needs a necessity finding before payment.","急诊只免除预先授权。每次住院均须在赔付前完成必要性复核。"]},"31":{"choices":[["Pay $320","赔付 $320"],["Pay $340","赔付 $340"],["Pay $310","赔付 $310"]],"errors":[["The guest fee must come off even with a separate deductible. The cap is only a limit.","另扣免赔额也要先剔除陪护费。额度只是上限。"],["That takes the policy’s $50 off after applying 80%. It belongs before the percentage.","把本保单的 $50 免赔额放在乘 80% 后扣了，应该先扣再乘。"]],"why":["Bill $600 − guest fee $50 − other plan $100 − policy deductible $50 = $400. At 80%, that is $320, within $340. Balance left $20.","账单 $600 − 陪护费 $50 − 他保已赔 $100 − 本保单免赔额 $50 = $400。按 80% 赔付 $320，未超过 $340，剩余额度 $20。"]}},{"5":{"beats":[["Ren calls from inside a lift. Every few seconds he asks if you’re still there.","徐任从电梯里打来电话。每隔几秒就问一句：“还在吗？”"],["His maintenance round passed a clinic just as it opened. He chose it for convenience.","那天他巡检经过一家刚开门的诊所，图近，就在那儿看了。"],["The network desk sends the opening records for both clinics on his plan.","定点服务台调来他那份计划里两家诊所的营业记录。"]],"out":[["“Right. I saved twenty minutes.” A ding. “You still there?”","“行，省了二十分钟。”叮的一声。“还在吗？”"],["Ada checks both opening logs. The lift makes another trip while Ren waits.","纪安重核两份营业记录。徐任等的工夫，电梯又跑了一个来回。"],["Ada reads him the outside rate. “I’ll write that inside the cover,” he says.","纪安念出非定点比例。“我把它记封皮里面。”"]]},"6":{"beats":[["At four in the afternoon Yan opens her breakfast. Three missed calls, all while she slept after cleaning the store overnight.","下午四点，罗燕打开早饭。三个未接来电，全在她做完夜班保洁补觉的时候。"],["“Try me after four. Please don’t ask me to bring the same thing twice.”","“过了四点再打。别又叫我把交过的东西交一遍。”"],["Her appeal includes yellow receipt W-184. It lists referral R-6. The image slot where the referral should be is empty.","申诉里附着黄联 W-184，上面列有转诊单 R-6。该放转诊单影像的地方却是空的。"]]},"12":{"beats":[["Your invitation to celebrate a successful migration doubles as a cake voucher. On the other side of the frosted glass, someone is counting forks.","庆祝系统迁移成功的请柬还兼作蛋糕券。磨砂玻璃另一边，有人在数叉子。"],["Jun calls from the stockroom. An extra night on the ward left his family with two bags packed for the same journey home.","苏俊从库房打来电话。多住了一晚，家里人为了接他出院，前后收拾了两回行李。"],["His receipt tells you the price of that night. “Do you need me to tell you what happened?”","收据上印着那晚的价钱。“要我把那晚的事讲一遍吗？”"]],"out":[["“We’ll ask the ward for the note. You can get back to work.” Jun puts the phone back on the loading desk.","“我们找病区调记录。您先忙吧。”苏俊把电话放回收货台。"],["Ada catches the missing review. Jun has to take a second call over the noise of a pallet truck.","纪安发现还缺一次评估。苏俊只好在搬运车的噪声里再接一次电话。"],["Ada requests the note. “So I can put these bags away?” Jun asks again. You confirm the hospital will handle it.","纪安调取记录。“那我能把包收起来了？”苏俊又问了一次。你确认由医院接手。"]]},"16":{"after":["Shu comes up with the authorised duplicate contents manifest. “The other signature you were all waiting for.” The depot signed for sealed C17. The manifest lists 17 numbered packets routed to an exception tray. Their scans sat in an unassigned queue. Her team stops packing.","温舒按授权带来留存的内容清单副本。“喏，你们嫌耽误事的那个签名。”接收站签收了封箱的 C17。清单列出 17 份有编号的材料，另转异常件托盘。扫描件全留在未分配队列里。她那组人放下了打包的纸箱。"]},"18":{"beats":[["Jun’s name comes back in the tray from the independent necessity reviewer.","独立必要性评估员送回的文件盘里，又见到苏俊的名字。"],["The missing ward note is attached. Beneath it the hospital has separated a charge for a guest.","缺的病区记录附在上面。下方，医院把陪护费用单列了出来。"],["“My wife sat in that chair all night. She says they should pay her.”","“我爱人在那把椅子上坐了一夜。她说，该给她发钱才是。”"]]},"24":{"beats":[["After four, as promised. Yan picks up on the third ring. In the background someone is fitting a bin liner with a snap.","按约定，过了四点才打。响到第三声，罗燕接了。那头有人啪地一下抖开垃圾袋。"],["Records matched R-6 inside C17 to W-184. The issuing clinic authenticated the original referral dated 15 December.","档案组将 C17 里的 R-6 与 W-184 核上。开具诊所核实了日期为 12 月 15 日的转诊单原件。"],["The visit was on the 17th. “Just a minute,” Yan says. “Let me get my pen.”","就诊是 17 日。“等我一下，”罗燕说，“我拿支笔。”"]],"out":[["You wait for a thank-you. “So I can stay on the rota tomorrow?” You say yes. One stroke of her pen crosses out a leave request.","你以为会听到一声谢谢。“那我明早不用请假了？”你说，不用。她提笔，在请假单上划了一道。"],["Ada checks the timely delivery against the appeal clause. You call back before Yan hands in her leave request. “So I can work tomorrow?” Yes. She strikes it out.","纪安对照申诉条款核准按时交件。你赶在罗燕交请假单前回了电话。“那我明早不用请假了？”不用。她一笔划掉了它。"],["Ada cancels the request for a fresh referral. “We have the original.” Yan asks, “So I can stay on the rota tomorrow?” You say yes. She crosses out the leave form.","纪安取消重开转诊单的要求。“原件就在这儿。”罗燕问：“那我明早不用请假了？”你说，不用。她划掉了请假单。"]]}},{"3":{"recap":[["Jun’s ward received your precise request in time for the evening records round.","苏俊所在病区收到你写明的调阅要求，正赶上晚间取档。"],["Ada’s amended request missed the first collection. The ward adds it to the evening records round.","纪安改好的申请错过了头一趟取档。病区把它补进晚间那一趟。"]],"callbacks":[["With Jun’s permission, his family gets a clear update. The ward will send the note directly.","经苏俊同意，家属收到确切消息。病区会直接发送记录。"],["Your revised form names the missing stay note. The ward no longer has to guess which page to copy.","修改后的表格点明缺的是哪份住院记录。病区不用再猜该复印哪页。"],["Your partner gets Jun’s request to ward records just before the collection cart leaves.","同事把苏俊的调阅单送到病区档案室，刚好赶上取件车。"]]}}]
+for(const r of [d.story,d.daily,...Object.values(d.cards)])if(r&&!Number.isInteger(r.priorReviews))r.priorReviews=r.history.length
+function archived(r,p,source,revisions,id){
+ const base=source[id]
+ return p<r.priorReviews&&revisions[id]?{...base,...revisions[id]}:base
+}
+const sceneAt=(r,p)=>archived(r,p,SCENES,firstScenes,r.deck[p])
+const caseAt=(r,p)=>archived(r,p,CASES,firstClaims,r.deck[p])
+let run=d[d.view]||null, modal='', detail=0, lastTap=null, subtraction='', returnFocus=null, trail=[]
 const t=(en,zh)=>pref.lang?zh:en, tr=x=>x[pref.lang], two=n=>String(n).padStart(2,'0')
 const now=()=>Number(new Date().toISOString().slice(0,10).replaceAll('-',''))
 const dailyDate=n=>String(n).replace(/(\d{4})(\d{2})(\d{2})/,'$1.$2.$3')
@@ -24,13 +34,13 @@ const shift=r=>Math.floor(r.pos/4)
 const done=r=>r&&['won','lost'].includes(r.phase)
 const onStory=()=>run&&!run.daily
 const assist=()=>run.daily||pref.early
-const quiet=()=>run.daily||pref.quick&&!showScene
+const quiet=()=>run.daily||pref.quick
 const mode=()=>tr(words[d.view])
 const sign=n=>n>0?'+'+n:String(n)
 const list=arr=>arr.join('')
 const h=(title,c='')=>'<div class="tag '+c+'">'+title+'</div>'
 const role=id=>tr([['Alterations','改衣部'],['Watch repair','修表部'],['Window displays','橱窗陈列'],['Coffee counter','咖啡吧'],['Maintenance','维修组'],['Night cleaning','夜班保洁'],['Checkout','收银台'],['Illustration','插画'],['Retired staff','退休员工'],['Stockroom','库房'],['Tailoring','裁缝组'],['Florist','花艺部']][CASES[id].avatar])
-const pretty=x=>{if(!x)return t('Unlocated','未查到');const [y,m,b]=x.split('-').map(Number);return t(b+' '+month[m]+' ’'+String(y).slice(2),String(y).slice(2)+'年'+m+'月'+b+'日')}
+const pretty=x=>{if(!x)return t('Unlocated','未查到');const [y,m,b]=x.split('-').map(Number);return t(b+' '+month[m]+' '+y,String(y).slice(2)+'年'+m+'月'+b+'日')}
 const clock=(p)=>p>=24&&p<28?['16:10','16:45','17:20','18:05'][p%4]:p>=28?['09:12','12:40','15:35','17:52'][p%4]:['09:05','11:20','16:00','17:35'][p%4]
 function reviewDate(p){
  const i=Math.floor(p/4)
@@ -50,7 +60,7 @@ function save(){
 }
 function header(){
  const s=run, more=s&&(assist()||s.pos>=3)
- head.innerHTML='<div class="bar">'+btn('menu',icon('menu')+'<span>'+tr(words.menu)+'</span>','nav')+
+ head.innerHTML='<div class="bar">'+btn('menu',icon('menu')+'<span>'+tr(words.menu)+'</span>','nav','',false,'aria-label="'+tr(words.menu)+'"')+
  (s?'<div class="stats"><b>'+icon('heart')+' '+t('Trust','信任')+' '+s.trust+'</b>'+(more?btn('tools',t('Credits ','点数 ')+s.coins,'credit')+'<span>'+t('Streak ','连对 ')+s.streak+'</span><span>'+t('Score ','得分 ')+s.score+'</span>':'')+'</div>':'<span class="brand">'+icon('mark')+' '+t('Wenlu Department Store','文路百货')+'</span>')+
  '<div class="options">'+(s?.history.length?ib('book','book',tr(words.book)):'')+ib('sound',pref.sound?'sound':'muted',pref.sound?t('Mute','静音'):t('Sound on','开启声音'))+ib('still',pref.still?'slow':'motion',pref.still?t('Enable motion','开启动效'):t('Reduce motion','减少动效'))+btn('lang',t('中文','EN'),'lang')+'</div></div>'
 }
@@ -64,58 +74,106 @@ function title(){
  (d.bests[di]!==undefined?'<small>'+t('Today’s best ','今日最高分 ')+d.bests[di]+'</small>':'')+
  '<div class="links">'+btn('help',tr(words.help))+btn('gallery',tr(words.gallery)+' '+Object.keys(d.cards).length+'/8')+btn('settings',tr(words.settings))+'</div></div></article>'
 }
+function duty(s){
+ if(s.phase!=='play'||s.plan===-1||s.pos%4!==0)return ''
+ const effect=s.plan===0?t('Trust restored up to the limit','已恢复信任，最高 100'):s.plan===1?t('3 right earn +15 credits','本班判对 3 份加 15 点数'):t('+1 scan this shift','本班多 1 次扫描')
+ return '<div class="duty">'+tr(plans[s.plan])+' · '+effect+'</div>'
+}
 function deskTop(){
  const s=run,k=shift(s)
- return '<div class="folio"><div>'+h((s.daily?tr(words.daily):t('Act ','第')+['I','II','III','IV','V','VI'][actAt[k]]+t('','幕'))+'　/　'+shiftLabel(k)+' · '+(s.pos%4+1)+'/4')+'<h2>'+(s.daily?dailyDate(s.seed):label(s.pos))+'</h2></div><div class="time">'+(s.daily?t('Eight files','八份档案'):reviewDate(s.pos)+'　'+clock(s.pos))+'<div class="ticks">'+list([0,1,2,3].map(j=>'<i class="'+(j<=s.pos%4?'lit':'')+'"></i>'))+'</div></div></div>'
+ return '<div class="folio"><div>'+h((s.daily?tr(words.daily):t('Act ','第')+['I','II','III','IV','V','VI'][actAt[k]]+t('','幕'))+'　/　'+shiftLabel(k)+' · '+(s.pos%4+1)+'/4')+'<h2>'+(s.daily?dailyDate(s.seed):label(s.pos))+'</h2></div><div class="time">'+(s.daily?t('Eight files','八份档案'):reviewDate(s.pos)+'　'+clock(s.pos))+'<div class="ticks">'+list([0,1,2,3].map(j=>'<i class="'+(j<=s.pos%4?'lit':'')+'"></i>'))+'</div></div></div>'+duty(s)
 }
 function pagePics(id,history=false){
- const sc=SCENES[id]
+ const sc=history?sceneAt(run,id):SCENES[id]
  return '<div class="film">'+list(sc.beats.map((b,i)=>'<figure>'+btn('photo',img(id*4+i),'frame',id*4+i,false,'aria-label="'+t('Enlarge panel ','放大插图 ')+(i+1)+'"')+'<figcaption>'+tr(b)+'</figcaption></figure>'))+(!history?btn('take',t('Take the file','接过档案')+icon('down'),'take'):'')+'</div>'
 }
 function person(id){
- const c=CASES[id]
- return '<div class="identity">'+img('p'+c.avatar,'portrait')+'<div>'+h(t('File ','档案 ')+bookNum(id)+'　/　'+tr(cat[c.cat]))+'<h2>'+profile(id)+'</h2></div><small>'+role(id)+'</small></div>'
+ const c=CASES[id],daily=run?.daily
+ return '<div class="identity">'+img('p'+c.avatar,'portrait')+'<div>'+h((daily?'<span class="dailyRef">'+t('Daily ','挑战 ')+(run.deck.indexOf(id)+1)+'/8</span>':t('File ','档案 ')+bookNum(id))+'　/　'+tr(cat[c.cat]))+'<h2>'+profile(id)+'</h2></div><small>'+role(id)+'</small></div>'
 }
-function facts(id){
- const c=CASES[id]
- return '<div class="dates">'+list(c.dates.map((x,i)=>'<div><small>'+tr([['Service','就诊'],['Received','收件'],['Indexed','录入']][i])+'</small><strong>'+pretty(x)+'</strong></div>'))+'</div>'+
+function facts(id,c=CASES[id]){
+ const source=id===8?t('Counter stamp','柜台章'):id===6||id===24?t('R-6 received','转诊件签收'):id===4||id===11||id===18?t('New papers','补件签收'):t('Received','收件')
+ const labels=[id===23?t('As entered','原录就诊日'):id===27?t('Corrected visit','更正就诊日'):t('Service','就诊'),source,t('Indexed','录入')]
+ const discrepancy=id===8?t('Screen entry · Received 4 Jan. Check against the stamp.','系统收件日为 1 月 4 日，请核对柜台章。'):id===27?t('Appeal record · 31 Dec was the booking date.','申诉资料表明，12 月 31 日是预约日。'):''
+ return '<div class="dates">'+list(c.dates.map((x,i)=>'<div><small>'+labels[i]+'</small><strong>'+pretty(x)+'</strong></div>'))+'</div>'+
+ (discrepancy?'<div class="discrepancy">'+discrepancy+'</div>':'')+
  '<div class="facts"><h3>'+tr(c.title)+'</h3><p>'+tr(c.facts)+'</p></div><div class="rule">'+h(t('Contract extract','合同摘录'))+'<p>'+tr(c.rule)+'</p></div>'
 }
+// Only explicit relationships imply that a later review settled an earlier item.
+const follow={3:5,7:25,8:12,11:27,13:19,21:31,24:28}
+const related={
+ 5:[3,'Itemised bill','补交明细'],9:[1,'Earlier visit','另一次较早就诊'],12:[8,'Replacement invoice','更正票据'],16:[2,'Same stay, room costs','同次住院，另核房费'],
+ 17:[6,'Different bill','另一笔费用'],18:[4,'Separate stay','另一次住院'],19:[13,'Stay note','住院说明'],20:[11,'New examination','新检查'],
+ 21:[15,'Separate visit','另一次就诊'],22:[9,'Separate episode','不同疗程'],23:[14,'Different charge','另一笔费用'],24:[10,'New visit','另一次就诊'],
+ 25:[7,'Open appeal','原申诉'],26:[18,'Separate visit','另一次就诊'],27:[11,'Balance review','额度复查'],28:[24,'Appeal record','申诉记录'],
+ 29:[6,'Earlier access check','上次就诊条件'],30:[19,'New admission','另一次入院'],31:[21,'Individual check','单笔核对'],32:[22,'Different benefit','另一项保障']
+}
 function links(id){
- const c=CASES[id]
  if(!onStory())return ''
- return list(c.links.filter(n=>run.history[n-1]).map(n=>btn('history',icon('book')+t('File ','档案 ')+two(n),'link',n-1)))
+ return list(CASES[id].links.filter(n=>run.history[n-1]).map(n=>btn('history',icon('book')+two(n)+' · '+tr(CASES[n-1].title),'link',n-1)))
+}
+function prior(id){
+ const rel=related[id+1]
+ if(!rel||!onStory())return ''
+ const [n,en,zh]=rel
+ return btn('history',icon('book')+t('File ','档案 ')+two(n)+' · '+t(en,zh)+icon('arrow'),'prior',n-1)
 }
 function file(){
  const s=run,id=s.deck[s.pos],c=CASES[id],a=s.removed>=0,canInspect=!s.daily&&id>=4,openHint=H.freeHint(s),scan=H.freeScan(s),check=s.checks?.[id]
- return '<section class="paper" id="file" tabindex="-1">'+person(id)+facts(id)+
- '<div class="actions">'+list(H.order(s).map((opt,i)=>btn('answer','<b>'+'ABC'[i]+'</b><span>'+(i===s.removed?t('Ruled out','已排除'):tr(c.choices[opt]))+'</span>'+icon('stamp'),'choice',i,i===s.removed)))+'</div>'+
- '<div class="aids">'+btn('hint',icon('hint')+t('Hint','提示')+(s.hinted?' ✓':openHint?t(' · free',' · 免费'):t(' · −30 pts if right',' · 答对扣30分')),'link','',s.hinted)+
- (assist()||id>=2?btn('scan',icon('scan')+t('Scan','扫描')+(a?' ✓':scan?t(' · free',' · 免费'):' · '+s.focus),'link','',a||!scan&&!s.focus):'')+
- (canInspect?btn('inspect',icon('mark')+(check?t('Papers ✓','已查验 ✓'):t('Inspect papers','查验原件')),'link'):'')+links(id)+'</div>'+
- (s.hinted?'<p class="note">'+tr(c.hint)+'</p>':'')+
- (id===0&&!s.daily?'<small>'+t('Choose one recommendation. Ada checks it before release.','选一项建议，纪安复核后才会给付。')+'</small>':'')+'</section>'
+ const inspectLabel=check?t('Papers ✓','已查验 ✓'):t('Papers','查验原件')
+ const tips=id===2&&!s.daily?t('Scan rules out one answer. You have one scan this shift.','扫描可排除一个选项，本班有一次机会。'):id===4&&!s.daily?t('Optional papers can restore 2 trust. Stamping closes them.','盖章前可选做原件核对，最多恢复 2 信任。'):''
+ const cost=17-(c.cat==='review'&&H.owns(s,2)?8:0)-(s.guard?7:0)
+ return '<section class="paper" id="file" tabindex="-1">'+person(id)+facts(id)+prior(id)+
+ (id===0&&!s.daily?'<div class="brief">'+t('Recommend one action. Ada checks it before payment. Keep trust above zero to lead the desk.','选一项处理建议。纪安会在付款前复核。信任归零时，你要交出主审席位。')+'</div>':'')+
+ (tips?'<small class="brief">'+tips+'</small>':'')+
+ '<div class="aids">'+(canInspect?btn('inspect',icon('mark')+inspectLabel,'link papers','',false,'aria-label="'+t('Inspect papers','查验原件')+'"'):'')+
+ btn('hint',icon('hint')+t('Hint','提示')+(s.hinted?' ✓':openHint?t(' · free',' · 免费'):t(' · −30 pts if right',' · 答对扣30分')),'link','',s.hinted)+
+ (assist()||id>=2?btn('scan',icon('scan')+t('Scan','扫描')+(a?' ✓':scan?t(' · free',' · 免费'):' · '+s.focus),'link','',a||!scan&&!s.focus):'')+'</div>'+
+ (s.hinted?'<p class="note hint">'+tr(c.hint)+'</p>':'')+
+ (s.trust<=cost?'<p class="risk">'+t('Trust ','信任 ')+s.trust+t(' · An error here would mean handing over.',' · 此时判错将交班。')+'</p>':'')+
+ '<div class="actions">'+list(H.order(s).map((opt,i)=>btn('answer','<b>'+'ABC'[i]+'</b><span>'+(i===s.removed?t('Ruled out','已排除'):tr(c.choices[opt]))+'</span>'+icon('stamp'),'choice',i,i===s.removed)))+'</div></section>'
 }
 function callback(r,p){
  if(r.daily||!p||p%4||p>=r.history.length)return ''
- const k=p/4-1,b=BRIDGES[k]
+ const k=p/4-1,b=archived(r,p,BRIDGES,firstBridges,k)
  return '<aside class="note">'+h(t('Private callback','单独回访')+' · '+profile(b.file-1))+'<p>'+tr(b.callbacks[r.route[k]])+'</p></aside>'
 }
-function consequence(r,p){
- const x=r.history[p],id=x.id,sc=SCENES[id]
- return '<div class="sceneEnd">'+img(id*4+3,'wide')+'<p>'+tr(sc.out[x.choice])+'</p>'+(tr(sc.after)?'<p>'+tr(sc.after)+'</p>':'')+callback(r,p)+'</div>'
+function evidenceCard(id){
+ const samples={
+  0:[['Yellow copy · W-092','黄联 · W-092','Mon 4 Jan','1 月 4 日 周一'],['Confirmation','系统确认单','Thu 7 Jan','1 月 7 日 周四']],
+  6:[['W-184 · Counter','W-184 · 柜台','4 Jan · R-6','1 月 4 日 · R-6'],['Image search','影像检索','No match','未找到']],
+  8:[['Service · day 30','就诊 · 第 30 天','30 Dec','12 月 30 日'],['Cover · day 31','起保 · 第 31 天','31 Dec','12 月 31 日']],
+  15:[['21 Dec · $160','12 月 21 日 · $160','$100','$100'],['22 Dec · $60','12 月 22 日 · $60','$60','$60']],
+  17:[['W-184 · R-6','W-184 · R-6','4 Jan','1 月 4 日'],['C17 · Manifest','C17 · 清单','W-184 · R-6','W-184 · R-6']],
+  24:[['W-184 · Received','W-184 · 签收','4 Jan / 6 Jan due','1 月 4 日 / 6 日截止'],['R-6 · Issued','R-6 · 签发','15 Dec / 17 Dec visit','12 月 15 日 / 17 日就诊']],
+  30:[['B8 · Verified','B8 · 已核实','1 × $110','1 笔 × $110'],['Individual checks','逐笔核查','7 open','7 笔待核']]
+ }[id]
+ return samples?'<div class="exhibit">'+list(samples.map(([a,b,c,d])=>'<div><small>'+t(a,b)+'</small><b>'+t(c,d)+'</b></div>'))+'</div>':''
 }
-function review(r,p){
- const x=r.history[p],id=x.id,c=CASES[id],show=r.daily||id>=3||pref.early
- return '<div class="reviewed">'+stamp(x)+h(t('Independent review','独立复核'))+'<h2>'+status(c)+'</h2></div>'+
+function consequence(r,p){
+ const x=r.history[p],id=x.id,sc=sceneAt(r,p)
+ return '<div class="sceneEnd">'+btn('photo',img(id*4+3),'frame',id*4+3,false,'aria-label="'+t('Enlarge closing panel','放大本案结尾插图')+'"')+'<p>'+tr(sc.out[x.choice])+'</p>'+evidenceCard(id)+(tr(sc.after)?'<p>'+tr(sc.after)+'</p>':'')+callback(r,p)+'</div>'
+}
+function ledger(){
+ const lines=[['Hospital statement','医院账单','$600'],['Guest fee · hospital bill','陪护费 · 医院账单','−$50'],['Other plan · settlement','其他保障 · 结算单','−$100'],['Deductible · policy ledger','免赔额 · 保单台账','−$50'],['Eligible balance','计算基数','$400'],['80% · limit $340','80% · 上限 $340','$320']]
+ return '<div class="ledger">'+h(t('Member copy · Inpatient care','会员联 · 住院费用'))+list(lines.map(([en,zh,n])=>'<div><span>'+t(en,zh)+'</span><b>'+n+'</b></div>'))+'</div>'
+}
+function verdict(r,p){
+ const x=r.history[p],c=CASES[x.id]
+ return '<div class="reviewed">'+stamp(x)+h(t('Independent review','独立复核'))+'<h2>'+status(c)+'</h2></div>'
+}
+function review(r,p,summary=true){
+ const x=r.history[p],id=x.id,c=caseAt(r,p),show=r.daily||id>=3||pref.early
+ return (summary?verdict(r,p):'')+
  '<p class="proposal">'+t('You chose ','你的建议为「')+tr(c.choices[x.choice])+t('','」')+'</p>'+
  (!x.correct?'<p class="explain">'+tr(c.errors[x.choice-1])+'</p>':'')+
- '<p>'+tr(c.why)+'</p>'+
+ (id===31?ledger()+'<details class="math"><summary>'+t('Check the calculation','核对计算式')+'</summary><p>'+tr(c.why)+'</p></details>':'<p>'+tr(c.why)+'</p>')+
  '<div class="rewards"><strong>'+t('Trust ','信任 ')+sign(x.trust)+'</strong>'+(show?'<span>'+t('Credits ','点数 ')+sign(x.coins)+'</span><span>'+t('Score ','得分 ')+sign(x.points)+'</span>':'')+'</div>'
 }
 function result(){
- const s=run,p=s.pos
- return '<div class="spread '+(quiet()?'single':'')+'">'+(quiet()?'':consequence(s,p))+'<section class="paper">'+person(s.deck[p])+review(s,p)+
+ const s=run,p=s.pos,x=s.history[p]
+ return '<div class="spread result '+(quiet()?'single':'')+'"><section class="paper resultTop">'+person(x.id)+verdict(s,p)+'</section>'+
+ (quiet()?'':consequence(s,p))+'<section class="paper resultBottom">'+review(s,p,false)+
  (s.trust===0?'<p class="explain">'+t('Trust has run out. This decision stands. The next examiner will take over.','信任已归零。复核结果不变，下一位核赔员将接手。')+'</p>':'')+
  btn('next',t('Continue','继续')+icon('arrow'),'primary big')+btn('history',tr(words.history),'link',p)+'</section></div>'
 }
@@ -125,9 +183,13 @@ function pair(inspect=false){
  const title=inspect?t('Before you stamp · up to +2 trust','盖章前 · 最多恢复 2 信任'):t('Optional evidence · +8 credits','选做证据题 · 8 点数')
  return '<section class="pair">'+h(title)+'<h3>'+tr(set.q)+'</h3>'+
  (result?'':'<small>'+t('Mark two. Tap again to unmark. One submission.','选两份，点已选项可撤销。仅可提交一次。')+'</small>')+
- '<div class="documents">'+list(order.map(i=>btn(inspect?'mark':'pin','<b>'+(selected.includes(i)?'✓':'○')+'</b><span>'+tr(set.docs[i])+'</span>',(selected.includes(i)?'picked ':'')+(result&&i<2?'right':''),i,!!result||selected.length===2&&!selected.includes(i),'aria-pressed="'+selected.includes(i)+'"')))+'</div>'+
- (result?'<div class="debrief"><strong>'+(result.correct?(inspect?t('Matched · trust +','吻合 · 信任 +')+result.gain:t('Matched · credits +8','吻合 · 点数 +8')):t('Review the supported pair','看一下有据可查的两份材料'))+'</strong>'+
- (inspect&&result.correct&&result.gain<2?t(' · capped at 100',' · 信任上限 100'):'')+'<ol><li>'+tr(set.docs[0])+'</li><li>'+tr(set.docs[1])+'</li></ol><p>'+tr(set.why)+'</p></div>':
+ '<div class="documents">'+list(order.map(i=>{
+ const picked=selected.includes(i),right=i<2
+ const note=result&&(picked||right)?'<small class="paperMark">'+(picked?(right?t('Your match','已选 · 正确'):t('Your pick · unsupported','已选 · 依据不足')):t('Needed','漏选'))+'</small>':''
+ return btn(inspect?'mark':'pin','<b aria-hidden="true">'+(result?(right?'✓':picked?'×':'–'):picked?'✓':'○')+'</b><span>'+tr(set.docs[i])+note+'</span>',(picked?'picked ':'')+(result&&right?'right':''),i,!!result||selected.length===2&&!selected.includes(i),'aria-pressed="'+picked+'"')
+ }))+'</div>'+
+ (result?'<div class="debrief" role="status"><strong>'+(result.correct?(inspect?t('Matched · trust +','吻合 · 信任 +')+result.gain:t('Matched · credits +8','吻合 · 点数 +8')):t('Pair missed · no penalty','配对有误 · 不扣分'))+'</strong>'+
+ (inspect&&result.correct&&result.gain<2?t(' · capped at 100',' · 信任上限 100'):'')+'<p>'+tr(set.why)+'</p></div>':
  btn(inspect?'verify':'submit',t('Check pair','核对两份材料')+'　'+selected.length+'/2','primary big','',selected.length!==2))+
  (inspect?btn('close',t('Back to file','回到档案'),'border big'):'')+'</section>'
 }
@@ -135,16 +197,16 @@ const plans=[['Member callbacks','回访会员'],['Quality check','质量检查'
 function resting(){
  const s=run, k=shift(s),b=BRIDGES[k],x=!s.daily&&s.history[b.file-1]
  const recap=quiet()?'':'<div class="sceneEnd">'+img((b.file-1)*4+3,'wide')+h(t('Looking back · ','回看 · ')+profile(b.file-1))+'<p>'+tr(b.recap[x.correct?0:1])+'</p><p>'+tr(b.close)+'</p></div>'
- return '<div class="spread breakpage"><section>'+recap+'<div class="panelDark">'+h(shiftLabel(k)+t(' complete','完成'))+'<h2>'+H.correctToday(s)+t(' of 4 correct',' / 4 判对')+'</h2><p>'+t('Bonus credits +','奖励点数 +')+s.bonus+'　'+t('Trust restored +','恢复信任 +')+s.healed+'</p>'+btn('tools',tr(words.tools)+' · '+s.coins+icon('arrow'),'take')+'</div></section>'+
- '<div class="paper">'+(s.daily?'':pair()+'<hr>')+h(t('Staff the next shift','安排下一班'))+'<h3>'+t('Choose who takes the second chair','选一位同事坐第二把椅子')+'</h3>'+
+ return '<div class="spread breakpage"><section>'+recap+'<div class="panelDark">'+h(shiftLabel(k)+t(' complete','完成'))+'<h2>'+H.correctToday(s)+t(' of 4 correct',' / 4 判对')+'</h2><p>'+t('Bonus credits +','奖励点数 +')+s.bonus+(s.healed?'　'+t('Trust restored +','恢复信任 +')+s.healed:'')+'</p>'+(!s.daily?'<small>'+t('Evidence pairs ','已配对证据 ')+H.storyStats(s).packets+'/7</small>':'')+'</div></section>'+
+ '<div class="paper">'+(s.daily?'':pair()+'<hr>')+btn('tools',icon('mark')+tr(words.tools)+' · '+s.coins+t(' credits',' 点数')+icon('arrow'),'take wallet')+h(t('Staff the next shift','安排下一班'))+'<h3>'+t('Choose who takes the second chair','选一位同事坐第二把椅子')+'</h3>'+
  (!s.daily&&!s.packets[k]?'<small>'+t('Choosing a team skips the unfinished puzzle.','直接选排班将跳过未提交的证据题。')+'</small>':'')+
- list(plans.map((plan,i)=>btn('plan','<span><strong>'+tr(plan)+'</strong><small>'+tr([['Up to +6 trust now, counts even at 100','立刻恢复最多 6 信任，满分也计入选择'],['+15 credits with 3 or 4 right next shift','下班次判对至少 3 份，另获 15 点数'],['One extra scan next shift','下一班多一次扫描']][i])+'</small></span>'+icon('arrow'),'plan big',i)))+'</div></div>'
+ list(plans.map((plan,i)=>btn('plan','<span><strong>'+tr(plan)+'</strong><small>'+tr([['Up to +6 trust now, counts even at 100','立刻恢复最多 6 信任，满分也计入选择'],s.daily||k===6?['+15 credits for 3 or 4 right. Paid at close, too late to spend.','下班判对至少 3 份加 15 点数，结算时本局已结束，无法消费。']:['+15 credits with 3 or 4 right next shift','下班次判对至少 3 份，另获 15 点数'],['One extra scan next shift','下一班多一次扫描']][i])+'</small></span>'+icon('arrow'),'plan big',i)))+'</div></div>'
 }
 function comparison(){
  const solved=run.packets[2]?.correct,guess=subtraction||run.comparisonValue
  return '<div class="spread"><div class="sceneEnd">'+img(48,'wide')+'<p>'+t('Someone has iced “100%” on a cake. On this side of the partition, two pages land on the counter.','蛋糕上用奶油写着“100%”。隔板这边，两页纸落在柜台上。')+'</p></div><div class="paper">'+h(t('All counters · Monday 4 January','所有柜台 · 1 月 4 日周一'))+'<div class="totals"><div>'+t('Accepted packets','已收件')+'<h2>228</h2></div><div>'+t('Linked by 7 Jan','截至 7 日已关联')+'<h2>211 / 211</h2></div></div>'+
  (solved||guess?'<p>'+(solved?t('You recognise the lists you paired yesterday. Before Ada takes a pencil, you circle the gap.','正是你昨天比对的两张表。没等纪安拿笔，你就圈出了差额。'):Number(guess)===17?t('You spot the missing seventeen before Ada reaches for her pencil.','纪安还没拿笔，你已经看出了少算的十七份。'):t('Ada turns the two pages so both headings are visible.','纪安把两页摊平，让表头都露出来。'))+'</p><h2>228 − 211 = 17</h2><p>'+t('Seventeen packets outside the count. One person can submit several. Even one packet can be an attachment. The figures say nothing about intent.','有 17 份收件没算在内。同一个人可以交几次，其中一份也可能只是补件。数字本身说明不了动机。')+'</p>'+btn('compared',tr(words.continue)+icon('arrow'),'primary big'):
- '<h3>'+t('How many accepted packets are outside the count?','多少份已收材料没算在内？')+'</h3><input type="number" inputmode="numeric" id="answerCount" min="0" max="228" aria-label="'+t('Number of packets','份数')+'">'+btn('compare',t('Compare the registers','对照登记簿'),'primary big')+btn('compare',t('Let Ada show me','请纪安演示'),'link'))+'</div></div>'
+ '<h3>'+t('How many accepted packets are outside the count?','多少份已收材料没算在内？')+'</h3><input type="number" inputmode="numeric" id="answerCount" required step="1" min="0" max="228" aria-label="'+t('Number of packets','份数')+'">'+btn('compare',t('Compare the registers','对照登记簿'),'primary big')+btn('showCount',t('Let Ada show me','请纪安演示'),'link'))+'</div></div>'
 }
 function endingText(r){
  const n=H.finale(r),end=ENDS[n-1],stats=H.storyStats(r),p=r.history.length, last=r.history.at(-1), sample=r.history.find(x=>!x.correct)||r.history[26]
@@ -192,15 +254,23 @@ function toolsPanel(){
  return '<div class="tool '+(need>=0?'dep':'')+'"><div><strong>'+tr(u.name)+'</strong><p>'+tr(u.desc)+'</p><small>'+(done(s)&&!owns?t('Run closed','本局已结束'):reasons.join(' · '))+'</small></div>'+btn('buy',owns?'✓':t('Buy ','购买 ')+u.cost,'border',i,!H.canBuy(s,i),'aria-label="'+tr(u.name)+' '+u.cost+'"')+'</div>'
  }))+(s.daily||s.early||s.pos>=12?'':'<p>'+t('More tools open on files 04, 05, 09 and 13. Reveal them early in Settings.','第 04、05、09、13 份逐步开放。可在设置中提前显示。')+'</p>')
 }
+function updateLabel(id){
+ if(!onStory())return ''
+ const n=follow[id+1]
+ if(!n||!run.history[n-1])return ''
+ const add=id===20?t(' · 7 open',' · 另七份待查'):id===10?t(' · additional',' · 补付'):''
+ return '<small class="follow">'+t('Later ','后续 ')+two(n)+' · '+status(CASES[n-1])+add+'</small>'
+}
 function historyPage(){
- const p=detail,x=run.history[p],id=x.id,c=CASES[id]
- const future=run.history.flatMap((y,j)=>j>p&&CASES[y.id].links.includes(id+1)?[btn('history',t('Later file ','后续档案 ')+bookNum(y.id),'link',j)]:[])
- return person(id)+(run.daily?'':h(reviewDate(p))+pagePics(id,true))+facts(id)+review(run,p)+(run.daily?'':consequence(run,p)+links(id)+list(future))+
+ const p=detail,x=run.history[p],id=x.id
+ const future=run.history.flatMap((y,j)=>j>p&&CASES[y.id].links.includes(id+1)?[btn('history',t('Later file ','后续档案 ')+bookNum(y.id)+' · '+tr(CASES[y.id].title),'link',j)]:[])
+ return person(id)+(run.daily?'':h(reviewDate(p)))+facts(id,caseAt(run,p))+review(run,p)+updateLabel(id)+
+ (run.daily?'':'<div class="fileLinks">'+links(id)+list(future)+'</div>'+pagePics(id,true)+consequence(run,p))+
  btn('book',tr(words.book),'border big')
 }
 function book(){
  return h(t('At review · incremental payments','复核当时 · 本次赔付')+' $'+run.paid)+
- list(run.history.map((x,p)=>btn('history',img('p'+CASES[x.id].avatar,'portrait')+'<span>'+bookNum(x.id)+'　'+profile(x.id)+'<small>'+tr(CASES[x.id].title)+'</small></span><strong>'+(x.correct?'✓ ':'↺ ')+status(CASES[x.id])+'</strong>','record big',p)))+
+ list(run.history.map((x,p)=>btn('history',img('p'+CASES[x.id].avatar,'portrait')+'<span>'+two(p+1)+'　'+profile(x.id)+'<small>'+tr(CASES[x.id].title)+'</small>'+updateLabel(x.id)+'</span><strong>'+(x.correct?'✓ ':'↺ ')+status(CASES[x.id])+'</strong>','record big',p)))+
  '<p>'+t('✓ Verified　↺ Corrected. Each entry keeps the decision at that time. Open it to see linked reviews.','✓ 核准　↺ 纠正。保留当时的决定，点开查看关联复核。')+'</p>'
 }
 function sceneStrip(k){
@@ -211,18 +281,43 @@ function sceneStrip(k){
  ['Qin brings back the borrowed chairs.','秦佩把借来的椅子搬回去。'],
  ['The packing tables fill again.','打包的长桌又坐满了人。'],
  ['Sun checks the signed record.','孙主任核对签收记录。'],
- ['After the last public lift.','最后一趟客梯停运后。'],
+ ['By the public lifts.','客梯旁。'],
  ['One fold. Date facing out.','只折一道，日期朝外。']]
  return '<div class="strip">'+img([140,137,139,136,141,138,142,143][k])+'<span>'+tr(captions[k])+'</span></div>'
 }
+function inquiry(p){
+ const row=[
+ [32,'Sun holds the reconciled list.','孙主任拿到了核对完毕的清单。','Independent review of responsibility continues.','责任仍待独立调查。'],
+ [31,'One B8 bill matched a visit. Seven remain open.','B8 中一笔已核实，另七笔待查。','Can each open item be traced after handover?','交接后，每笔未结件还能追查吗？'],
+ [28,'The corrected service date changed the benefit year.','就诊日期更正后，适用的保障年度也变了。','Tomorrow Sun reviews whether the old queue can close.','明天孙主任评估旧队列能否停用。'],
+ [25,'W-184 proves delivery. The clinic authenticated R-6.','W-184 证明按时交件，诊所核实了 R-6。','The other packets still need individual review.','其他材料仍需逐件复核。'],
+ [24,'Both managers certified completion after seeing the exceptions.','两名负责人收到异常清单后仍签署了全部完成证明。','Responsibility is under independent review.','责任归属由独立调查确定。'],
+ [23,'The instruction to omit unresolved packets came after both acknowledgements.','双方确认收到清单后，才有了排除未结件的指令。','What did the final certificate actually say?','最后的证明是怎么写的？'],
+ [22,'Both managers acknowledged the same list on 6 Jan.','两位负责人 1 月 6 日确认收到同一清单。','What did they do next?','之后做了什么？'],
+ [21,'The signed list dates the 17 unresolved packets to 6 Jan.','签字清单表明 1 月 6 日仍有 17 份待处理。','Who saw it? Separately, why do eight bills share B8?','谁见过清单？另一条线索是八张票据为何同为 B8？'],
+ [18,'W-184 is on the C17 manifest.','C17 清单上有 W-184。','Can Records match and verify the referral itself?','档案组能找到并核验转诊单原件吗？'],
+ [17,'Shu’s copy lists 17 numbered packets in C17.','温舒的副本列出了 C17 的 17 个编号。','Which attachments travelled with them?','里面有哪些附件？'],
+ [16,'Dispatch records name C17.','发运记录里出现了 C17。','What was inside?','里面装了什么？'],
+ [15,'The meeting extract excludes unresolved packets.','会议摘录说明统计排除了待处理件。','Who knew about that scope?','哪些人知情？'],
+ [13,'228 received. 211 linked. The report omits 17 packets.','收件 228 份，关联 211 份，报表漏了 17 份。','Where did the other packets go?','其余材料去了哪里？'],
+ [9,'A blank receipt field takes the indexing date.','收件日为空时，系统自动填入录入日。','Does that explain the missing attachments?','这能解释附件失踪吗？'],
+ [7,'Sun paused deadline closures and included closed cases in the review.','孙主任已暂停逾期结案，并把已结案卷纳入回查。','Where is the referral on Yan’s receipt?','罗燕回执上的转诊单在哪里？'],
+ [1,'Mei has a Monday stamp and a Thursday confirmation.','乔梅的回执盖着周一的章，确认单却写着周四。','Why are the dates different?','两个日期为什么不一样？']
+ ].find(a=>a[0]<=p)
+ return '<aside class="inquiry">'+h(t('Evidence so far','已有证据')+' · '+two(row[0]))+'<p>'+t(row[1],row[2])+'</p>'+h(t('Still open','未解事项'))+'<p>'+t(row[3],row[4])+'</p></aside>'
+}
 function journal(){
  const r=run
- return (r.history.length?'':'<p>'+t('The first entry follows your first stamp.','盖下第一枚印章后，就有记录了。')+'</p>')+
- list(r.history.map((x,p)=>{
-  const k=Math.floor(p/4),b=BRIDGES[k],s=SCENES[p],isClose=p%4===3&&b&&(r.route.length>k||r.phase==='break'&&shift(r)===k)
-  return (p%4?'':'<hr>'+h(shiftLabel(k)+'　'+reviewDate(p))+'<h3>'+label(p)+'</h3>'+sceneStrip(k))+
-  btn('history',bookNum(p)+'　'+profile(p)+'　'+status(CASES[p]),'link',p)+'<p>'+tr(s.after||['',''])+'</p>'+callback(r,p)+
-  (isClose?'<p>'+tr(b.close)+'</p>'+(r.packets[k]?'<p>'+tr(PUZZLES[k].why)+'</p>':'')+(r.route.length>k?h(tr(plans[r.route[k]])):''):'')
+ if(!r.history.length)return '<p>'+t('The first entry follows your first stamp.','盖下第一枚印章后，就有记录了。')+'</p>'
+ const last=(r.history.length-1)>>2
+ return inquiry(r.history.length)+list(Array.from({length:last+1},(_,i)=>{
+  const k=last-i,at=k*4,b=BRIDGES[k],isClose=b&&(r.route.length>k||r.phase==='break'&&shift(r)===k)
+  return '<details class="day" '+(i===0?'open':'')+'><summary>'+shiftLabel(k)+' · '+label(at)+'<small>'+reviewDate(at)+'</small></summary>'+sceneStrip(k)+
+   list(r.history.slice(at,at+4).map((x,j)=>{
+    const p=at+j,s=sceneAt(r,p)
+    return btn('history',bookNum(p)+'　'+profile(p)+'　'+status(CASES[p])+icon('arrow'),'link',p)+'<p>'+ (tr(s.after)||tr(s.out[x.choice]))+'</p>'+callback(r,p)
+   }))+
+   (isClose?'<div class="note"><p>'+tr(b.close)+'</p>'+(r.packets[k]?'<p>'+tr(PUZZLES[k].why)+'</p>':'')+(r.route.length>k?h(tr(plans[r.route[k]])):'')+'</div>':'')+'</details>'
  }))
 }
 function badges(){
@@ -253,14 +348,26 @@ function menu(){
  const items=r?['home',...r.history.length?['book']:[],...r.daily?[]:['journal'],...(assist()||r.pos>=3)?['tools']:[],'badges','gallery','help','settings','restart']:['story','daily','gallery','help','settings']
  return '<div class="menu">'+list(items.map(k=>btn(k,tr(words[k])+icon('arrow'),'plan big')))+(onStory()&&!done(r)?btn('quick',quiet()?tr(words.scene):t('Quick desk','快捷核赔'),'border big'):'')+'</div>'
 }
-const dialogs={book,menu,gallery,journal,tools:toolsPanel,settings,help,badges,history:historyPage,inspect:()=>pair(true),card:()=>endingText(d.cards[detail])+btn('gallery',tr(words.gallery),'border big'),photo:()=>img(detail,'wide')+'<p>'+tr(SCENES[Math.floor(detail/4)].beats[detail%4])+'</p>',
+function zoom(){
+ const id=Math.floor(detail/4),i=detail%4,seen=run.history[id],sc=seen?sceneAt(run,id):SCENES[id]
+ const max=seen?4:3
+ const text=i<3?tr(sc.beats[i]):tr(sc.out[seen.choice])
+ return '<div class="zoom">'+img(detail,'wide')+'<p>'+text+'</p><div>'+btn('slide','← '+t('Previous','上一幅'),'border',-1,i===0)+'<small>'+ (i+1)+' / '+max+'</small>'+btn('slide',t('Next','下一幅')+' →','border',1,i===max-1)+'</div></div>'
+}
+const dialogs={book,menu,gallery,journal,tools:toolsPanel,settings,help,badges,history:historyPage,inspect:()=>pair(true),card:()=>endingText(d.cards[detail])+btn('gallery',tr(words.gallery),'border big'),photo:zoom,
  restart:()=>'<p>'+t('Replace the current '+mode()+' run? The other mode, best scores and collected endings will stay.','确定重开当前的'+mode()+'？另一模式、最高分和已收集结局不受影响。')+'</p>'+btn('confirm',tr(words.restart),'primary big')+btn('close',t('Cancel','取消'),'border big')}
 function pop(k,i=0,keep=false){
- if(!panel.open)returnFocus=doc.activeElement
+ if(!panel.open){returnFocus=doc.activeElement;trail=[]}
+ else if(!keep&&modal!==k&&['history','photo','card'].includes(k)){
+  trail.push({k:modal,i:detail,y:panel.scrollTop,open:[...panel.querySelectorAll('details')].map(el=>el.open)})
+ }else if(!keep&&modal!==k)trail=[]
  const previous=panel.open&&keep?doc.activeElement:null
  modal=k;detail=i
  const y=keep?panel.scrollTop:0
- panel.innerHTML='<div class="pophead"><h2 id="panelTitle">'+tr(words[k])+'</h2>'+btn('lang',t('中文','EN'),'lang')+ib('close','close',t('Close','关闭'))+'</div><div class="inside">'+dialogs[k]()+'</div>'
+ const opened=keep?[...panel.querySelectorAll('details')].map(v=>v.open):[]
+ panel.classList.toggle('cinema',k==='photo')
+ panel.innerHTML='<div class="pophead">'+(trail.length?btn('backPanel','←','back','',false,'aria-label="'+t('Back','返回')+'"'):'')+'<h2 id="panelTitle">'+tr(words[k])+'</h2>'+btn('lang',t('中文','EN'),'lang')+ib('close','close',t('Close','关闭'))+'</div><div class="inside">'+dialogs[k]()+'</div>'
+ if(keep)panel.querySelectorAll('details').forEach((v,j)=>v.open=!!opened[j])
  if(!panel.open)panel.showModal()
  const ref=previous?.dataset?.a
  const choice=ref&&panel.querySelector('[data-a="'+ref+'"][data-i="'+previous.dataset.i+'"]:enabled')
@@ -268,7 +375,7 @@ function pop(k,i=0,keep=false){
  panel.scrollTop=y
 }
 function closePanel(){
- modal=''
+ modal='';trail=[]
  if(panel.open)panel.close()
  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true})
  else if(returnFocus?.dataset?.a)doc.querySelector('[data-a="'+returnFocus.dataset.a+'"]')?.focus({preventScroll:true})
@@ -285,14 +392,14 @@ function render(reset=true){
 }
 function newGame(k){
  const daily=k==='daily'
- const r=H.start(daily?now():Math.floor(Math.random()*0x7fffffff),daily)
- r.early=pref.early
+ const r=H.start(daily?now():Math.floor(Math.random()*0x7fffffff),daily,d[k])
+ r.early=pref.early;r.priorReviews=0
  d[k]=r
 }
 function openMode(k,restart=false){
  closePanel()
  if(k!=='title'&&(restart||!d[k]||k==='daily'&&d.daily.seed!==now()))newGame(k)
- d.view=k;run=d[k]||null;showScene=false;subtraction=''
+ d.view=k;run=d[k]||null;subtraction=''
  save();render()
 }
 function blockedByDate(){
@@ -309,6 +416,18 @@ function act(a,i){
  if(a==='ack'){Vault.ack();warning();return}
  if(blockedByDate())return
  if(a==='close'){closePanel();return}
+ if(a==='backPanel'){
+  const prev=trail.pop()
+  if(!prev)return
+  const from=modal,idx=detail
+  modal=prev.k
+  pop(prev.k,prev.i)
+  panel.querySelectorAll('details').forEach((v,j)=>v.open=!!prev.open[j])
+  panel.scrollTop=prev.y
+  panel.querySelector('[data-a="'+from+'"][data-i="'+idx+'"]')?.focus({preventScroll:true})
+  return
+ }
+ if(a==='slide'){pop('photo',detail+i,true);panel.scrollTop=0;live(panel.querySelector('.zoom p').textContent);return}
  if(dialogs[a]){pop(a,i);return}
  if(a==='home'){openMode('title');return}
  if(a==='daily'||a==='story'){openMode(a);return}
@@ -318,15 +437,20 @@ function act(a,i){
  }
  if(['lang','early','sound','still','quickmode','quick'].includes(a)){
   if(a==='lang')pref.lang=1-pref.lang
-  else if(a==='quick'){closePanel();if(quiet())showScene=true;else{pref.quick=true;showScene=false}}
-  else if(a==='quickmode'){pref.quick=!pref.quick;showScene=false}
+  else if(a==='quick'){closePanel();pref.quick=!pref.quick}
+  else if(a==='quickmode'){pref.quick=!pref.quick}
   else pref[a]=!pref[a]
   for(const r of [d.story,d.daily])if(r)r.early=pref.early
   save();render(a==='quick');if(modal)pop(modal,detail,true)
   return
  }
  const r=run
- if(a==='compare'){subtraction=$('#answerCount').value||'-';r.comparisonValue=subtraction;save();render();return}
+ if(a==='compare'||a==='showCount'){
+  const field=$('#answerCount')
+  if(a==='compare'&&!field.reportValidity())return
+  subtraction=a==='showCount'?'-':field.value
+  r.comparisonValue=subtraction;save();render();return
+ }
  if(a==='compared'){r.compared=true;save();render();return}
  if(!r)return
  const e=a==='plan'?'next':a
@@ -340,16 +464,16 @@ function act(a,i){
  if(!r.daily&&done(r))d.cards[H.finale(r)]=JSON.parse(JSON.stringify(r))
  save()
  if(a==='mark'||a==='verify'||a==='buy'){
-  header();pop(modal,detail,true)
+  header();if(a==='buy')main.innerHTML=display()
+  pop(modal,detail,true)
   if(a==='verify')panel.querySelector('.debrief')?.scrollIntoView({block:'nearest'})
   return
  }
  const same=['scan','hint','pin','submit'].includes(a)
- if(a==='next'||a==='plan')showScene=false
  render(!same)
  if(a==='pin')doc.querySelector('[data-a=pin][data-i="'+i+'"]')?.focus({preventScroll:true})
  if(a==='scan'||a==='hint'){live(a==='scan'?t('One option ruled out','已排除一项'):tr(H.current(r).hint));$('#file')?.focus({preventScroll:true})}
- if(a==='hint')$('.note')?.scrollIntoView({block:'nearest'})
+ if(a==='hint')$('.hint')?.scrollIntoView({block:'nearest'})
  if(a==='submit')$('.debrief')?.scrollIntoView({block:'nearest'})
  if(a==='answer'){
   const x=r.history.at(-1)
@@ -367,6 +491,13 @@ doc.addEventListener('click',ev=>{
  act(el.dataset.a,el.dataset.i===''?undefined:+el.dataset.i)
 })
 doc.addEventListener('keydown',e=>{
+ if(e.repeat||e.isComposing)return
+ if(!panel.open&&e.target.id==='answerCount'&&e.key==='Enter'){e.preventDefault();act('compare');return}
+ if(panel.open&&modal==='photo'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  const step=e.key==='ArrowLeft'?-1:1,el=panel.querySelector('[data-a=slide][data-i="'+step+'"]:enabled')
+  if(el){e.preventDefault();el.click()}
+  return
+ }
  if(panel.open||!run||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return
  const a='abc'.indexOf(e.key.toLowerCase())
  if(a>=0&&run.phase==='play'&&$('#file')){e.preventDefault();act('answer',a)}
@@ -380,5 +511,7 @@ function tick(){
  if(currentDay!==now()){currentDay=now();if(!blockedByDate()&&!run)render(false)}
 }
 setInterval(tick,10000);doc.addEventListener('visibilitychange',tick)
-if(!blockedByDate())render()
+if(typeof artURL!=='function'||typeof H==='undefined'||typeof CASES==='undefined'||typeof SCENES==='undefined'||typeof PAPERS==='undefined')showRetry()
+else if(!blockedByDate())render()
+
 

@@ -6,30 +6,64 @@ const Vault=(()=>{
  const tab=Date.now().toString(36)+Math.random().toString(36).slice(2)
  const fresh=()=>({rev:0,view:'title',story:null,daily:null,cards:{},bests:{},prefs:{lang:/^zh/i.test(navigator.language)?1:0,quick:false,early:false,sound:false,still:matchMedia('(prefers-reduced-motion:reduce)').matches}})
  let available=true,stale=false,recovered=false,seen=null,good=null
+ const record=x=>x&&typeof x==='object'&&!Array.isArray(x)
+ const validPrefs=p=>record(p)&&[0,1].includes(p.lang)&&['quick','early','sound','still'].every(k=>typeof p[k]==='boolean')
+ const validMode=(r,mode)=>H.valid(r)&&r.daily===(mode==='daily')&&(r.compared===undefined||typeof r.compared==='boolean')
+ const validCard=([n,r])=>/^[1-8]$/.test(n)&&H.valid(r)&&H.finale(r)===+n
+ const validBest=([n,v])=>/^\d{8}$/.test(n)&&Number.isSafeInteger(v)&&v>=0&&v<=3000
+ const modes=['story','daily']
  function decode(raw){
   try{
-   let d=JSON.parse(raw)
-   if(![d.cards,d.bests].every(v=>v&&typeof v==="object"&&!Array.isArray(v)))return
-   if(!Number.isSafeInteger(d.rev)||d.rev<0||!['title','story','daily'].includes(d.view)||
-    d.view!=='title'&&!d[d.view]||![0,1].includes(d.prefs.lang)||!['quick','early','sound','still'].every(k=>typeof d.prefs[k]==='boolean'))return
-   for(let mode of ['story','daily']){
-    const r=d[mode]
-    if(r!==null&&(!H.valid(r)||r.daily!==(mode==='daily')||r.compared!==undefined&&typeof r.compared!=='boolean'))return
-   }
-   if(!Object.entries(d.cards).every(([n,r])=>/^[1-8]$/.test(n)&&H.valid(r)&&H.finale(r)===+n))return
-   if(!Object.entries(d.bests).every(([n,v])=>/^\d{8}$/.test(n)&&Number.isSafeInteger(v)&&v>=0&&v<=3000))return
+   const d=JSON.parse(raw)
+   if(!record(d)||!record(d.cards)||!record(d.bests)||!validPrefs(d.prefs))return
+   if(!Number.isSafeInteger(d.rev)||d.rev<0||!['title',...modes].includes(d.view)||
+      d.view!=='title'&&!d[d.view])return
+   for(const mode of modes)if(d[mode]!==null&&!validMode(d[mode],mode))return
+   if(!Object.entries(d.cards).every(validCard)||!Object.entries(d.bests).every(validBest))return
    return d
   }catch{return null}
+ }
+ // Corruption in one run, score or ending must not roll back the other
+ // run's last stamp. Salvage only independently verifiable whole records.
+ // Never mix ledger fields, reconstruct missing choices or award a bonus.
+ function recover(raw,base){
+  let d
+  try{d=JSON.parse(raw)}catch{return base}
+  if(!record(d))return base
+  const out=base||fresh()
+  for(const mode of modes){
+   if(!validMode(d[mode],mode))continue
+   out[mode]=d[mode]
+   if(d.view===mode){
+    out.view=mode
+    if(validPrefs(d.prefs))out.prefs=d.prefs
+   }
+  }
+  if(d.view==='title'){
+   out.view='title'
+   if(validPrefs(d.prefs))out.prefs=d.prefs
+  }
+  for(const mode of modes)if(out[mode])out[mode].early=out.prefs.early
+  if(record(d.cards))for(const e of Object.entries(d.cards))if(validCard(e))out.cards[e[0]]=e[1]
+  if(record(d.bests))for(const e of Object.entries(d.bests))if(validBest(e))out.bests[e[0]]=Math.max(out.bests[e[0]]||0,e[1])
+  if(out.daily?.score&&/^\d{8}$/.test(out.daily.seed)){
+   const day=out.daily.seed
+   out.bests[day]=Math.max(out.bests[day]||0,out.daily.score)
+  }
+  return out
  }
  function read(){
   try{
    seen=localStorage.getItem(key)
    const d=decode(seen)
    if(d){good=seen;return d}
-   good=localStorage.getItem(backup)
-   if(seen!==null||good!==null)recovered=true
-   const b=decode(good)
-   if(b)return b
+   const prev=localStorage.getItem(backup)
+   if(seen!==null||prev!==null)recovered=true
+   const b=recover(seen,decode(prev)||recover(prev))
+   if(b){
+    const snapshot=JSON.stringify(b)
+    if(decode(snapshot)){good=snapshot;return b}
+   }
    good=null
   }catch{available=false}
   return fresh()
