@@ -1,6 +1,6 @@
 # The Second Copy | 第二联
 
-**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [20 playtest repairs · 复测修复记录](docs/playtest.md)
+**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [Original 20 findings · 首轮复测](docs/playtest.md) · [Follow-up repairs · 后续修复](#revision-3)
 
 [Controls and rules · 操作与规则](docs/controls.md) · [Test results · 测试记录](docs/QA.md) · [Illustration inventory · 插画索引](docs/illustrations.tsv)
 
@@ -30,6 +30,20 @@ Open **index.html** with the project files alongside it, or open the self-contai
 - 在「菜单 → 设置」中可切换语言、提前显示工具、开关声音、减少动效或隐藏剧情。案件簿保留初审时实际经历的版本。只有班间证据题计入结局所需的证据数量。
 - 进度仅保存在当前浏览器、当前来源中。页面过期时须重载。重开一种模式会保留另一模式、每日纪录和已解锁结局。把离线文件移到新位置后，浏览器可能使用独立存档。
 
+## Revision 3
+
+The follow-up audit found eight regressions and four older issues. This release keeps the same rules, save namespace, benefits and Daily draws. It preserves previously stamped decisions. The original playtest and screen captures describe an earlier build.
+
+后续复测发现八项回归问题和四项旧问题。本版保留原规则、存档、赔付金额和每日出题方式，已盖章的案件仍可按当时的版本回看。首轮复测和截图记录的是上一版。
+
+| Area | Change · 改动 | Reproduction |
+|---|---|---|
+| Saves | Recover a missing ending from a validated completed run in either checkpoint. Keep Reload available in a stale Daily tab across midnight. 已验证的终局存档可恢复遗失的结局卡。过期页面跨日后仍可重新载入。 | [Recovery tests](tests/recovery-v3.cjs) |
+| Desk | Update trust warnings and inspection marks immediately. Restore keyboard focus to the original illustration. Keep the calculation expanded during language changes. 查验后立即刷新风险提示与标记。返回时焦点回到原图，切换语言保留展开的算式。 | [Interaction tests](tests/desk-v3.cjs) |
+| Files | Show the destination title and service date for all 29 prior links, including nine restored shortcuts. Explain Daily play order separately. 29 处关联档案均标明目标标题和就诊日，恢复其中九处快捷入口。每日挑战单独说明出题顺序。 | [Link tests](tests/links-v3.cjs) |
+| Story | Use the handover date in the journal. Supply the missing context when resuming older saves. The training example explains the actual recommendation and correction with identifying details removed. 日志写明交接日期，旧档续玩补足情节。教学案例匿名展示本次初审建议和具体更正原因。 | [Continuity tests](tests/story-v3.cjs) |
+| Regression | Exercise all 96 recommendations in both languages and six views across ten screen settings. 两种语言分别测试全部 96 个选项，在十种屏幕设置下核对六个画面。 | [Browser coverage](tests/coverage-v3.cjs) |
+
 ## Handover | 交接
 
 | File | Purpose · 用途 |
@@ -53,12 +67,14 @@ The game needs no build step. From this folder use Node 20+ to rebuild the stand
 ```sh
 node build.cjs ../The-Second-Copy.html
 node tests/check-engine.cjs
+node tests/story-v3.cjs
 node tests/reading.cjs
 node tests/art.cjs
 npm install --no-save playwright
 npx playwright install chromium webkit
 node tests/storage.cjs
 node tests/offline.cjs
+node tests/recovery-v3.cjs
 SHOTS=1 node tests/browser.cjs
 SHOTS=1 BROWSER=webkit node tests/browser.cjs
 ```
@@ -66,6 +82,22 @@ SHOTS=1 BROWSER=webkit node tests/browser.cjs
 Set CHROMIUM to a custom executable if needed. Set BASE to the root HTTPS URL (with trailing slash) for the browser suite. The offline comparison always uses the local single file. Run the public parity check with `node tests/parity.cjs https://your-host.example/the-second-copy/`. Publish the root of this directory as static files. No environment variables are required by players.
 
 可通过 CHROMIUM 指定自备浏览器。浏览器套件可设置 BASE 为站点根网址，末尾带斜线。离线测试仍使用本地单文件。发布时将本目录作为静态站点根目录，玩家无须设置环境变量。
+
+For the browser checks below, serve the project folder locally or set BASE to the published site with a trailing slash. Each test creates its own disposable profiles. Browser automation uses desktop and simulated touch. It does not measure human reading speed or certify physical devices.
+
+以下浏览器测试需在本地启动静态服务器，或将 BASE 指向以斜线结尾的发布网址。测试均使用临时浏览器环境。触摸操作由模拟设备完成，未测量真人阅读时长。
+
+```sh
+export BASE=https://dennis-nmlee.github.io/the-second-copy/
+for BROWSER in chromium webkit
+do
+  export BROWSER
+  for suite in desk-update recovery-update desk-v3 links-v3 recovery-v3 coverage-v3
+  do
+    node tests/$suite.cjs || exit 1
+  done
+done
+```
 
 ## Direction and provenance | 创作与来源
 

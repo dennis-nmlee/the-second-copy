@@ -20,6 +20,9 @@ const Vault=(()=>{
       d.view!=='title'&&!d[d.view])return
    for(const mode of modes)if(d[mode]!==null&&!validMode(d[mode],mode))return
    if(!Object.entries(d.cards).every(validCard)||!Object.entries(d.bests).every(validBest))return
+   // An otherwise valid save can still be missing its newly earned replay.
+   const ending=d.story&&H.finale(d.story)
+   if(ending&&!d.cards[ending])return
    return d
   }catch{return null}
  }
@@ -34,6 +37,11 @@ const Vault=(()=>{
   for(const mode of modes){
    if(!validMode(d[mode],mode))continue
    out[mode]=d[mode]
+   // The verified terminal Story proves the ending even when the gallery
+   // copy failed validation. Keep it separate from later preference edits.
+   // An intact saved card from this checkpoint takes precedence below.
+   const ending=mode==='story'&&H.finale(d.story)
+   if(ending)out.cards[ending]=JSON.parse(JSON.stringify(d.story))
    if(d.view===mode){
     out.view=mode
     if(validPrefs(d.prefs))out.prefs=d.prefs
@@ -52,11 +60,30 @@ const Vault=(()=>{
   }
   return out
  }
+ // Older saves can contain a clean restart immediately after a gallery
+ // failure. The preceding Story is then the only remaining proof. Import
+ // just its missing replay, never the old run, balances or preferences.
+ function recoverPreviousEnding(d){
+  if(Object.keys(d.cards).length===8)return false
+  let r
+  try{r=JSON.parse(localStorage.getItem(backup))?.story}catch{return false}
+  if(!['won','lost'].includes(r?.phase)||!validMode(r,'story'))return false
+  const ending=H.finale(r)
+  if(d.cards[ending])return false
+  d.cards[ending]=r
+  return true
+ }
  function read(){
   try{
    seen=localStorage.getItem(key)
    const d=decode(seen)
-   if(d){good=seen;return d}
+   if(d){
+    if(recoverPreviousEnding(d)){
+     recovered=true
+     good=JSON.stringify(d)
+    }else good=seen
+    return d
+   }
    const prev=localStorage.getItem(backup)
    if(seen!==null||prev!==null)recovered=true
    const b=recover(seen,decode(prev)||recover(prev))

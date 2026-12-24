@@ -206,7 +206,9 @@ body:has(dialog[open]){overflow:hidden}
 .discrepancy{background:#ffedb5;padding:.4em .65em;border-bottom:1px dashed #b48741}
 .risk{color:#943726;font-weight:700}
 .duty{margin:-.4rem 0 1rem;font-size:.88rem;color:#fce6ad}
-.prior{display:flex;min-height:44px;gap:.6em;padding:.4em .15em;text-align:left;color:#225c57;font-size:.88rem;width:100%;border-block:1px dashed #c1baa9;border-radius:0}
+.prior{display:flex;min-height:44px;gap:.6em;padding:.24em .15em;text-align:left;color:#225c57;font-size:.88rem;line-height:1.27;width:100%;border-block:1px dashed #c1baa9;border-radius:0}
+.prior+.prior{border-top:none}
+.prior small{display:block;color:#465d59;font-size:.81rem;line-height:1.35;font-weight:400;font-variant-numeric:tabular-nums}
 .prior svg:last-of-type,.wallet svg:last-of-type{margin-left:auto}
 .dailyRef{font-variant-numeric:tabular-nums}
 .aids{margin-top:.45rem;gap:.3rem}
