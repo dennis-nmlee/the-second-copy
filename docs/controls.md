@@ -12,8 +12,8 @@
 | A / B / C | Stamps the corresponding visible option, in order. The shuffle survives reloads. | 按当前显示顺序选第一、二、三项并盖章。重载后顺序不变。 |
 | Enter · 回车 | Continues after review. A focused button receives its normal activation. | 复核后继续。若焦点在按钮上，执行该按钮的操作。 |
 | Tab / Shift + Tab / Escape | Move through controls in either direction. Escape dismisses an open panel. | 顺向或逆向移动焦点。按 Esc 关闭弹窗。 |
-| Scene · 现场 | Tap an opening illustration to enlarge it. All facts needed to decide appear in text. | 点开场插图可放大。判断所需事实都在文字里。 |
-| Quick desk / Read scene · 快捷核赔 / 阅读剧情 | Hide scenes or show the current one again. Change the default under Settings. | 隐藏剧情或重新读当前一幕。可在设置中调整默认值。 |
+| Scene · 现场 | Tap a panel to enlarge it. Use the arrow keys or Previous and Next. The final image unlocks after review. | 点图放大，方向键或上下一幅切换。复核后才显示第四幅。 |
+| Quick desk / Read scene · 快捷核赔 / 阅读剧情 | Hide or restore scenes for this and later files. Settings follows the same preference. | 隐藏或恢复本案和后续剧情，与设置同步。 |
 | Casebook · 案件簿 | Reopen a reviewed file to see the original proposal, disposition, linked reviews and Story reaction. | 重读原建议、当时的处理结果、已复核的关联档案以及故事中的反应。 |
 | My story · 我的故事 | Read developments and callbacks already reached in Story. | 回看已发生的情节、交接与回访。 |
 | Menu · 菜单 | Access tools, badges, endings, help, settings, return to title and restart where available. | 按当前进度进入团队升级、徽章、结局册、帮助、设置，也可返回标题或重新开始。 |

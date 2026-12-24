@@ -2,7 +2,7 @@
 
 ## Reproduce
 
-From the project root, run `node tests/check-engine.cjs` with Node 20 or newer. The suite uses built-in modules only. It reruns deterministic play and compares the complete simulation table with `docs/simulation.csv`. For an intentional rules change, `node tests/simulation.cjs --write` regenerates that table. The eight scripted routes and their answers are in `docs/routes.md`. Do not open that file before playing if you want to avoid spoilers.
+From the project root, run `node tests/check-engine.cjs` and `node tests/engine-update.cjs` with Node 20 or newer. The suite uses built-in modules only. It reruns deterministic play and compares the complete simulation table with `docs/simulation.csv`. For an intentional rules change, `node tests/simulation.cjs --write` regenerates that table. The eight scripted routes and their answers are in `docs/routes.md`. Do not open that file before playing if you want to avoid spoilers.
 
 Engine testing used Node 24.24.0. These are automated checks. The counts describe decisions, transitions and rendered text. The template pass evaluates the actual desk functions in a Node VM with a minimal document stub, local data and placeholder asset URLs. They give no human reading times or engagement data. Browser checks are separate.
 
@@ -29,6 +29,18 @@ Engine testing used Node 24.24.0. These are automated checks. The counts describ
 | Template replay | 192 localized decisions produced matching result and restored Casebook text. Six replay campaigns checked both prior-call outcomes, all staffing paths, the timing of journal disclosures and the subtraction after a solve, miss or skip. |
 | Endings | Eight ordinary routes passed at four seeds. Checks include priority overlaps, threshold misses, losses at 15 and 16, and loss on 32 after the full $3,221 had been reviewed. |
 
+## Daily distribution and recovery update
+
+The original draw seeded its first shuffle directly with the calendar date. Consecutive dates often picked the same file to omit from the available Payment positions. Across 2027 the least frequent file appeared 68 times and the most frequent appeared 113 times. One file was absent for 109 consecutive days. The new schedule shuffles the eight files of each family every four UTC days and assigns two unused entries per day, one in each shift. Shift order remains shuffled. The 2027 range is 91–92 appearances and the longest absence is six days. The calendar test checked all 32 files in each of 1,000 consecutive blocks, including month ends and leap days.
+
+Daily records from the initial release keep the previous deck for resume and same-day retry. A captured five-review legacy checkpoint retained its 570 points, 74 credits, $500 of reviewed payments, break plan and purchase. It finished at 1,020 points. A later date uses the new schedule. Story rules, prices, payments and storage namespace are unchanged.
+
+A damaged Daily ledger could previously cause a recent valid Story stamp to disappear when the entire record rolled back. The loader now restores each independently valid run or ending as a unit. The recovery test retained the latest corrected Story review while replacing the damaged Daily ledger with its earlier saved version. It also tested the reverse, independent damage to both saved snapshots, a broken preference and an invalid ending. The next committed record passed a clean reload. If neither copy has a valid run, the player still receives the recovery warning and starts that mode afresh.
+
+The browser comparison used the original public release in a clean Chromium profile. Only the local test profile was modified. With the unrelated Daily ledger damaged, the original resumed file 01 with zero reviews, no payment and 70 trust. The revised local version in Chromium and WebKit retained the unresolved corrected review, $80 paid and 63 trust. In both updated browsers the prior Daily also completed, retried unchanged and rolled to the next version at midnight UTC.
+
+For a browser comparison, serve the project locally on port 8080 and run `BASE=http://127.0.0.1:8080/ BROWSER=chromium node tests/engine-update.cjs --browser`. Repeat with `BROWSER=webkit`. The optional `BASELINE=1` flag expects the original rollback and previous schedule. The browser checks require Playwright. The default Node-only checks read the current project.
+
 ## Staffing enumeration
 
 Each row below covers all 2,187 possible seven-break schedules from fresh play, using checkpoints to reuse common prefixes. All 6,561 complete histories ended with 100 trust, 4,650 points and $3,221 paid. These perfect-decision sweeps do not test human difficulty.
@@ -47,10 +59,10 @@ Each accuracy row combines 1,000 date seeds starting January 1, 2027 with five b
 
 | Accuracy | Story completed / 5,000 | Daily completed / 5,000 |
 |---|---:|---:|
-| Random, one in three | 11 | 262 |
-| 50% | 346 | 1,185 |
-| 75% | 4,201 | 3,787 |
-| 90% | 4,991 | 4,822 |
+| Random, one in three | 11 | 266 |
+| 50% | 346 | 1,190 |
+| 75% | 4,201 | 3,776 |
+| 90% | 4,991 | 4,819 |
 | 100% | 5,000 | 5,000 |
 
 The CSV retains all 50 strategy rows with mean score, 10th percentile, median, 90th percentile, completion, mean files reached, purchases and counts of failures by shift in order. Scores include failures. There were no deadlocks in 50,000 completed simulations. Each saved final state passed replay. All 12 tools were reachable in Story. Daily intentionally excludes Quality circle.

@@ -1,5 +1,7 @@
 # Release verification · 交付验证
 
+[Second playtest and 20 repairs · 第二轮测试与修复](playtest.md)
+
 **25 December 2026 · local release.** The multi-file game and self-contained edition were tested independently. This record covers the local build. It does not establish public availability. All test names and scope are in [the plan](test-plan.md).
 
 **2026 年 12 月 25 日 · 本地版本。** 项目版和离线版分别测试。以下结果适用于本地版本，不能证明公网或中国大陆访问情况。
@@ -23,10 +25,10 @@
 
 The reading script models a first visit with all correct recommendations, all inspection and break records opened and callbacks, quality, paired staffing in rotation. It counts each document and unique passage once. It excludes repeated UI, dates in headers, extra review of past cases, setup, hints and alternative branches. The separate cake comparison contributes approximately another 40 words, depending on the branch.
 
-- English content contains 7,056 alphabetic words or 7,472 units including numbers and identifiers. At 180 words per minute, this gives approximately 39–42 minutes of reading. Allowing 18–23 minutes to compare evidence and decide suggests 57–65 minutes.
-- Simplified Chinese has 11,673 Han characters or 12,496 units including numerical and Latin groups. A separate working assumption of 300 Han characters per minute gives roughly 39 minutes of reading. Allowing 18–23 minutes of decisions yields about 57–62 minutes. These are design assumptions, not measurements.
+- English content contains 7,154 alphabetic words or 7,591 units including numbers and identifiers. At 180 words per minute, this gives approximately 40–42 minutes of reading. Allowing 18–23 minutes to compare evidence and decide suggests 58–65 minutes.
+- Simplified Chinese has 11,836 Han characters or 12,701 units including numerical and Latin groups. A separate working assumption of 300 Han characters per minute gives roughly 39 minutes of reading. Allowing 18–23 minutes of decisions yields about 57–62 minutes. These are design assumptions, not measurements.
 
-统计路线为全部判对，查阅所有原件与班间材料，轮流选择三种排班。每份材料只计一次，排除重复界面、其他结局、提示与回看。英文按每分钟 180 词估算，全程约 57 至 65 分钟。中文路线共 11,673 个汉字，单独按每分钟 300 字及 18 至 23 分钟决策时间估算，约 57 至 62 分钟。真人测试人数为零，均非实测。
+统计路线为全部判对，查阅所有原件与班间材料，轮流选择三种排班。每份材料只计一次，排除重复界面、其他结局、提示与回看。英文按每分钟 180 词估算，全程约 58 至 65 分钟。中文路线共 11,836 个汉字，单独按每分钟 300 字及 18 至 23 分钟决策时间估算，约 57 至 62 分钟。真人测试人数为零，均非实测。
 
 ## Repair log · 修复记录
 
