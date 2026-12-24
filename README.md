@@ -1,6 +1,6 @@
 # The Second Copy | 第二联
 
-**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [Original 20 findings · 首轮复测](docs/playtest.md) · [Follow-up repairs · 后续修复](#revision-3)
+**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [New edition · 新版](#revision-4) · [Original 20 findings · 首轮复测](docs/playtest.md) · [Follow-up repairs · 后续修复](#revision-3)
 
 [Controls and rules · 操作与规则](docs/controls.md) · [Test results · 测试记录](docs/QA.md) · [Illustration inventory · 插画索引](docs/illustrations.tsv)
 
@@ -29,6 +29,16 @@ Open **index.html** with the project files alongside it, or open the self-contai
 - 「每日挑战」有独立的八份档案，可重试。按 UTC 日期轮换，上海时间早八点更新，显示的是挑战所用的 UTC 日期。
 - 在「菜单 → 设置」中可切换语言、提前显示工具、开关声音、减少动效或隐藏剧情。案件簿保留初审时实际经历的版本。只有班间证据题计入结局所需的证据数量。
 - 进度仅保存在当前浏览器、当前来源中。页面过期时须重载。重开一种模式会保留另一模式、每日纪录和已解锁结局。把离线文件移到新位置后，浏览器可能使用独立存档。
+
+## Revision 4
+
+The department store in fictional Wenlu has a new interior. Smoked walnut, green leather, brushed brass and glass take cues from contemporary Shanghai and Hong Kong, with the simple lines of British furniture. All 161 illustrations are new. Earlier screenshots and playtest notes document their respective releases.
+
+Five independent AI readers played the earlier story through all 32 files. Three of them skipped every optional evidence puzzle. They could calculate the right payments and still lose track of who handled the paperwork. The new scenes explain the change of contractor through the staff’s work. **My story → Desk team** identifies people you have met. The Casebook keeps earlier wording for files already reviewed in a saved run. Two new AI readers finished a second round before the last wording edits. These were simulated readings. There were no human testers in this round.
+
+文路百货重新布置了柜台。深色胡桃木、墨绿皮革、拉丝黄铜和玻璃，配上英式家具简洁的线条，借鉴了今天上海和香港的商场设计。161 幅插画全部重绘。以往的截图与测试记录对应各自的旧版本。
+
+五位独立的 AI 试读者都完成了旧版的 32 份档案，其中三位跳过了全部班间证据题。他们能算对赔款，却不一定说得清材料经了谁的手。新版把交接过程写进了同事的日常工作。忘了某位同事负责什么，可以在「我的故事 → 柜台同事」里找。旧存档已审过的档案在案件簿里保留原文。另两位 AI 试读者通关后，我们又调整了部分措辞。本轮没有真人参与试玩。
 
 ## Revision 3
 
@@ -101,9 +111,9 @@ done
 
 ## Direction and provenance | 创作与来源
 
-The owner supplied the premise, characters, claims, chronology, economic rules and acceptance criteria. The owner’s reference revision c15a1fbefb48c7ab95b78847486446c58a43052b supplied the starting rules and regression patterns. This edition uses its own saved state, interface, narrative and illustrations. OpenAI Codex assisted with implementation, original bilingual writing, editorial work, illustration direction and automated QA. OpenAI image generation produced a custom cover and ten commissioned sets of sixteen compositions. Each panel is a separate scene or portrait. ImageMagick separated the artwork into local WebP files. OpenAI Sound generated the short stamp recording. No third-party music or external assets are required. Lettering on illustrated documents is decorative. The inspectable typeset facts govern.
+The owner supplied the premise, characters, claims, chronology, economic rules and acceptance criteria. The owner’s reference revision c15a1fbefb48c7ab95b78847486446c58a43052b supplied the starting rules and regression patterns. This edition uses its own saved state, interface, narrative and illustrations. OpenAI Codex assisted with implementation, original bilingual writing, editorial work, illustration direction and automated QA. OpenAI image generation produced a custom cover and ten commissioned sets of sixteen compositions. Each panel is a separate scene or portrait. Sharp separated the new artwork into local WebP files. OpenAI Sound generated the short stamp recording. No third-party music or external assets are required. Lettering on illustrated documents is decorative. The inspectable typeset facts govern.
 
-创作方提供世界观、人物、案例、时间线、数值规则与验收标准。基于创作方参考版本的核赔引擎和回归测试思路，本版独立保存、独立叙事，重新制作界面与美术。OpenAI Codex 协助开发、双语写作、编辑、分镜与自动化测试。封面与十组十六格独立构图由 OpenAI 图像生成工具创作，经 ImageMagick 分离为本地 WebP。盖章声由 OpenAI Sound 生成。没有第三方音乐。插画上的字迹只作布景，判断以排印的档案为准。
+创作方提供世界观、人物、案例、时间线、数值规则与验收标准。基于创作方参考版本的核赔引擎和回归测试思路，本版独立保存、独立叙事，重新制作界面与美术。OpenAI Codex 协助开发、双语写作、编辑、分镜与自动化测试。封面与十组十六格独立构图由 OpenAI 图像生成工具创作，经 Sharp 分离为本地 WebP。盖章声由 OpenAI Sound 生成。没有第三方音乐。插画上的字迹只作布景，判断以排印的档案为准。
 
 **Fiction** · All people, businesses, contracts, amounts and procedures are fictional and simplified for play. The game offers no medical, insurance, legal or financial advice. No real member data is used.
 

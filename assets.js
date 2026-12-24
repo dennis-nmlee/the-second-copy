@@ -1,1 +1,1 @@
-const artURL = id => 'art/'+id+'.webp'
+const artURL = id => 'art/'+id+'.webp?rev=4'

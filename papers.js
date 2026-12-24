@@ -932,198 +932,198 @@ const PAPERS = [
 const PUZZLES = [
   {
     "q": [
-      "What should the cashier send to match Lin’s services to her $320 payment?",
-      "请收费员发哪两种材料，才能看清陶琳接受的服务并与 $320 付款核对？"
+      "Which two records from the clinic would show what Lin paid $320 for?",
+      "要查清陶琳付的 $320 都花在哪些项目上，该请诊所收费员发来哪两份材料？"
     ],
     "docs": [
       [
-        "Itemised clinic entry with transaction reference",
-        "带交易编号的诊所费用明细"
+        "Itemised clinic bill with a transaction reference",
+        "诊所费用明细单，列有交易编号"
       ],
       [
-        "Payment receipt with the same reference",
-        "带相同交易编号的付款收据"
+        "Payment receipt for $320 with the same reference",
+        "$320 的付款收据，交易编号相同"
       ],
       [
-        "Clinic price list for January",
-        "诊所一月价目表"
+        "Clinic price list showing January’s fees by service",
+        "诊所 1 月价目表，列有各项服务的收费标准"
       ],
       [
-        "Appointment confirmation with estimated cost",
-        "附预估费用的预约确认"
+        "Appointment confirmation with the estimated cost",
+        "预约确认单，列有预计费用"
       ]
     ],
     "why": [
-      "One lists the work done. The other ties the payment to it. A price list and a booking only describe possibilities.",
-      "明细列出实际服务，收据把服务和付款连起来。价目表和预约单只能说明预期。"
+      "The bill lists the services Lin received. The receipt links her payment to that bill by reference number. A price list or estimate only shows what she might have paid.",
+      "明细单列出陶琳实际做了哪些项目，收据上的交易编号能对上这笔账。价目表和预估费用只能说明她可能要付多少钱。"
     ]
   },
   {
     "q": [
-      "Which records date the same packet’s authorised acceptance and indexing?",
-      "哪两份材料能证明同一份材料在指定柜台的收件时间和系统可查时间？"
+      "When did the counter accept Mei’s packet W-092? When could staff first find it in the system?",
+      "指定柜台哪天收下了乔梅的材料 W-092？工作人员从哪天起能在系统里查到它？"
     ],
     "docs": [
       [
-        "Authorised counter stub · W-092, stamped 4 Jan",
+        "Authorised counter stub · W-092 stamped on 4 Jan",
         "指定柜台存根 · W-092，1 月 4 日盖章"
       ],
       [
-        "Index log · W-092, searchable 7 Jan",
-        "索引日志 · W-092，1 月 7 日可查"
+        "Index log · W-092 first searchable on 7 Jan",
+        "系统录入日志 · W-092 从 1 月 7 日起可查"
       ],
       [
-        "Service receipt · W-092, visit 2 Jan",
+        "Clinic receipt · W-092, visit on 2 Jan",
         "诊疗收据 · W-092，1 月 2 日就诊"
       ],
       [
-        "Confirmation printer · W-092, printed 7 Jan",
-        "确认单打印记录 · W-092，1 月 7 日打印"
+        "Print log · confirmation for W-092 printed on 7 Jan",
+        "打印记录 · W-092 的确认单于 1 月 7 日打印"
       ]
     ],
     "why": [
-      "The stamp establishes delivery. The search log dates indexing. The matching packet number connects them, whatever the printer did later.",
-      "收件章证明交件时间，检索日志记下索引时间。两者编号相同，后来的打印日期无关。"
+      "The stamp shows Mei handed in W-092 on 4 Jan. The index log shows staff could first find it on 7 Jan. The print date alone can’t tell you that.",
+      "收件章证明柜台 1 月 4 日收到了 W-092，录入日志显示 7 日起才查得到。光看确认单的打印日期，无法确定是哪天录入的。"
     ]
   },
   {
     "q": [
-      "Which lists identify every 4 Jan packet still unlinked by Thursday, across all counters?",
-      "要找出所有柜台 1 月 4 日收下、截至周四仍未关联的每份材料，应对照哪两份清单？"
+      "Ada is checking all counters. Which lists show her every packet received on 4 Jan that still had no link to a claim by closing on 7 Jan?",
+      "1 月 4 日收到的材料，哪些到 7 日收市还没关联到理赔案？纪安要查遍所有柜台，该对照哪两张表？"
     ],
     "docs": [
       [
-        "Complete intake · 4 Jan, all counters, accepted IDs",
-        "1 月 4 日收件簿 · 全部柜台，所有实收编号"
+        "Complete register · 4 Jan, all counters, all packet IDs received",
+        "1 月 4 日收件簿 · 全部柜台收到的所有材料编号"
       ],
       [
-        "Linked IDs by 7 Jan close · 4 Jan intake, all counters",
-        "1 月 7 日收市 · 全部柜台 4 日收件中的已关联编号"
+        "Linked IDs by 7 Jan close · 4 Jan packets from all counters",
+        "1 月 7 日收市汇总 · 全部柜台 4 日收件中截至此时已关联的编号"
       ],
       [
-        "7 Jan activity · all counters, IDs linked that day only",
-        "1 月 7 日操作表 · 全部柜台，仅当天建立的关联编号"
+        "7 Jan log · all counters, IDs linked that day only",
+        "1 月 7 日操作日志 · 全部柜台，仅当天完成关联的编号"
       ],
       [
-        "4 Jan intake · unresolved IDs at the upstairs counter",
-        "1 月 4 日收件簿 · 仅楼上柜台的未关联编号"
+        "Upstairs counter only · 4 Jan packet IDs still unlinked",
+        "楼上柜台收件簿 · 本柜台 1 月 4 日收件中尚未关联的编号"
       ]
     ],
     "why": [
-      "Compare all accepted IDs with all links by Thursday. Thursday’s activity alone misses earlier links. One counter misses other branches.",
-      "对照全部实收编号和截至周四的所有关联。只查周四操作会漏掉此前已关联的材料，只查一个柜台会漏掉其他分店。"
+      "Start with every packet ID received on 4 Jan. Cross off each ID linked by the end of 7 Jan. The daily log misses earlier links. The upstairs list leaves out the other counters.",
+      "从 1 月 4 日的全部收件编号里，划掉截至 7 日收市已关联的编号，剩下的就是要找的。只看 7 日的日志会漏掉前几天的操作，楼上的收件簿又只管一个柜台。"
     ]
   },
   {
     "q": [
-      "What proves the sealed carton dispatched as C17 reached the depot?",
-      "哪两份记录能证明以 C17 编号发出的封箱确实送达接收站？"
+      "Which records show whether box C17 reached the depot with its original seal intact?",
+      "C17 送到接收站时，原来的封签还完好吗？核对哪两份记录能确认？"
     ],
     "docs": [
       [
-        "Sealed dispatch list · C17, seal 405",
-        "封箱交运单 · C17，封签 405"
+        "Sealed dispatch list · box C17 left with seal 405",
+        "封箱交运单 · C17 发出时贴有 405 号封签"
       ],
       [
-        "Depot intake · countersigned C17, seal 405 intact",
-        "接收站签收单 · C17 已会签，封签 405 完好"
+        "Depot log · countersigned C17 entry, seal 405 intact",
+        "接收站签收单 · C17 有双方签名，405 号封签完好"
       ],
       [
-        "Van assignment · route to depot, C17 scheduled",
-        "派车单 · 计划运 C17 前往接收站"
+        "Van schedule · box C17 due to go to the depot",
+        "派车单 · 计划把 C17 运到接收站"
       ],
       [
-        "Blank exception form · tray marked C17",
-        "空白异常表 · 托盘标记 C17"
+        "Blank report form in the exception tray marked C17",
+        "标着 C17 的异常件托盘里的一张空白登记表"
       ]
     ],
     "why": [
-      "Matching seals establish custody of a carton. Without its contents manifest we cannot place an individual item inside or infer intent.",
-      "核对封签能证明箱子交到了谁手里。没有内容清单，还不能定位单件，也无法判断动机。"
+      "The depot recorded the same box and seal numbers as the sender. To identify the papers inside, you need the contents list. Neither record shows anyone’s intent.",
+      "交运单和签收单上的箱号、封签号都对得上。要查里面有哪些材料，还得看装箱清单。至于漏报是无心还是有意，凭这两张单子还看不出来。"
     ]
   },
   {
     "q": [
-      "What traces Yan’s listed referral to C17 without opening it?",
-      "不开箱，哪两份材料能把罗燕交过的转诊单追溯到 C17？"
+      "Without opening box C17, which records link it to the referral Yan handed in?",
+      "先不开箱。哪两份记录能把罗燕交的转诊单和 C17 这箱材料联系起来？"
     ],
     "docs": [
       [
-        "Numbered counter copy W-184 · lists referral R-6",
-        "编号柜台回执 W-184 · 列明转诊单 R-6"
+        "Yan’s counter copy · receipt W-184 lists referral R-6",
+        "罗燕的柜台回执 · W-184 上列有转诊单 R-6"
       ],
       [
-        "Countersigned contents manifest · C17 includes W-184, R-6",
-        "会签内容清单 · C17 列有 W-184、R-6"
+        "Countersigned manifest for C17 · lists W-184 with R-6",
+        "双方签字的装箱清单 · C17 中的 W-184 列有附件 R-6"
       ],
       [
-        "Dispatch weight · C17, seventeen packets",
-        "交运称重单 · C17，共十七份"
+        "Weighing slip · box C17 contains 17 packets",
+        "交运称重单 · C17 共装了 17 份材料"
       ],
       [
-        "Specialist note · referral mentioned, no packet ID",
-        "专科记录 · 提及转诊，无收件编号"
+        "Specialist’s note · mentions a referral, no packet ID",
+        "专科就诊记录 · 提到转诊，没写收件编号"
       ]
     ],
     "why": [
-      "The packet and attachment identifiers match. Authorised records staff still need to locate and authenticate the item with the issuer.",
-      "收件编号和附件编号都吻合。仍须由获授权的档案人员找到实物并向签发方核验。"
+      "Both records list packet W-184 and referral R-6. The authorised records team now knows where to look. They still need to find the referral and verify it with the issuing clinic.",
+      "收件编号 W-184 和转诊单编号 R-6 都对得上。获授权的档案组知道该去哪儿找了。找到转诊单后，还得向签发这张单子的诊所核实。"
     ]
   },
   {
     "q": [
-      "Which pair proves eight distinct inputs and isolates the export version that repeated the ID and time?",
-      "哪两份材料能证明八条输入原本各异，并定位重复编号和时间戳的导出版本？"
+      "Lu’s clinic sent eight bills marked B8. Which records show the original entries differed and identify the export version that repeated the number and time?",
+      "范露那组账单上，B8 出现了八次。哪两份材料能证明原始记录各不相同，还能查出哪一版导出表重复了票号和时间？"
     ],
     "docs": [
       [
-        "Encounter register · rows 41–48, eight unique source ID and time pairs",
-        "原始就诊簿 · 第 41 至 48 行的八组编号和时间各不相同"
+        "Visit register · rows 41–48, eight unique source pairs (ID and time)",
+        "原始就诊簿 · 第 41 至 48 行，八组票号和时间各不相同"
       ],
       [
-        "Versioned export · rows 41–48, eight pairs in v2, repeated B8 at 09:14 in v3",
-        "对照导出 · 第 41 至 48 行，v2 有八组数据，v3 全为 B8、09:14"
+        "Versioned export · rows 41–48. v2 had eight different pairs. v3 repeated B8 at 09:14.",
+        "导出表对照 · 第 41 至 48 行，v2 有八组不同的票号和时间，v3 全是 B8、09:14"
       ],
       [
-        "Source register · rows 31–38 have eight unique ID and time pairs",
-        "原始就诊簿 · 第 31 至 38 行的八组编号和时间各不相同"
+        "Visit register · rows 31–38, eight different pairs (ID and time)",
+        "原始就诊簿 · 第 31 至 38 行，八组票号和时间各不相同"
       ],
       [
-        "Billing printout · rows 41–48 all show B8 at 09:14, version absent",
-        "收费打印件 · 第 41 至 48 行均为 B8、09:14，未列版本"
+        "Printed bills · rows 41–48 all show B8 at 09:14, no version shown",
+        "账单打印件 · 第 41 至 48 行全是 B8、09:14，没写版本号"
       ]
     ],
     "why": [
-      "Use the same rows in both records. Only v3 repeats the pair. The other register covers different visits. Each bill still needs an individual match.",
-      "两份材料要核同一组行号。只有 v3 重复。另一份登记对应其他就诊。每张账单仍须单独匹配。"
+      "Compare rows 41–48 in the clinic register and both exports. Only v3 repeats B8 at 09:14. Rows 31–38 cover other visits. Each bill still needs to be checked against its own visit.",
+      "对照诊所原始就诊簿和两版导出表的第 41 至 48 行，只有 v3 反复出现 B8、09:14。第 31 至 38 行是别的就诊记录。每张账单仍要跟对应的就诊记录逐一核对。"
     ]
   },
   {
     "q": [
-      "Which signed records let you verify a new owner for every open item at handover?",
-      "哪两份签字记录能逐项核实交接时每件未结异常都有接手人？"
+      "At tomorrow’s handover, which signed records will show Sun who is taking over each open item?",
+      "明天交接时，孙主任要确认每件未办完的事都有人接手。该核对哪两份签过字的记录？"
     ],
     "docs": [
       [
-        "Reconciled inventory · signed list of open IDs at transfer",
-        "签字核对清册 · 交接时全部未结异常编号"
+        "Reconciled inventory · signed list of all open IDs at handover",
+        "核对签字后的清单 · 交接时全部未结事项的编号"
       ],
       [
-        "Successor receipt · accepted open IDs and assigned owners",
-        "接收组签收表 · 接手编号和对应负责人"
+        "Successor receipt · accepted open IDs and their new owners",
+        "接收组签收表 · 接手编号和每项的新负责人"
       ],
       [
-        "Successor dashboard · signed total by team, no IDs",
-        "接收组看板 · 各组签认总数，无编号"
+        "Signed summary · total accepted by each team, no item IDs",
+        "签字汇总表 · 各组接手的总数，没有逐项编号"
       ],
       [
-        "Prior-day receipt · yesterday’s accepted IDs and owners",
-        "前一日签收表 · 昨天接手的编号和负责人"
+        "Earlier receipt · yesterday’s accepted IDs and owners",
+        "上次的签收表 · 昨天接手的事项编号和负责人"
       ]
     ],
     "why": [
-      "Match current IDs to named owners. A signed total can hide substitutions. Yesterday’s receipt predates today’s changes. The incident lead decides whether to retire the queue.",
-      "按最新编号逐项核对接手人。签认总数可能掩盖错漏，昨天的签收表也无法反映今天的变化。旧队列是否停用由事件负责人决定。"
+      "Match each ID on the handover list to a name on the new team’s receipt. A missing item and a duplicate can cancel out in the totals. Yesterday’s receipt misses later changes. Sun decides whether to close the old queue.",
+      "按交接清单上的编号，逐项核对签收表上的负责人。漏掉一项又重复记一项，总数照样能对上。昨天的签收表看不出后来的变动。旧队列是否停用，由孙主任决定。"
     ]
   }
 ]

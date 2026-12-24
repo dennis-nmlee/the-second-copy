@@ -354,7 +354,7 @@ const CASES = [
     ],
     "facts": [
       "Open appeal. A note for the planned $140 specialist visit mentions a referral. Counter receipt W-184 lists R-6, accepted 4 Jan, due 6 Jan. No image found. Closure notice 7 Jan, challenged 8 Jan.",
-      "申诉在审。$140 的预约专科就诊记录提及转诊。指定柜台回执 W-184 列明 1 月 4 日收转诊单 R-6，截止日为 6 日。影像未查到。7 日发出结案通知，8 日收到申诉。"
+      "申诉在审。$140 的预约专科就诊记录提及转诊。指定柜台回执 W-184 列明 1 月 4 日收转诊单 R-6，截止日为 6 日。电脑里找不到转诊单的扫描件。7 日发出结案通知，8 日收到申诉。"
     ],
     "rule": [
       "A counter stamp proves delivery. Trace the submission and verify a pre-visit referral with an authorised source. Keep the appeal open.",
@@ -526,8 +526,8 @@ const CASES = [
       "病史栏的一行字"
     ],
     "facts": [
-      "This $95 visit falls in year one. Kora, a fictional condition, predated enrolment. An independent clinical reviewer has ruled out a link for this visit.",
-      "本笔 $95 就诊发生在保单首年。会员投保前已有虚构的柯拉症。独立临床复核员已排除本次就诊与它的关联。"
+      "The $95 visit was in year one. Han had Kora before enrolment. An independent clinician confirmed this visit was unrelated. Kora is a condition invented for this game.",
+      "齐涵投保前就有柯拉症。本次就诊花了 $95，发生在保单第一年。独立临床复核员确认，这次看病与柯拉症无关。（柯拉症是游戏虚构的病名。）"
     ],
     "rule": [
       "In year one only, exclude visits related to pre-existing Kora. Pay unrelated visits in full.",
@@ -923,8 +923,8 @@ const CASES = [
       "两家保险公司"
     ],
     "facts": [
-      "An older bill under a separate secondary rider totals $600 in eligible charges. The first insurer paid $450. Our normal benefit would be $300.",
-      "更早一笔申请走另一项补充医疗保障，符合条件的费用为 $600。首家已赔 $450，本保单正常可赔 $300。"
+      "The first insurer paid $450 of this earlier $600 bill. We pay second under a separate benefit. All charges qualify. Our usual benefit would be $300.",
+      "这张早些时候的账单共 $600，费用都符合保障范围。第一家保险公司已赔 $450。这次申请的是另一项补充医疗保障，由我们接着赔，按通常算法可赔 $300。"
     ],
     "rule": [
       "As second payer, pay the smaller of our usual benefit and the unpaid part of the bill.",
@@ -1566,8 +1566,8 @@ const CASES = [
       "保单周年日"
     ],
     "facts": [
-      "Independent review links this $210 visit to Kora. Verified appeal records replace 31 Dec with 1 Jan, the first day of policy year two. The receipt date never changed.",
-      "独立复核确认该笔 $210 就诊与柯拉症有关。经核实，申诉材料将就诊日从 12 月 31 日更正为保单第二年首日 1 月 1 日。收件日未变。"
+      "The reviewer links this $210 visit to Kora. Han challenged the recorded date. The clinic’s signed log confirms 1 January, the first day of policy year two. The 31 December entry was the booking date. The date received stays the same.",
+      "独立复核确认这次 $210 的就诊与柯拉症有关。齐涵对日期提出异议。诊所的签字记录证实，12 月 31 日只是预约日，真正就诊是 1 月 1 日，正好是保单第二年的第一天。收件日不变。"
     ],
     "rule": [
       "Kora is excluded in year one only. From the start of year two, pay 80% for related visits.",
@@ -1626,7 +1626,7 @@ const CASES = [
     ],
     "facts": [
       "The district’s only two contracted clinics share a building. A verified electrical fault closed it from noon. The network desk confirms no alternative at 15:00, when the $200 outside visit took place.",
-      "本区仅有的两家签约诊所同在一栋楼。经核实，大楼中午起因电路故障关闭。15 时网外就诊，费用 $200，网络服务台确认当时没有其他网内选择。"
+      "本区仅有的两家签约诊所同在一栋楼。经核实，大楼中午起因电路故障关闭。15 时网外就诊，费用 $200，定点诊所服务台确认当时没有其他网内选择。"
     ],
     "rule": [
       "Outside care pays 60%. With confirmed lack of network access, pay 100% up to $175.",
