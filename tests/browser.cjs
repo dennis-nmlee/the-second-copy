@@ -201,7 +201,7 @@ async function standalone(b){
  assert.equal(req,0)
  await ctx.close()
  const f=await page(b,390,844,true)
- await f.route(/\.webp$/,route=>route.abort())
+ await f.route(/\.webp(\?.*)?$/,route=>route.abort())
  await go(f,'story');await go(f,'answer',0);assert.equal((await chk(f))[1],'result')
  await f.close()
  console.log(engine,'offline and missing-art fallback passed')
