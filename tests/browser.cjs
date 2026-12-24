@@ -16,6 +16,7 @@ async function shot(p,n,fullPage=false){
 }
 async function page(b,w,h,mobile,target=url){
  const p=await b.newPage({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,locale:lang?'zh-CN':'en-US',reducedMotion:'reduce'})
+ p.mobileTest=mobile
  p.on('pageerror',e=>{errors.push(e.message);console.log('page error',e.message)})
  p.setDefaultTimeout(5000)
  await p.goto(target)
@@ -35,8 +36,13 @@ async function fit(p,name){
 async function go(p,a,i,real=false){
  const l=p.locator((await p.locator('dialog[open]').count()?'dialog ':'')+sel(a,i)).first()
  if(real){
-  if(await p.evaluate(()=>navigator.maxTouchPoints))await p.waitForTimeout(345)
-  if(await p.evaluate(()=>navigator.maxTouchPoints))await l.tap()
+  if(p.mobileTest)await p.waitForTimeout(345)
+  if(p.mobileTest){
+   await l.scrollIntoViewIfNeeded()
+   await l.tap()
+   // Wait for native touch dispatch, never send a second tap.
+   if(a!=='take')await l.waitFor({state:'detached',timeout:2000})
+  }
   else await l.click()
  }else await l.evaluate(el=>{if(el.disabled)throw Error('disabled '+el.outerHTML);el.click()})
 }
@@ -128,8 +134,14 @@ async function full(b,mobile){
  for(let i=0;i<8;i++){
   if(i===4)await go(p,'plan',1)
   assert.equal(await p.locator('.film,.pair,[data-a=inspect]').count(),0)
-  await go(p,'answer',await p.evaluate(()=>H.order(run).indexOf(0)))
-  await go(p,'next')
+  const slot=await p.evaluate(()=>H.order(run).indexOf(0))
+  if(mobile){
+   await go(p,'answer',slot,true)
+   await go(p,'next',null,true)
+  }else{
+   await p.keyboard.press('abc'[slot])
+   await p.keyboard.press('Enter')
+  }
  }
  assert.equal((await chk(p))[1],'won')
  await go(p,'home');await go(p,'story')
