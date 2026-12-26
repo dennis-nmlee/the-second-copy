@@ -382,3 +382,17 @@ hr,.day,.exhibit small{border-style:solid;border-width:0 0 1px}
 @media(max-width:359px){.intro{padding:1rem}.front main{padding-top:.65rem}.coverpic{aspect-ratio:1.8}.brand{display:none}.intro .links{gap:0}.links button{font-size:.825rem}}
 @media(max-height:520px) and (min-width:561px){.cover{grid-template-columns:52% 48%}.coverpic{aspect-ratio:auto}.mast h1{font-size:2rem}.intro{padding:1rem}.intro .tag{font-size:.65rem}}
 @media(max-width:410px){.brand{font-size:.68rem;letter-spacing:.055em}}
+
+/* Approval of a recommendation is separate from the status of the claim. */
+.reviewed,.resultTop .reviewed{display:block;padding:.45rem 0 .6rem}
+.decisionCheck{display:flex;align-items:center;gap:1em;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:.3rem .15rem .6rem}
+.reviewed .stamp{display:inline-block;position:static;font-size:.82rem;transform:rotate(-4deg)}
+.reviewed .ruling{padding-top:.7rem}
+.ruling .tag,.decisionCheck .tag{margin-bottom:0}
+.ruling p{font-size:.98rem;line-height:1.45;margin:.3rem 0 0}
+.breakGuide{font-weight:600;color:#225044;line-height:1.45;margin-top:0}
+.totals>div{display:flex;flex-direction:column;justify-content:end}
+.totals h2{font-variant-numeric:tabular-nums}
+.inside h3:not(:first-child){margin-top:1.2em}
+@media(max-width:380px){.decisionCheck{gap:.4em}.reviewed .stamp{font-size:.75rem}.decisionCheck .tag{letter-spacing:.05em}}
+.dateGuide{font-size:.9rem;line-height:1.5}.dateGuide summary{min-height:44px;cursor:pointer;align-content:center;font-weight:600;color:#20544b}.dateGuide p{margin:0 0 .65em}.dateGuide summary:focus-visible{outline:3px solid #ac591e;outline-offset:2px}

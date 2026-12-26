@@ -67,16 +67,16 @@ const SCENES = [
   {
     "beats": [
       [
-        "Winter sunlight cuts across your counter upstairs at Wenlu. Mei from Alterations pins up a drooping curtain before she sits down.",
-        "文路百货楼上，冬日的阳光照亮了半张柜台。改衣部的乔梅先把垂下来的帘角别好，才坐下来。"
+        "Winter sun falls across half the counter at Wenlu Department Store. Mei from Alterations pins up a sagging curtain, then looks around for a seat.",
+        "冬日的阳光照亮了文路百货的半张柜台。改衣部的乔梅别好垂下来的帘角，转身找座位。"
       ],
       [
         "“A chair on this side would be nice too,” Mei says. “Some of us have been standing since seven.”",
         "乔梅朝柜台这边指了指。“这边也添把椅子吧。我们有的人从七点就站着了。”"
       ],
       [
-        "Pei Qin, our manager at the insurance company, finds a chair. An Mo, who runs the new paperwork team, slips a sale tag under the short leg. Mei hands you her receipt.",
-        "保险公司的秦佩搬来一把椅子。新接手收件的莫安拿张价签垫稳了椅脚。乔梅递过来一张收据。"
+        "Pei Qin, your manager at the insurance company, brings a chair. An Mo, who leads the new team that collects the forms, slips a price tag under the short leg. Mei sits down and hands you her receipt.",
+        "保险公司的秦佩搬来一把椅子。莫安用价签垫稳了椅脚。莫安带的团队刚接手收材料、做扫描的工作。乔梅坐下来，把收据递给你。"
       ]
     ],
     "out": [
@@ -85,8 +85,8 @@ const SCENES = [
         "印章落下。“八十。好，这就能装回信封里了。”她顿了顿。“有个日期，我想问问。”"
       ],
       [
-        "Ada Ji turns the receipt around. “One hundred is the ceiling. There’s only eighty on the bill.” Mei waits for the correction, then points to the date.",
-        "复核员纪安把收据转过来。“一百是上限。人家只花了八十。”乔梅等你改完，指了指日期。"
+        "Ada turns the receipt round. “Have another look at what she paid.” While Ada corrects the amount, Mei puts a finger on the date.",
+        "纪安把收据转过来。“再看看她实际花了多少。”纪安更正金额时，乔梅用手指点了点日期。"
       ],
       [
         "Mei keeps one finger on the paper. “If I let go, will it still be there?” Ada Ji verifies the receipt and clears $80.",
@@ -94,16 +94,16 @@ const SCENES = [
       ]
     ],
     "after": [
-      "Mei unfolds her yellow copy. The counter stamped it on 4 January. On screen, the box marked “Received” says 7 January. Her $80 is safe either way. “You gave me this on Monday. Why does your screen say Thursday?”",
-      "乔梅从纸样簿里取出黄联，展开那一道折痕。柜台盖的章是 1 月 4 日，电脑上「收件日」却写着 1 月 7 日。这回不影响那 $80。“这张回执是你们星期一给我的，怎么系统里写的是星期四？”"
+      "Mei unfolds the yellow receipt the counter gave her when she handed in her papers. It’s stamped Monday, 4 January. Your screen says “Received 7 January”. She was in time either way. “You gave me this on Monday. Why does your screen say Thursday?”",
+      "乔梅从纸样簿里取出交材料时柜台给她的黄色回执，展开那道折痕。回执上盖的章是 1 月 4 日，电脑上却写着「1 月 7 日收到」。两天都没过截止日期。“这张回执是你们星期一给我的，怎么系统里写的是星期四？”"
     ]
   },
   // 02
   {
     "beats": [
       [
-        "Price tags clack downstairs. At watch repairs Bo slips a loupe over one eye.",
-        "楼下，打价机咔嗒响个不停。修表柜的何博夹起目镜。"
+        "Price tags clack downstairs. At the watch repair counter, Bo fits a tiny magnifying glass over one eye.",
+        "楼下的价签咔咔作响。修表柜台前，何博戴上修表用的单眼放大镜。"
       ],
       [
         "“The date on my watch is bigger than the one on this discharge slip.”",
@@ -116,8 +116,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "“More than the bill? I owe the man in Shoes an egg tart. He said it went by the night.”",
-        "“比账单还多？那我欠鞋柜老周一个蛋挞。他说按晚算，我还不信。”"
+        "“More than the tests cost? I owe the man in Shoes an egg tart. He said it went by the night.”",
+        "“比检查费还多？那我欠鞋柜老周一个蛋挞。他说按晚算，我还不信。”"
       ],
       [
         "Ada circles the word “cash”. Bo lets the pen out again to copy the word.",
@@ -129,8 +129,8 @@ const SCENES = [
       ]
     ],
     "after": [
-      "Ada Ji checks the figures at the next desk. “The company that collects our forms has changed. We still decide what the policy pays.”",
-      "隔壁的复核员纪安核完账，跟你说：“换的是帮咱们收材料的公司。赔多少，还是咱们保险公司照保单来算。”"
+      "Ada checks the figures at the next desk. “From now on, Mo’s company collects and scans the papers. We still work out what to pay. Nobody’s insurance has changed.”",
+      "隔壁的纪安核完账，跟你说：“现在换莫安那家公司收材料、做扫描。保单没变，该赔多少还是咱们保险公司算。”"
     ]
   },
   // 03
@@ -151,8 +151,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "Lin saves the exact request. “That, I can show the cashier.”",
-        "陶琳存下补件要求。“这下我能跟收费员说清了。”"
+        "Lin saves your message. “A list of what the clinic did and the price of each item. That I can ask the cashier for.”",
+        "陶琳存好你的消息。“做了哪些项目，每项收多少钱。这样说我就知道该找收费员要什么了。”"
       ],
       [
         "Ada stops the payment draft. Lin is already downstairs when the corrected request reaches her phone.",
@@ -186,8 +186,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "One reference goes back to the café. Dong writes it on the surviving cup.",
-        "咖啡吧收到一个案号。余冬把它写在剩下的那杯旁边。"
+        "You send Dong one claim number. He writes it on the cup he didn’t cross out.",
+        "你发给余冬一个案号。他把号码写在纸上没划掉的那只杯子里。"
       ],
       [
         "Ada catches the second draft. Dong gets one reference after the two records are joined.",
@@ -199,8 +199,8 @@ const SCENES = [
       ]
     ],
     "after": [
-      "Downstairs, Shu Wen keeps the old company’s records. Her team is packing up. She sends a fresh delivery back for a second signature. “I need to know who took the box.” Even the lift attendant sighs.",
-      "楼下的温舒替原来的公司管档案。她那组人正收拾东西准备撤走。新来的一箱材料少个签名，她又让人送回去。“总得知道是谁接的箱子吧。”连开货梯的师傅都叹了口气。"
+      "Downstairs, Shu Wen looks after the old company’s records. Her team is packing up because Mo’s company has taken over. She sends a fresh delivery back for a second signature. “I need to know who took the box.” Even the lift attendant sighs.",
+      "楼下，温舒负责保管原来那家公司的档案。莫安的公司接了手，温舒那组人正收拾东西准备撤走。新来的一箱材料少个签名，她又让人送回去。“总得知道是谁接的箱子吧。”连开货梯的师傅都叹了口气。"
     ]
   },
   // 05
@@ -221,8 +221,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "“So I pay the first twenty.” Lin saves the bill in a new album called Useful.",
-        "“明白了，头二十块我自己出。”陶琳新建了个相册，叫「有用的」，把账单存了进去。"
+        "“So I pay the first twenty, then a fifth of what’s left.” Lin saves the bill in a new album called Useful.",
+        "“先是二十，剩下的我还得出两成。”陶琳新建了个相册，把账单存进去，名字叫「有用的」。"
       ],
       [
         "Ada puts the remaining deductible back in. Lin waits for the revised slip before saving it.",
@@ -250,8 +250,8 @@ const SCENES = [
         "“巡检路上就有家诊所。就近看了，省了二十分钟。”"
       ],
       [
-        "The network desk sends the opening records for both clinics on his plan.",
-        "定点服务台调来他那份计划里两家诊所的营业记录。"
+        "The insurance company checks whether either of the two clinics on Ren’s plan could have seen him that morning.",
+        "保险公司查了徐任这份保单上的两家签约诊所，看那天上午有没有哪家能接诊。"
       ]
     ],
     "out": [
@@ -291,8 +291,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "“So you’ll ask your own people first?” You tell her who will check and take down her number again, this time with an hour beside it.",
-        "“那你们先找自己人问？”你告诉她由谁核查，再记了一遍号码，这次旁边多了个时间。"
+        "“So you’ll ask your own people first?” Yan asks. Ada calls the records team while you write down when to ring Yan back.",
+        "“那你们先找自己人问？”罗燕问。纪安打给档案组，你记下给罗燕回电的时间。"
       ],
       [
         "Ada stops the draft and asks records to trace the attachment. Yan puts her chopsticks down until she hears the appeal is still open.",
@@ -304,16 +304,16 @@ const SCENES = [
       ]
     ],
     "after": [
-      "You show Ada the receipt and the closure letter. Sun, who leads the independent investigation, acts at once. “Stop the system closing claims for missed deadlines. Keep both sets of records. Check closed cases too.” Yan can still appeal. Her letter went out on 7 January, before the pause.",
-      "你把回执和结案信摊给纪安看。负责独立调查的孙主任马上交代：“先停掉逾期自动结案。新旧系统的记录都留好。已结案的也查。”罗燕那封信 1 月 7 日就寄出了，早于这次叫停。她的申诉继续办。"
+      "You show Ada the receipt and the letter closing Yan’s claim. Sun, who leads the independent investigation, gives the order. “Stop the computer closing claims for missed deadlines. Keep both systems’ records. Check closed cases too.” Yan’s letter went out before the pause. Her appeal is still open.",
+      "你把回执和结案信拿给纪安看。负责独立调查的孙主任当即交代：“先别让电脑一过期限就自动结案。新旧系统的记录都留好，已结案的也要查。”罗燕那封信是在叫停之前寄出的。她的申诉还在办。"
     ]
   },
   // 08
   {
     "beats": [
       [
-        "Gu counts her till twice before ringing. “Either my glasses have gone or somebody’s changed a three.”",
-        "李谷把钱匣点了两遍才打电话。“要么我眼镜不行了，要么有人把三改了。”"
+        "Gu counts the cash in her till twice before calling. “Either I need new glasses or somebody’s changed a three.”",
+        "李谷把收银机里的钱数了两遍才打电话来。“要么我得换眼镜了，要么有人把三改了。”"
       ],
       [
         "Her bill says P8. The clinic’s signed copy says P3. Even the prices are different.",
@@ -351,8 +351,8 @@ const SCENES = [
         "乔梅从校服外套的纸样底下翻出一张更早的单子。“圣诞前做的。我说的是外套。”"
       ],
       [
-        "This one is for 30 December, three days before the visit you saw on Monday. Mei handed in the papers that day.",
-        "这次看病是 12 月 30 日，比周一你审的那次还早三天。乔梅看完病当天就交了材料。"
+        "This receipt is for 30 December. That’s three days before her 2 January visit, the one you reviewed on Monday. Mei handed in each bill separately.",
+        "你周一审过的是乔梅 1 月 2 日那次就诊。这张是 12 月 30 日的，比上次审的还早三天。两张账单是分开交的。"
       ],
       [
         "“I wrote the date on the pattern too,” she says. You check when her cover began.",
@@ -374,20 +374,20 @@ const SCENES = [
       ]
     ],
     "after": [
-      "Ada tests the new software. She leaves “Received” blank. The computer fills it with the day the scan became searchable. “That’s what ‘Indexed’ means. It explains both of Mei’s dates. It doesn’t tell us where Yan’s referral went.”",
-      "纪安在新系统里试了一次。她把「收件日」留空，电脑自动填上了「录入日」。“这是电脑里能查到材料的那天。乔梅两次日期都错在这儿。可罗燕的转诊单去哪儿了？”"
+      "Ada tries leaving “Received” blank in the new system. The computer fills it with the day staff could first find the scan. “That explains the wrong dates on both of Mei’s claims. It still doesn’t tell us where Yan’s referral went.”",
+      "纪安在新系统里试了一次。她把「收件日」留空，电脑就自动填上了能查到扫描件的那一天。“乔梅两次的日期都是这么错的。可罗燕的转诊单去哪儿了？”"
     ]
   },
   // 10
   {
     "beats": [
       [
-        "Han illustrates the floor guide. On today’s proof, alterations has six chairs. We have two and a little plant. Accurate.",
-        "齐涵画楼层导览。今天的校样上，改衣处六把椅子。我们两把，外加一盆绿植。很写实。"
+        "Han is drawing the store directory. She’s put six chairs in Alterations. At your counter, two chairs and a small plant. Exactly right.",
+        "齐涵在画楼层导览图。改衣部画了六把椅子。轮到你的柜台，两把椅子加一盆小绿植。一点没错。"
       ],
       [
-        "She asks whether her manager can see the name in her medical history.",
-        "她问，经理会不会看到病史里那个名字。"
+        "“If I give you my notes, will my manager find out what illness I had?”",
+        "“我把病历交给你们，经理会知道我得过什么病吗？”"
       ],
       [
         "Pei Qin, who manages the switch for our insurer, made sure the store gets only totals. Only authorised reviewers can see Han’s medical notes.",
@@ -514,8 +514,8 @@ const SCENES = [
       ]
     ],
     "after": [
-      "Ada shows you how they got to 100%. “The counters took 228 packets on 4 January. By the 7th they’d matched 211 to claims. The report only counted those 211. The other 17 never made it onto the page.”",
-      "纪安指给你看这百分之百是怎么算的。“1 月 4 日收了 228 份，到 7 日只找到 211 份对应的理赔案。报表就拿这 211 份当了总数。剩下那 17 份，连算都没算。”"
+      "Ada writes “17” on the back of the report. “A person can hand in more than one packet. Let’s start with the receipt numbers.”",
+      "纪安在报表背面写下「17」。“一个人可能交过好几份材料。咱们先找回执编号吧。”"
     ]
   },
   // 14
@@ -549,8 +549,8 @@ const SCENES = [
       ]
     ],
     "after": [
-      "You find Mei’s receipt W-092 among the 211. Her papers were there all along, with the wrong date. The missing 17 belong to other submissions. Some could be extra pages for a claim already on your desk.",
-      "你在那 211 份里找到了乔梅的 W-092。她的材料一直都在，收件日写错了。没算进去的是另外 17 份，有些可能只是已有理赔案的补件。"
+      "Next door, a colleague cuts the cake. You spot Mei’s receipt W-092 among the 211 packets that staff matched to claims. Her papers were there all along, with the wrong date. The 17 missing packets are different. Some may just be extra pages for a claim already on your desk.",
+      "隔壁的同事正在切蛋糕。你在已经对上案号的 211 份里找到了乔梅的回执 W-092。她的材料一直都在，错的是日期。漏掉的是另外 17 份，有些可能只是老案子的补充材料。"
     ]
   },
   // 15
@@ -600,8 +600,8 @@ const SCENES = [
         "“还是那两晚。上回领的是住院津贴，这回我来报房费。”"
       ],
       [
-        "The two benefit headings differ by a few small words. Out comes the loupe.",
-        "两项保障的标题只差几个小字。目镜又派上了用场。"
+        "Only a few tiny words tell the two benefits apart. Out comes Bo’s magnifying glass again.",
+        "两项保障的标题只差几个小字。何博又掏出了放大镜。"
       ]
     ],
     "out": [
@@ -631,8 +631,8 @@ const SCENES = [
         "徐任用透明袋装着两张结算单。“你说哪面该朝外？”"
       ],
       [
-        "An older bill has come round for its second assessment. The first insurer has settled.",
-        "较早的一笔费用轮到第二家保险公司核算。第一家已经赔了。"
+        "This bill is from December. Ren has two insurance plans. One has already paid its share. Now he’s asking what ours will cover.",
+        "这张账单是去年十二月的。徐任有两份保险，一家已经赔过了。他想知道咱们这份还能赔多少。"
       ],
       [
         "Against the winter sun the two totals lie on top of each other. You take both pages out.",
@@ -666,8 +666,8 @@ const SCENES = [
         "余冬发来一段语音，头一遍全是蒸汽打奶的尖啸。"
       ],
       [
-        "On the second, he explains that his earlier hospital stay is separate from the portal retry.",
-        "第二遍才听清。这次说的是更早的一次住院，跟网站重试无关。"
+        "On his second try he explains. This is about three nights in hospital, a different claim from the one he sent twice.",
+        "第二遍终于听清了。这回问的是住院三晚的津贴，跟上次重复提交的申请是两回事。"
       ],
       [
         "“I’ve already had the whole bill back. Is there anything to check?”",
@@ -771,8 +771,8 @@ const SCENES = [
         "周一早晨，食堂的窗户蒙着热气，窗台下堆着纸箱。范露给柜台送来一把新鲜的郁金香。"
       ],
       [
-        "A separate January bill of hers appears in a group alert. Eight people, one clinic, one invoice ID, one timestamp.",
-        "她一月份另一张票据出现在一组预警里。八个人，同一家诊所，同一票号，同一时间戳。"
+        "A warning pops up about Lu’s January bill. Eight people went to the same clinic. All eight bills have the same number and show the exact same time.",
+        "范露一月份那张账单被标了出来。八个人在同一家诊所看了病，八张账单号码相同，连开单时间都一模一样。"
       ],
       [
         "You see B8 eight times. “Did the clinic print one bill eight times,” Ada asks, “or did it give eight bills the same number?”",
@@ -781,8 +781,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "Eight individual files stay open. The integrity team asks the clinic for original encounter records.",
-        "八份个案各自保留。核查组向诊所调取原始就诊记录。"
+        "All eight claims stay open. The investigators ask the clinic for the original notes from each visit.",
+        "八份申请都留着，等查清再办。专项核查组请诊所调出每次看病的原始记录。"
       ],
       [
         "Ada sets aside the blanket refusal. It takes another examiner to prepare eight neutral notices.",
@@ -876,8 +876,8 @@ const SCENES = [
         "齐涵又发来楼层导览。小绿植上多了条红色特卖缎带。"
       ],
       [
-        "It’s a different visit from the $95 one you reviewed. The clinic has listed an old condition again without saying why she came in.",
-        "这次跟你审过的那笔 $95 不是同一次就诊。诊所又写了她的旧病史，没说这回是去看什么的。"
+        "Han has another bill, for a different visit. The clinic mentions her old illness again but doesn’t say why she came in this time.",
+        "齐涵还交了另一张账单。诊所又写了她的旧病史，却没说这回是去看什么的。"
       ],
       [
         "“And could you check the date?” Han asks. “They put down the day I booked.” She has challenged the date and asked the clinic for its signed record.",
@@ -886,8 +886,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "Two requests go out separately. A qualified reviewer gets the clinical question. Records gets the date.",
-        "两项查询分头送出。临床问题交给有资质的评估员，日期交给档案组。"
+        "You ask a medical reviewer why Han needed to see the doctor. The records team asks the clinic to check the date on the bill.",
+        "你请复核的医生查明齐涵这次为什么去看病。档案组另请诊所核对账单上的日期。"
       ],
       [
         "Ada withdraws the proposed refusal and routes the clinical question for review. The date query stays open too.",
@@ -899,8 +899,8 @@ const SCENES = [
       ]
     ],
     "after": [
-      "7 January, 09:00. Pei Qin and An Mo both signed “All Monday intake complete.” No mention of the 17. “The default explains the dates,” Ada says. “It can’t sign this.” Mo’s company could owe money for delays. Qin had promised to let Shu’s team go. Sun sends the evidence for independent review.",
-      "1 月 7 日 09:00，秦佩和莫安一起签了字。“周一收到的材料已全部处理完毕。”那 17 份只字未提。纪安说：“默认值能解释日期。它签不了这个字。”耽误了进度，莫安的公司可能要赔钱。秦佩早已答应让温舒那组人撤场。孙主任把证据交给独立调查组。"
+      "At 09:00 on 7 January, Pei Qin and An Mo both signed a statement. “All papers received on Monday have been processed.” No mention of the 17. Ada puts down the page. “The computer filled in the wrong dates. It didn’t sign this.” Mo’s company could owe money for delays. Qin had promised to release Shu’s team. Sun sends the evidence for independent review.",
+      "1 月 7 日 09:00，秦佩和莫安一起签了字。“周一收到的材料已全部处理完毕。”那 17 份只字未提。纪安放下证明。“日期是电脑填错的，可这份证明是人签的。”莫安的公司可能要为延期赔钱，秦佩早就答应让温舒那组人撤场。孙主任把证据交给独立调查组。"
     ]
   },
   // 25
@@ -921,7 +921,7 @@ const SCENES = [
     ],
     "out": [
       [
-        "“We can pay the $140.” You wait. “So I can stay on the rota tomorrow?” Yan asks. “Yes. You don’t have to come in.” By her locker, she crosses out the leave request with one stroke.",
+        "“We can pay the $140.” You wait. “So I can work my shift tomorrow?” Yan asks. “Yes. You don’t need to come back to our desk.” By her locker, she crosses out the leave request with one stroke.",
         "“这 $140 可以赔了。”电话那头静了一下。“那我明早不用请假了？”罗燕问。“不用，您不用再跑一趟了。”更衣柜旁，她拿起笔，在请假单上划了一道。"
       ],
       [
@@ -929,7 +929,7 @@ const SCENES = [
         "电话还没挂，纪安就指给你看 1 月 4 日的收件章。“她按时交了。”罗燕问：“那我明早不用请假了？”你说不用。更衣柜旁，她一笔划掉了请假单。"
       ],
       [
-        "Ada cancels the request for a fresh referral. “We have the original.” Yan asks, “So I can stay on the rota tomorrow?” You say yes. She crosses out the leave form.",
+        "Ada cancels the request for a fresh referral. “We have the original.” Yan asks, “So I can work my shift tomorrow?” You say yes. She crosses out the leave form.",
         "纪安取消重开转诊单的要求。“原件就在这儿。”罗燕问：“那我明早不用请假了？”你说，不用。她划掉了请假单。"
       ]
     ],
@@ -1131,8 +1131,8 @@ const SCENES = [
     ],
     "out": [
       [
-        "You send Lu her own decision. She empties the old water over the plant Han drew.",
-        "你只把范露本人的结果发给她。她用换下来的水浇了齐涵画过的那盆绿植。"
+        "You send Lu her own decision. On her way past the desk, she waters the little plant from Han’s floor map.",
+        "你只把范露本人的结果发给她。她路过柜台，顺手浇了浇齐涵画进楼层图的那盆绿植。"
       ],
       [
         "Ada removes seven proposed releases. Lu gets her own letter while the other checks continue.",
@@ -1208,8 +1208,8 @@ const BRIDGES = [
         "早上回电时，陶琳正好有十分钟休息。等她从收费处办完出来，还剩一分钟。"
       ],
       [
-        "This morning the cashier ticked both items off your new checklist. One trip was enough for Lin.",
-        "早上，收费员照着你改过的清单把两项都勾了。陶琳只跑了一趟。"
+        "Your team gave the cashier a clearer checklist. This morning she ticked off the bill and the receipt. Lin only had to go once.",
+        "同事把清单改得更清楚了。今早收费员照着清单，一项勾了明细，一项勾了收据。陶琳只跑了一趟。"
       ],
       [
         "Your partner found the clinic’s itemised bill in a separate inbox this morning and matched it to Lin’s receipt.",
@@ -1222,12 +1222,12 @@ const BRIDGES = [
     "file": 7,
     "recap": [
       [
-        "Yan’s appeal still has its original number. Your search request follows the packet, sparing her another queue.",
-        "罗燕的申诉沿用原号。你的查询跟着材料走，她不用再排一回队。"
+        "Yan keeps her appeal number. The records team will look for her letter. She won’t have to queue again.",
+        "罗燕的申诉号没变。档案组会去找她交过的转诊单，她不用再排队了。"
       ],
       [
-        "Ada checks the appeal number again before the corrected search goes out. Yan keeps the same place in line.",
-        "更正后的查询发出前，纪安又核了一遍申诉号。罗燕原来的顺序保住了。"
+        "Ada checks the number on Yan’s appeal and sends the corrected request to the records team. Yan won’t have to apply again.",
+        "纪安核对了罗燕的申诉号，把更正后的要求发给档案组。罗燕不用再申请一次。"
       ]
     ],
     "close": [
@@ -1236,12 +1236,12 @@ const BRIDGES = [
     ],
     "callbacks": [
       [
-        "Yan’s preference now travels with the contact record. Calls after four, when she’s awake.",
-        "罗燕的联系记录添上了偏好。四点以后打，那时她醒了。"
+        "A colleague adds a note beside Yan’s phone number. “Night shift. Call after four in the afternoon.”",
+        "同事在罗燕的电话号码旁加了一行字。“上夜班，下午四点以后再打。”"
       ],
       [
-        "A deadline note on the appeal now gives the received and indexed dates separate boxes.",
-        "申诉的时限备注里，收件日和录入日终于各有一格。"
+        "The team changes the appeal form. There’s a box for the day Yan handed the papers in and a separate one for the day they showed up in the computer.",
+        "同事改了申诉表。罗燕哪天交的材料，哪天在电脑里查得到，现在分两栏填。"
       ],
       [
         "Your partner finds R-6 in the intake log. It’s a reference, with the attachment still to be found.",
@@ -1452,8 +1452,8 @@ const ENDS = [
       "多留时间回电，别丢了会员的信任。"
     ],
     "text": [
-      "The insurer’s central office takes the unfinished cases. Sun keeps the old system open for independent review. You stay upstairs to run a permanent evening desk. At 6:10 pm Yan walks in, still in uniform. This time the yellow slip in her hand is a queue ticket for the woman she’s brought along. “Ask for the second copy,” Yan tells her. You pass it across and show her the number. Down the hall, someone switches the lights back on over Alterations.",
-      "没办完的案子由保险公司总部接手。孙主任保留旧系统，供独立调查组查阅。楼上的晚间柜台正式保留下来，由你负责。傍晚六点十分，罗燕穿着工装进来了。这回她手里那张黄纸是排队号，替一起来的同事拿的。“记得要第二联。”罗燕嘱咐她。你把黄联递过去，指给她看编号。走廊那头，有人把改衣部的灯又打开了。"
+      "The insurer’s central office takes the unfinished cases. Sun keeps the old system open for independent review. You stay upstairs to run a permanent evening desk. At 6:10 pm Yan walks in, still in uniform. This time the yellow slip in her hand is a queue ticket for the woman she’s brought along. “Ask for the second copy,” Yan tells her. When their number comes up, you take the woman’s papers and stamp both copies of her receipt. You file the white one with her papers and hand her the yellow one. Down the hall, someone switches the lights back on over Alterations.",
+      "没办完的案子由保险公司总部接手。孙主任保留旧系统，供独立调查组查阅。楼上的晚间柜台正式保留下来，由你负责。傍晚六点十分，罗燕穿着工装进来了。这回她手里那张黄纸是排队号，替一起来的同事拿的。“记得要第二联。”罗燕嘱咐她。叫到她们的号，你接过同事的材料，给两联回执都盖上章。白联和材料收在一起，黄联递到她手里。走廊那头，有人把改衣部的灯又打开了。"
     ]
   },
   // 04

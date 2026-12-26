@@ -1,6 +1,6 @@
 # The Second Copy | 第二联
 
-**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [New edition · 新版](#revision-4) · [Original 20 findings · 首轮复测](docs/playtest.md) · [Follow-up repairs · 后续修复](#revision-3)
+**[Play now · 立即游玩](https://dennis-nmlee.github.io/the-second-copy/)** · [New edition · 新版](#revision-5) · [Original 20 findings · 首轮复测](docs/playtest.md) · [Follow-up repairs · 后续修复](#revision-3)
 
 [Controls and rules · 操作与规则](docs/controls.md) · [Test results · 测试记录](docs/QA.md) · [Illustration inventory · 插画索引](docs/illustrations.tsv)
 
@@ -29,6 +29,16 @@ Open **index.html** with the project files alongside it, or open the self-contai
 - 「每日挑战」有独立的八份档案，可重试。按 UTC 日期轮换，上海时间早八点更新，显示的是挑战所用的 UTC 日期。
 - 在「菜单 → 设置」中可切换语言、提前显示工具、开关声音、减少动效或隐藏剧情。案件簿保留初审时实际经历的版本。只有班间证据题计入结局所需的证据数量。
 - 进度仅保存在当前浏览器、当前来源中。页面过期时须重载。重开一种模式会保留另一模式、每日纪录和已解锁结局。把离线文件移到新位置后，浏览器可能使用独立存档。
+
+## Revision 5
+
+The results page now answers two separate questions. Was your recommendation right? What happens to the claim? When a file has to wait, it tells you who will do what next. Open the date guide on Mei’s or Yan’s paperwork to see what the three dates mean. On the last file, pressing Enter on the calculation shows the sums and keeps the review open.
+
+Three AI readers tried the earlier version. Two finished all 32 files and one tried 14 files on a narrow screen. Two fresh AI readers then played the revised story, one in English and one in Simplified Chinese. Both finished without hints or break puzzles and explained what the yellow receipt proved. Their questions prompted a final edit to Bo’s bills, Yan’s phone call and the closing scenes. These were simulated reading exercises. We have no observations from older adult players.
+
+复核页现在分开写清两件事。你的建议对不对？这笔理赔接下来怎么办？遇到待核实的申请，页面会告诉你谁去查、还要查什么。看乔梅和罗燕的材料时，可以点开日期说明。最后一份档案里，把焦点移到「核对计算式」再按回车，就能展开明细，留在复核页。
+
+三位 AI 试读者先玩了旧版，两位通关，一位在窄屏上试了 14 份档案。改写后，另两位 AI 试读者分别用英文和简体中文通关。两位都没用提示，也没做班后选做题，都能说清黄联证明了什么。根据他们的疑问，我们又改了何博的两张账单、罗燕的电话和结尾几处文字。以上是模拟试读，尚无老年玩家的实测反馈。
 
 ## Revision 4
 

@@ -13,12 +13,12 @@ const CASES = [
       "门诊就诊"
     ],
     "facts": [
-      "Signed clinic receipt, $80. This outpatient visit falls after the waiting period. No deductions.",
-      "门诊收据已签字，费用 $80。就诊时等待期已满，无须扣减。"
+      "Mei paid the clinic $80. You have her signed receipt. The waiting period was over by then, so this visit is covered. There’s nothing to subtract.",
+      "乔梅看门诊花了 $80，签过字的收据就在这里。当时已经过了等待期，这笔费用可以报销，没有要扣的项目。"
     ],
     "rule": [
-      "Reimburse the amount spent, up to $100.",
-      "按实际费用报销，最高 $100。"
+      "Pay back what the patient spent, up to $100.",
+      "花了多少就报销多少，最多报销 $100。"
     ],
     "choices": [
       [
@@ -39,8 +39,8 @@ const CASES = [
       "比较收据金额和赔付上限，哪一个较低？"
     ],
     "why": [
-      "The receipt supports $80. The $100 ceiling only limits how much can be reimbursed.",
-      "收据金额为 $80，按实报销。$100 是报销上限。"
+      "The most the plan will pay is $100. Mei spent $80, so she gets $80 back.",
+      "这份保险最多报销 $100。乔梅花了 $80，就报销 $80。"
     ],
     "paid": 80,
     "dates": [
@@ -51,12 +51,12 @@ const CASES = [
     "links": [],
     "errors": [
       [
-        "A ceiling cannot turn an $80 expense into $100.",
-        "上限不能把 $80 的费用变成 $100。"
+        "Mei didn’t spend the extra $20.",
+        "多出来的 $20 并不是乔梅花的钱。"
       ],
       [
-        "The signed receipt is already in the file.",
-        "签字收据就在卷内。"
+        "Mei has already handed you the signed receipt.",
+        "乔梅刚把签过字的收据交给了你。"
       ]
     ]
   },
@@ -69,12 +69,12 @@ const CASES = [
       "住院两晚"
     ],
     "facts": [
-      "The ward confirms two covered nights starting 21 Dec. A hospital bill shows $90.",
-      "病房确认从 12 月 21 日起住院两晚，均在保障内。有一张 $90 的医院账单。"
+      "The hospital confirms Bo stayed two nights from 21 Dec. The $90 bill is for tests alone. The room charges are on a separate bill.",
+      "医院确认何博从 12 月 21 日起住了两晚院。这张 $90 的账单只列了检查费，房费另开一张。"
     ],
     "rule": [
-      "Hospital cash pays a fixed $60 for each covered night, regardless of the bill.",
-      "住院津贴每晚定额给付 $60，与账单金额无关。"
+      "This plan pays $60 for each night in hospital, whatever the bill comes to.",
+      "这项住院津贴每晚给 $60，跟账单金额无关。"
     ],
     "choices": [
       [
@@ -129,8 +129,8 @@ const CASES = [
       "刷卡凭条显示诊所收费 $320，未列出具体服务。"
     ],
     "rule": [
-      "Reimbursement requires an itemised bill. Ask for missing records before deciding.",
-      "报销须有费用明细。缺少材料应先要求补交，再做决定。"
+      "Before paying, ask for a bill that lists each service and its price.",
+      "报销前要看每项服务和收费。缺了明细，先请对方补交。"
     ],
     "choices": [
       [
@@ -182,12 +182,12 @@ const CASES = [
       "上传成功了吗？"
     ],
     "facts": [
-      "The portal timed out on the first attempt. The retry left two unpaid entries with the same visit, receipt and invoice number.",
-      "首次上传超时。重试后出现两份未赔付的申请，就诊记录、收据和发票号都相同。"
+      "The screen froze when Dong sent his claim, so he tried again. Both entries show the same visit, receipt and bill number. Neither has been paid.",
+      "余冬提交申请时画面卡住了，他又试了一次。两条记录的就诊、收据和发票号码都一样，两笔都还没赔。"
     ],
     "rule": [
-      "Merge repeated uploads before assessment. Retrying alone is no evidence of misconduct.",
-      "重复上传须合并后审核。单凭重试不能认定违规。"
+      "Combine repeat copies of the same claim for a single review. Trying again after a computer error is no reason to suspect fraud.",
+      "同一份申请重复提交，合在一起审一次。电脑出错后重试，不能据此怀疑有人骗保。"
     ],
     "choices": [
       [
@@ -239,12 +239,12 @@ const CASES = [
       "补齐的明细"
     ],
     "facts": [
-      "The missing itemisation for the 6 Jan card slip arrived this morning. All $320 qualifies. The deductible ledger shows $20 still to subtract. No prior payment.",
-      "1 月 6 日刷卡凭条对应的费用明细今早已补齐，$320 全部符合条件。台账显示还需扣 $20 免赔额。此前尚未赔付。"
+      "The clinic sent the list you asked for. All $320 of Lin’s bill qualifies. She still has to cover the first $20 herself. Nothing has been paid yet.",
+      "诊所补齐了费用明细。陶琳这笔 $320 都在保障范围内，其中还有 $20 要她先自己承担。保险公司还没赔过。"
     ],
     "rule": [
-      "Subtract the remaining deductible first. The plan pays 80% of what is left.",
-      "先扣除剩余免赔额，再按余额的 80% 赔付。"
+      "First subtract the part Lin must pay herself (the deductible). Then pay 80% of the rest.",
+      "先扣掉陶琳要自己承担的那部分钱，叫作「免赔额」。剩下的再报销 80%。"
     ],
     "choices": [
       [
@@ -297,12 +297,12 @@ const CASES = [
       "街对面的诊所"
     ],
     "facts": [
-      "Ren chose Elm Clinic outside his plan at 10:00. The $150 visit was routine. Both contracted clinics in his district were taking patients then.",
-      "徐任上午 10 时在网外的榆树诊所常规就诊，收费 $150。当时区内两家签约诊所都能接诊。"
+      "Ren went to Elm Clinic at 10 am. The visit cost $150. Elm isn’t on his plan. Both clinics on his plan were taking patients at the time.",
+      "上午 10 点，徐任在没签约的榆树诊所看病，花了 $150。他保单上的两家签约诊所当时都能接诊。"
     ],
     "rule": [
-      "Outside care pays 60%. With confirmed lack of network access, pay 100% up to $175.",
-      "网外就诊按 60% 报销。经核实当时无法在网内就诊，按 100% 报销，最高 $175。"
+      "At a clinic outside the plan, pay 60%. If you confirm that no clinic on the plan could see the patient at the time, pay 100% up to $175.",
+      "在没签约的诊所看病，报销 60%。如果查实当时没有一家签约诊所能接诊，就全额报销，最高 $175。"
     ],
     "choices": [
       [
@@ -314,17 +314,17 @@ const CASES = [
         "赔付 $150"
       ],
       [
-        "Decline as out of network",
-        "因网络外就诊拒赔"
+        "Decline because Elm isn’t on the plan",
+        "因诊所没签约而拒赔"
       ]
     ],
     "hint": [
-      "Check access at the time of the visit before picking the rate.",
-      "确定比例前，先核实就诊时能否使用网内服务。"
+      "Could either clinic on Ren’s plan see him at 10 am?",
+      "上午 10 点，有没有签约诊所能给徐任看病？"
     ],
     "why": [
-      "Routine out-of-network care qualifies at 60%. The plan pays $150 × 60% = $90.",
-      "网络外常规就诊按 60% 赔付，$150 × 60% = $90。"
+      "Both clinics on his plan were open. Ren chose a closer one, so the plan pays 60% of $150, or $90.",
+      "两家签约诊所都能接诊。徐任自己选了近一点的诊所，所以 $150 按 60% 算，赔 $90。"
     ],
     "paid": 90,
     "dates": [
@@ -335,12 +335,12 @@ const CASES = [
     "links": [],
     "errors": [
       [
-        "Being closer does not make an outside clinic eligible for the access exception.",
-        "网外诊所更近，不代表网内无法接诊。"
+        "The exception is for when no clinic on the plan can see him. Being closer doesn’t count.",
+        "只有签约诊所都不能接诊时，才适用例外条款。离得近不算。"
       ],
       [
-        "The outside rate still provides cover.",
-        "网外就诊仍有相应的报销比例。"
+        "His plan also pays part of the cost at other clinics.",
+        "就算诊所没签约，保单也能报销一部分。"
       ]
     ]
   },
@@ -349,16 +349,16 @@ const CASES = [
     "avatar": 5,
     "cat": "review",
     "title": [
-      "The attachment on appeal",
-      "申诉中的附件"
+      "Where is Yan’s referral?",
+      "罗燕交的转诊单在哪儿？"
     ],
     "facts": [
-      "Open appeal. A note for the planned $140 specialist visit mentions a referral. Counter receipt W-184 lists R-6, accepted 4 Jan, due 6 Jan. No image found. Closure notice 7 Jan, challenged 8 Jan.",
-      "申诉在审。$140 的预约专科就诊记录提及转诊。指定柜台回执 W-184 列明 1 月 4 日收转诊单 R-6，截止日为 6 日。电脑里找不到转诊单的扫描件。7 日发出结案通知，8 日收到申诉。"
+      "Yan saw a specialist on 17 Dec for $140. Her receipt W-184 lists her doctor’s referral R-6, handed in on 4 Jan and due by 6 Jan. Staff couldn’t find the scan. The insurer closed the claim on 7 Jan. Yan appealed on 8 Jan.",
+      "罗燕 12 月 17 日看专科花了 $140。回执 W-184 上写着，转诊单 R-6 在 1 月 4 日就交了，截止日是 6 日。工作人员找不到扫描件，保险公司 7 日结案，罗燕 8 日提出申诉。"
     ],
     "rule": [
-      "A counter stamp proves delivery. Trace the submission and verify a pre-visit referral with an authorised source. Keep the appeal open.",
-      "收件章证明交件。申诉时须追查已交材料，向获授权的来源核实转诊单在就诊前签发。核验期间保留申诉。"
+      "Keep the appeal open. Check the papers already handed in. The doctor or clinic must confirm the referral was written before the visit.",
+      "申诉期间要查清原来交的材料，并请开单的医生或诊所确认，转诊单是在看专科之前开的。核实前先别结案。"
     ],
     "choices": [
       [
@@ -375,12 +375,12 @@ const CASES = [
       ]
     ],
     "hint": [
-      "The stamp dates delivery. Who can confirm the issue date?",
-      "柜台能证明收过什么。谁能证实单据何时签发？"
+      "The stamp shows when Yan handed in the letter. Who can tell you when the doctor wrote it?",
+      "柜台章能证明罗燕哪天交了转诊单。谁能证明医生是哪天开的？"
     ],
     "why": [
-      "The receipt settles timely delivery. Records must trace R-6 and obtain the dated copy for verification. The appeal stays open without a new application.",
-      "回执已证明按时递交。档案组须追查 R-6，取得有日期的副本核验。申诉继续，无须重新申请。"
+      "The receipt proves Yan handed it in on time. It can’t tell us when her doctor wrote it. The records team will find the dated copy for the clinic to check. Yan needn’t start over.",
+      "回执能证明罗燕按时交了转诊单，单子是哪天开的，还得看原件。档案组会找出转诊单，请诊所核实。罗燕不用重新申请。"
     ],
     "paid": 0,
     "disposition": "pending",
@@ -414,8 +414,8 @@ const CASES = [
       "发票代码 P8，金额 $220。同次就诊的签字记录写着 P3，对应费用 $120。尚未赔付。"
     ],
     "rule": [
-      "P8 pays $220 and P3 pays $120. Ask the clinic to reconcile any code conflict before paying.",
-      "P8 赔付 $220，P3 赔付 $120。代码不符时须先请诊所核对。"
+      "P8 pays $220 and P3 pays $120. If the records disagree, ask the clinic which code is right before paying.",
+      "P8 赔 $220，P3 赔 $120。两份记录对不上，先问清诊所哪个编号才对，再付款。"
     ],
     "choices": [
       [
@@ -463,29 +463,29 @@ const CASES = [
     "avatar": 0,
     "cat": "terms",
     "title": [
-      "An earlier envelope",
-      "更早的信封"
+      "Mei’s December visit",
+      "乔梅去年十二月的门诊"
     ],
     "facts": [
-      "Routine visit and hand-in on 30 Dec, day 30. Both system fields show the index date, 4 Jan (day 35). The counter stamp says 30 Dec.",
-      "常规就诊和交件均在 12 月 30 日，即保单第 30 天。系统收件栏和索引栏都显示 1 月 4 日（第 35 天）。柜台章为 12 月 30 日。"
+      "Mei saw the doctor and handed in this bill on 30 Dec, day 30. The counter stamp confirms it. The computer shows 4 Jan, day 35, for both receipt and entry.",
+      "乔梅 12 月 30 日看完病就交了材料，那天是第 30 天，柜台章可以作证。电脑里收件日和录入日却都写着 1 月 4 日，也就是第 35 天。"
     ],
     "rule": [
-      "Correct receipt to the counter stamp. Routine cover starts with care on 31 Dec (day 31). Give reasons and appeal rights for any exclusion.",
-      "按柜台章更正收件日。常规保障从 12 月 31 日（第 31 天）起按就诊日计算。拒赔须说明理由并告知申诉途径。"
+      "The policy began on 1 Dec. Routine visits are covered from day 31, 31 Dec. Correct the receipt date using the stamp. If you decline, explain why and how to appeal.",
+      "保单 12 月 1 日生效。普通门诊从第 31 天，也就是 12 月 31 日起才报销。按柜台章更正收件日。拒赔时要写清原因和申诉办法。"
     ],
     "choices": [
       [
-        "Correct receipt. Explain refusal and appeal rights.",
-        "更正收件日，说明拒赔原因及申诉途径"
+        "Correct receipt date on screen. Decline and explain how to appeal.",
+        "更正收件日，写明拒赔原因和申诉办法"
       ],
       [
-        "Correct receipt. Pay using day 35 as the coverage date.",
-        "更正收件日，按第 35 天判定在保障期内并赔付"
+        "Correct receipt date on screen. Pay based on the entry on day 35.",
+        "更正收件日，按电脑录入的第 35 天赔付"
       ],
       [
-        "Correct receipt. Wait for a new filing after day 31.",
-        "更正收件日，等待会员在第 31 天后重新提交"
+        "Correct receipt date on screen. Ask Mei to file again after day 31.",
+        "更正收件日，请乔梅在第 31 天后重新交件"
       ]
     ],
     "hint": [
@@ -493,8 +493,8 @@ const CASES = [
       "保障生效后才算数的是哪一天，就诊日还是交件日？"
     ],
     "why": [
-      "Correct receipt to 30 Dec. Day 30 was one day too early for routine cover. Explain the exclusion in writing and preserve the right to appeal.",
-      "收件日更正为 12 月 30 日。就诊在第 30 天，距常规保障生效还差一天。书面说明拒赔原因，保留申诉权。"
+      "We’ve corrected the computer date to 30 Dec. Mei handed everything in on time, but she saw the doctor one day before her cover began. She can appeal.",
+      "电脑里的收件日已改回 12 月 30 日。乔梅按时交了材料，可看病时离保障生效还差一天。她可以申诉。"
     ],
     "paid": 0,
     "disposition": "declined",
@@ -526,12 +526,12 @@ const CASES = [
       "病史栏的一行字"
     ],
     "facts": [
-      "The $95 visit was in year one. Han had Kora before enrolment. An independent clinician confirmed this visit was unrelated. Kora is a condition invented for this game.",
-      "齐涵投保前就有柯拉症。本次就诊花了 $95，发生在保单第一年。独立临床复核员确认，这次看病与柯拉症无关。（柯拉症是游戏虚构的病名。）"
+      "Han had Kora before her insurance started. A medical reviewer has confirmed that this $95 visit in her first year had nothing to do with it. Kora is a fictional illness.",
+      "齐涵投保前就得过柯拉症。这次看病花了 $95，当时还在保单第一年。独立复核的医生已经确认，这次就诊跟柯拉症无关。柯拉症是游戏虚构的疾病。"
     ],
     "rule": [
-      "In year one only, exclude visits related to pre-existing Kora. Pay unrelated visits in full.",
-      "仅在保单首年，对与既往柯拉症有关的就诊不予赔付。无关就诊全额报销。"
+      "During the first year, the plan won’t pay for visits related to Kora. It still pays in full for unrelated visits.",
+      "保单第一年，因柯拉症看病的费用不赔。与柯拉症无关的就诊仍可全额报销。"
     ],
     "choices": [
       [
@@ -582,12 +582,12 @@ const CASES = [
       "跨年账单"
     ],
     "facts": [
-      "A $180 visit on 29 Dec was filed in January. At review the old year’s ledger shows $65 available. The new year opened with $500.",
-      "12 月 29 日就诊花费 $180，次年 1 月申请。审核时上年台账显示可用余额 $65，新年度初始额度为 $500。"
+      "Ian’s visit on 29 Dec cost $180. He applied in January. With $90 set aside for another bill, his December balance shows $65 left. The new year starts with $500.",
+      "陈岩 12 月 29 日看病花了 $180，1 月才交材料。账上已为另一张账单预留了 $90，去年只剩 $65 可用。今年的新额度是 $500。"
     ],
     "rule": [
-      "Reimburse up to the annual balance for the year of service. Balances reset on Jan 1.",
-      "按就诊年度的剩余额度报销。每年 1 月 1 日额度重置。"
+      "Use the balance for the year the patient saw the doctor. Pay no more than that balance. Each year starts on 1 Jan.",
+      "看病那一年还剩多少额度，最多就报销多少。每年 1 月 1 日重新计算额度。"
     ],
     "choices": [
       [
@@ -608,8 +608,8 @@ const CASES = [
       "就诊属于哪一年？只能用该年度的额度。"
     ],
     "why": [
-      "Use the December ledger as posted. It supports $65 today. Leave the new year untouched.",
-      "按目前入账的 12 月余额，本次可赔 $65。新年度额度不变。"
+      "The appointment was in December. Only $65 is available for that year today. Ian keeps his full allowance for the new year.",
+      "这是去年 12 月的就诊，按目前的记录，去年只剩 $65 可以报销。今年的额度一分没动。"
     ],
     "paid": 65,
     "dates": [
@@ -638,8 +638,8 @@ const CASES = [
       "更正后的发票"
     ],
     "facts": [
-      "The clinic voided the original $220 P8 invoice. Its verified $120 P3 replacement now matches the signed note for the same visit. Nothing paid.",
-      "诊所已作废原 $220 的 P8 发票。经核验，重开 $120 的 P3 发票与同次就诊的签字记录相符。尚未赔付。"
+      "The clinic cancelled the $220 bill marked P8. It sent a checked copy of the correct bill instead. The code P3 and the $120 charge now match the signed record. Nothing has been paid.",
+      "诊所作废了编号 P8 的 $220 账单，另开了一张核实过的账单。新账单上的 P3 和 $120 都与签字记录相符。这笔钱还没赔过。"
     ],
     "rule": [
       "Pay the matching replacement once. Archive the voided invoice. P3 is covered at $120.",
@@ -696,17 +696,17 @@ const CASES = [
       "多住了一晚"
     ],
     "facts": [
-      "The hospital added a $250 night. The member has a receipt but the reason for the extra stay is missing.",
-      "医院加收一晚 $250。会员有收据，但材料中未说明延长住院的原因。"
+      "The hospital charged Jun $250 for one extra night. His receipt shows the price but doesn’t say why he had to stay.",
+      "苏俊多住了一晚，医院收了 $250。收据上有金额，没写为什么要多住一晚。"
     ],
     "rule": [
-      "A qualified independent reviewer must confirm the need for extra nights. Obtain the extension note first.",
-      "额外住院须由具备资质的独立复核员确认必要性。先调取延住记录。"
+      "Get the ward’s note explaining the extra night. An independent medical reviewer must check whether the patient needed to stay.",
+      "请病区提供多住一晚的原因，再由独立复核的医生判断是否确有必要。"
     ],
     "choices": [
       [
-        "Request the stay note for review",
-        "调取延住记录送审"
+        "Ask the ward for its note",
+        "请病区补交记录"
       ],
       [
         "Pay $250 on the receipt",
@@ -722,8 +722,8 @@ const CASES = [
       "收据能确认费用。哪份材料能说明延住原因？"
     ],
     "why": [
-      "The stay note gives the reviewer evidence to assess necessity. Missing evidence alone cannot settle it.",
-      "延住记录可供复核人员判断必要性。仅凭材料暂缺不能下结论。"
+      "The receipt tells us what Jun paid. The reviewer needs the hospital’s note to check why he stayed.",
+      "收据只能说明苏俊花了多少钱。复核的医生还要看病区记录，才能判断他是否需要多住一晚。"
     ],
     "paid": 0,
     "disposition": "pending",
@@ -753,8 +753,8 @@ const CASES = [
       "午夜续保"
     ],
     "facts": [
-      "The old plan covered through 31 Dec. A signed renewal took effect 1 Jan. The 1 Jan visit cost $160.",
-      "旧保单保障至 12 月 31 日。签署的续保合同 1 月 1 日起生效，当日就诊花费 $160。"
+      "Kai’s old plan covered him up to and including 31 Dec. His renewal started on 1 Jan. He saw the doctor that day and paid $160.",
+      "吴凯的旧保单保到 12 月 31 日，续保从 1 月 1 日生效。元旦当天他看病花了 $160。"
     ],
     "rule": [
       "Renewals without a gap skip the waiting period. Pay 75% of each visit under the active plan.",
@@ -809,8 +809,8 @@ const CASES = [
       "再核一次"
     ],
     "facts": [
-      "A provider alert called for extra verification. A signed independent check confirms this $70 visit, code and receipt all match.",
-      "机构预警要求额外核验。独立核验记录已签字，确认本次 $70 的就诊、代码与收据相符。"
+      "Lu’s clinic is on a list that calls for an extra check. An independent reviewer has signed off on the $70 visit. The receipt, service and code all match.",
+      "范露去的那家诊所需要多查一次。独立复核员已经签字确认，这次 $70 的就诊，收据、项目和编号都对得上。"
     ],
     "rule": [
       "A listed clinic requires one extra check. Pay a verified visit in full once cleared.",
@@ -826,8 +826,8 @@ const CASES = [
         "因预警拒赔"
       ],
       [
-        "Hold until delisting",
-        "等到机构移出关注名单"
+        "Wait until the clinic is off the list",
+        "等诊所从名单上撤下再赔"
       ]
     ],
     "hint": [
@@ -869,8 +869,8 @@ const CASES = [
       "同一段两晚住院已获定额津贴。另列的病房清单上，12 月 21 日房费 $160，22 日 $60。房费尚未报销。"
     ],
     "rule": [
-      "This separate benefit reimburses actual room charges up to $100 each night. No pooling. Fixed cash has no effect.",
-      "本项独立保障按实际房费报销，每晚上限 $100，额度不互转。定额津贴互不影响。"
+      "Pay the room charge for each night up to $100. You can’t move unused money from one night to another. Keep the earlier cash payment separate.",
+      "每晚房费按实报销，最多 $100。一晚没用完的额度不能挪给另一晚。先前的住院津贴另算。"
     ],
     "choices": [
       [
@@ -923,12 +923,12 @@ const CASES = [
       "两家保险公司"
     ],
     "facts": [
-      "The first insurer paid $450 of this earlier $600 bill. We pay second under a separate benefit. All charges qualify. Our usual benefit would be $300.",
-      "这张早些时候的账单共 $600，费用都符合保障范围。第一家保险公司已赔 $450。这次申请的是另一项补充医疗保障，由我们接着赔，按通常算法可赔 $300。"
+      "Ren’s bill was $600. All of it qualified. His other insurer paid $450. Under our plan, the usual payment for this care is $300.",
+      "徐任的账单共 $600，费用都符合保障范围。另一家保险公司已赔 $450。按咱们的保单，这项治疗通常能赔 $300。"
     ],
     "rule": [
-      "As second payer, pay the smaller of our usual benefit and the unpaid part of the bill.",
-      "作为第二赔付方，按本保单正常赔付额与账单未获赔部分两者中的较低者支付。"
+      "Compare our usual payment with what’s still unpaid on the bill. Pay the smaller amount.",
+      "看看按咱们的保单通常能赔多少，再看账单上还有多少没报销。两笔钱里，按较少的那笔赔。"
     ],
     "choices": [
       [
@@ -1155,16 +1155,16 @@ const CASES = [
       "一个号码，八张账单"
     ],
     "facts": [
-      "A different visit. Eight members’ bills from one clinic show the same invoice ID B8 and timestamp. An initial check cannot explain why.",
-      "另一次就诊。同一诊所为八名会员开出的账单都显示发票编号 B8，时间戳也相同。初核无法解释。"
+      "This is another visit. Lu and seven other people have bills from the same clinic, all marked B8 and all showing the same time. So far, nobody knows why.",
+      "这是范露另一次就诊。她和另外七个人在同一家诊所看病，账单上都写着 B8，开单时间也一样。暂时还不知道原因。"
     ],
     "rule": [
-      "The integrity team investigates unresolved patterns across members. Each decision requires evidence specific to that member.",
-      "会员之间出现无法解释的共同异常，由专项核查组调查。个人结论须有该会员本人的证据。"
+      "If several people’s bills share an unexplained detail, ask the investigation team to check it. Each person’s claim still needs its own evidence.",
+      "不同人的账单有相同之处，又说不清原因，就请专项核查组查明。每个人的申请仍要凭各自的材料判断。"
     ],
     "choices": [
       [
-        "Refer pattern. Keep all eight files open.",
+        "Refer the bills. Keep eight files open.",
         "转交专项核查，八份申请分别待审"
       ],
       [
@@ -1181,8 +1181,8 @@ const CASES = [
       "涉及八名不同的会员，也可能是统一开票出错。"
     ],
     "why": [
-      "Send the pattern to integrity. One repeated field pair proves neither duplicate visits nor misconduct. Keep each file open.",
-      "将共同异常转交专项核查。两个字段相同，无法认定重复就诊或违规。各份申请分别待审。"
+      "The matching numbers and times are a reason to check. They don’t prove that anyone billed twice. The team will look at each bill separately.",
+      "号码和时间相同，值得查，但还不能证明有人重复收费。核查组会逐张核对。"
     ],
     "paid": 0,
     "disposition": "pending",
@@ -1210,16 +1210,16 @@ const CASES = [
     "avatar": 0,
     "cat": "terms",
     "title": [
-      "The follow-up rider",
-      "复诊附加险"
+      "Six days later",
+      "六天后复诊"
     ],
     "facts": [
-      "Separate episode E6. The 5 Jan first-visit ledger shows the full $50 episode deductible used. A linked follow-up on 11 Jan cost $180, six days later.",
-      "独立的诊疗周期 E6。1 月 5 日初诊台账显示，本周期 $50 免赔额已扣足。六天后即 1 月 11 日同一周期复诊，费用 $180。"
+      "Mei started a different course of treatment on 5 Jan. She paid the full $50 deductible that day. She went back for the same problem six days later, on 11 Jan. The second visit cost $180. Both visits are marked E6.",
+      "1 月 5 日，乔梅因为新毛病去看病，当天已经扣完了 $50 免赔额。六天后的 1 月 11 日，她为这个毛病复诊，花了 $180。两次记录都写着 E6。"
     ],
     "rule": [
-      "Follow-ups within seven days share the first visit’s deductible. Reimburse 75% after any remaining deduction.",
-      "七天内复诊与初诊共用一次免赔额。扣除尚余的免赔额后，按 75% 报销。"
+      "If the patient returns for the same problem within seven days, apply the deductible only once across both visits. Pay 75% after any amount still due.",
+      "同一个问题，七天内复诊，两次合起来只扣一次免赔额。扣掉还没扣足的部分后，按 75% 报销。"
     ],
     "choices": [
       [
@@ -1240,8 +1240,8 @@ const CASES = [
       "按本条款，间隔六天是否需要重新扣除免赔额？"
     ],
     "why": [
-      "The 5 Jan entry already used the E6 deductible. Six days is within seven, so $180 × 75% = $135.",
-      "1 月 5 日已扣足 E6 的免赔额。复诊只隔六天，仍在七天内，因此 $180 × 75% = $135。"
+      "Mei already paid her share on 5 Jan. Six days is within the seven-day limit. We pay 75% of $180, or $135.",
+      "乔梅在 1 月 5 日已经付过自己要先出的那部分钱。六天还在七天之内，所以 $180 按 75% 算，赔 $135。"
     ],
     "paid": 135,
     "dates": [
@@ -1273,12 +1273,12 @@ const CASES = [
       "账单里的折扣"
     ],
     "facts": [
-      "A separate procedure bill lists $500. A signed waiver reduces it by $100 to $400. This rider has $40 of deductible left.",
-      "另一笔诊疗项目账单标价 $500，签字减免 $100，实收 $400。本附加险尚余 $40 免赔额。"
+      "For a different procedure, the clinic billed Kai $500, then signed a form taking $100 off. He owed $400. He still has $40 to pay towards his deductible.",
+      "吴凯这次做了另一项治疗。诊所原先开价 $500，后来签字减免了 $100，实际应付 $400。这项保障还剩 $40 免赔额要扣。"
     ],
     "rule": [
-      "Use the final amount owed. Deduct the remaining deductible, then pay 80%, capped at $320.",
-      "以最终应付费用为准，先扣除剩余免赔额，再赔付 80%，上限 $320。"
+      "Start with the final bill. Take off the rest of the deductible. Pay 80% of what remains, up to $320.",
+      "按减免后的账单金额，先扣掉剩余免赔额。余下的报销 80%，最多 $320。"
     ],
     "choices": [
       [
@@ -1331,21 +1331,21 @@ const CASES = [
       "熟悉的标签"
     ],
     "facts": [
-      "Different $210 visit. The current service entry is 31 Dec, year one. The clinic mentions a history of Kora without explaining this visit. The prior $95 review covered a different encounter.",
-      "另一次就诊，费用 $210。目前登记的就诊日是 12 月 31 日，属保单首年。诊所提及柯拉症病史，未说明本次就诊原因。先前的 $95 复核仅适用于另一次就诊。"
+      "The clinic put 31 Dec, in Han’s first year of cover, on a $210 bill. Staff are checking that date. Her notes mention Kora but don’t say why she came in. The $95 bill was for a different visit.",
+      "这次看病花了 $210。诊所写的是 12 月 31 日，还在保单第一年。档案组正在核对日期。病历提到柯拉症，却没写这次看病的原因。之前审过的 $95 是另一次就诊。"
     ],
     "rule": [
-      "In year one exclude only related visits. Obtain an independent clinical opinion if the link is unclear.",
-      "首年仅对相关就诊不予赔付。如关联不明，须取得独立临床复核意见。"
+      "In the first year, only visits related to Kora are excluded. If you’re unsure, ask an independent medical reviewer whether Kora was the reason for this visit.",
+      "第一年，只有因柯拉症去看病才不赔。要是看不出这次就诊跟柯拉症有没有关系，就请独立复核的医生判断。"
     ],
     "choices": [
       [
-        "Request Kora link review",
-        "申请复核与柯拉症的关联"
+        "Ask a reviewer if Kora was the reason",
+        "请医生核实是否因柯拉症就诊"
       ],
       [
-        "Decline for prior Kora",
-        "因既往柯拉症拒赔"
+        "Decline because Han had Kora before",
+        "因齐涵以前得过柯拉症而拒赔"
       ],
       [
         "Pay $210 now",
@@ -1390,25 +1390,25 @@ const CASES = [
       "转诊申诉"
     ],
     "facts": [
-      "Open appeal after a 7 Jan closure. Counter receipt W-184 lists R-6 received 4 Jan, due 6 Jan. The clinic authenticated R-6 found in C17. It was issued 15 Dec for the $140 specialist visit on 17 Dec.",
-      "1 月 7 日程序结案后，申诉在审。柜台回执 W-184 列明 4 日收到 R-6，截止日为 6 日。诊所已核实 C17 内的 R-6，签发于 12 月 15 日，对应 17 日的 $140 专科就诊。"
+      "The insurer closed Yan’s claim on 7 Jan. She appealed the next day. Receipt W-184 shows she handed in referral R-6 on 4 Jan, two days before the 6 Jan deadline. The clinic checked the original found in box C17. It was written on 15 Dec for her $140 visit on 17 Dec.",
+      "保险公司 1 月 7 日结案，罗燕第二天提出申诉。回执 W-184 写明，转诊单 R-6 在 4 日就交了，截止日是 6 日。诊所核实了 C17 箱里的原件，开单日是 12 月 15 日。她 17 日看专科，花了 $140。"
     ],
     "rule": [
-      "On appeal, reopen and pay in full if the counter accepted the item on time and the verified referral predates the visit.",
-      "申诉时，若指定柜台按时收到材料，且核实转诊单在就诊前签发，重开案件并全额赔付。"
+      "Reopen the claim and pay in full if the patient handed in the referral on time and the clinic confirms it was written before the visit.",
+      "如果患者按时交了转诊单，诊所也确认是在就诊前开的，就重新受理，全额报销。"
     ],
     "choices": [
       [
-        "Reopen on both records. Pay $140.",
-        "凭两份材料重开并赔付 $140"
+        "Reopen the claim on this evidence. Pay $140.",
+        "凭这两份材料重开案件，赔付 $140"
       ],
       [
-        "Use the index date. Uphold closure.",
-        "按录入日期维持逾期结案"
+        "Use the computer entry date. Keep it closed.",
+        "按电脑录入日期维持逾期结案"
       ],
       [
-        "Keep the appeal open for a new referral.",
-        "保留申诉，等新开转诊单"
+        "Keep the appeal open. Ask for a new referral.",
+        "继续受理申诉，请医生重开转诊单"
       ]
     ],
     "hint": [
@@ -1416,8 +1416,8 @@ const CASES = [
       "看哪个日期能确认先转诊后就诊？哪个章能证明 1 月 6 日之前或当天已交件？录入日无法回答这两个问题。"
     ],
     "why": [
-      "W-184 proves delivery by the deadline. R-6 proves the referral existed two days before care. Only together do they settle both questions. Reopen and pay $140.",
-      "W-184 证明按时交件。R-6 证明就诊前两天已开具转诊单。两份合看，两项要求才都得到证明。重开并赔付 $140。"
+      "The yellow receipt proves Yan handed the letter in on time. The letter proves the doctor referred her before the visit. Together they let us reopen the claim and pay $140.",
+      "黄色回执证明罗燕按时交了材料。转诊单证明医生在她看专科前就已转诊。两份合起来，就能重新受理，赔付 $140。"
     ],
     "paid": 140,
     "dates": [
@@ -1448,8 +1448,8 @@ const CASES = [
       "一天两次就诊"
     ],
     "facts": [
-      "A duplicate alert held a $75 afternoon visit. The $60 morning visit that same day is already paid. Each visit has its own signed record.",
-      "重复预警暂缓了下午 $75 的申请。当天上午另一次就诊已赔 $60。两次就诊各有独立签字记录。"
+      "Dong’s morning visit cost $60 and has been paid. That afternoon he went back and paid $75. The computer marked it as a possible repeat. The clinic signed a separate record for each visit.",
+      "余冬上午看病的 $60 已经报销。下午他又去了一趟，花了 $75。电脑提示可能重复了，但诊所给两次就诊分别签了字。"
     ],
     "rule": [
       "Allow two covered visits per day with distinct records. Pay each once at its actual cost.",
@@ -1457,16 +1457,16 @@ const CASES = [
     ],
     "choices": [
       [
-        "Release $75",
-        "支付 $75"
+        "Pay $75",
+        "赔付 $75"
       ],
       [
-        "Release $135",
-        "支付 $135"
+        "Pay $135",
+        "赔付 $135"
       ],
       [
-        "Uphold duplicate flag",
-        "维持重复判定"
+        "Treat it as the same visit",
+        "按同一次就诊处理"
       ]
     ],
     "hint": [
@@ -1507,12 +1507,12 @@ const CASES = [
       "额度恢复"
     ],
     "facts": [
-      "Of the $180 visit on 29 Dec, $65 was already paid. An audit restored $90 to December by releasing a mistaken reserve for January exam E9. E9 itself is settled.",
-      "12 月 29 日的 $180 就诊已赔 $65。审计发现 1 月的 E9 检查误占了上年额度，现已释放，上年恢复 $90 额度。E9 本身已结算。"
+      "Ian’s December bill was $180. We paid $65. By mistake, we had set aside $90 of his December allowance for a January examination, E9. We’ve put the $90 back. The January exam has already been paid.",
+      "陈岩去年 12 月的账单是 $180，我们赔过 $65。原来 1 月的检查 E9 误占了去年 $90 的额度。现在这 $90 已经加回去年。1 月的检查已经赔过了。"
     ],
     "rule": [
-      "Top up only the unpaid cost, up to the restored balance. Keep previous payments in place.",
-      "只补赔尚未报销的费用，不超过恢复的可用额度。保留之前的赔付。"
+      "Pay only what’s still owed on the December bill, up to the amount put back. Leave earlier payments alone.",
+      "只补赔去年 12 月还没报销的部分，最多补到这次加回的额度。之前赔过的不能再算。"
     ],
     "choices": [
       [
@@ -1570,8 +1570,8 @@ const CASES = [
       "独立复核确认这次 $210 的就诊与柯拉症有关。齐涵对日期提出异议。诊所的签字记录证实，12 月 31 日只是预约日，真正就诊是 1 月 1 日，正好是保单第二年的第一天。收件日不变。"
     ],
     "rule": [
-      "Kora is excluded in year one only. From the start of year two, pay 80% for related visits.",
-      "仅在保单首年除外柯拉症。自第二年首日起，相关就诊按 80% 赔付。"
+      "The plan excludes visits related to Kora only in the first year. From the first day of year two, it pays 80% of those visits.",
+      "因柯拉症就诊，只有保单第一年不赔。从第二年第一天起就能报销 80%。"
     ],
     "choices": [
       [
@@ -1625,12 +1625,12 @@ const CASES = [
       "两家诊所，同一地址"
     ],
     "facts": [
-      "The district’s only two contracted clinics share a building. A verified electrical fault closed it from noon. The network desk confirms no alternative at 15:00, when the $200 outside visit took place.",
-      "本区仅有的两家签约诊所同在一栋楼。经核实，大楼中午起因电路故障关闭。15 时网外就诊，费用 $200，定点诊所服务台确认当时没有其他网内选择。"
+      "The only two clinics on Ren’s plan share a building. An electrical fault shut it at noon. The insurer confirms neither could see him at 3 pm and no other clinic on his plan was available. He paid $200 elsewhere.",
+      "徐任保单上仅有的两家签约诊所在同一栋楼。中午大楼因电路故障关闭。保险公司确认，下午 3 点两家都不能接诊，也没有别的签约诊所可选。他在另一家诊所花了 $200。"
     ],
     "rule": [
-      "Outside care pays 60%. With confirmed lack of network access, pay 100% up to $175.",
-      "网外就诊按 60% 报销。经核实当时无法在网内就诊，按 100% 报销，最高 $175。"
+      "At a clinic outside the plan, pay 60%. If you confirm that no clinic on the plan could see the patient at the time, pay 100% up to $175.",
+      "在没签约的诊所看病，报销 60%。如果查实当时没有一家签约诊所能接诊，就全额报销，最高 $175。"
     ],
     "choices": [
       [
@@ -1647,12 +1647,12 @@ const CASES = [
       ]
     ],
     "hint": [
-      "Match the time of care to the closure. Check the exception’s own limit.",
-      "对照就诊和关闭时间，再看例外条款本身的上限。"
+      "Were the clinics open when Ren saw the doctor? Check the limit for that situation.",
+      "徐任看病的时候，签约诊所能接诊吗？再看看这种情况下最多能报多少。"
     ],
     "why": [
-      "Unlike the earlier routine visit with access, both clinics were unavailable at 15:00. The full rate applies, capped at $175.",
-      "此前常规就诊时可以使用网内服务，这次 15 时两家都无法接诊。适用全额报销比例，上限 $175。"
+      "Last time, Ren could have gone to a clinic on his plan. This time both were closed. The plan pays the full cost up to $175.",
+      "上次徐任可以去签约诊所，这次两家都关了。按全额报销的条款，最多赔 $175。"
     ],
     "paid": 175,
     "dates": [
@@ -1666,8 +1666,8 @@ const CASES = [
     ],
     "errors": [
       [
-        "Using 60% overlooks the confirmed loss of access.",
-        "按 60% 算忽略了已核实的网内服务中断。"
+        "At 3 pm there was no clinic on his plan that could see him.",
+        "下午 3 点，没有一家签约诊所能接诊。"
       ],
       [
         "Full reimbursement still stops at this exception’s ceiling.",
@@ -1684,25 +1684,25 @@ const CASES = [
       "急诊条款"
     ],
     "facts": [
-      "A separate $300 admission without prior approval is verified as an emergency. The independent clinical assessment of necessity is outstanding.",
-      "另一次住院花费 $300，未事先获批，已核实为急诊。独立临床复核员尚未出具住院必要性意见。"
+      "Jun went into hospital again. This time it was an emergency, confirmed by the hospital. The bill was $300. He had no advance approval. An independent doctor hasn’t yet checked whether he needed to stay.",
+      "苏俊再次住院，费用 $300。医院确认这次是急诊，他事先没有申请批准。独立复核的医生还没确认他当时是否需要住院。"
     ],
     "rule": [
-      "A certified emergency substitutes for advance approval. A qualified reviewer must establish the need for every admission before payment.",
-      "急诊证明可替代预先授权。每次住院在赔付前均须由有资质的复核员确认必要性。"
+      "In an emergency the patient can go straight to hospital without asking us first. Before paying, we still need an independent doctor to confirm that a hospital stay was necessary.",
+      "急诊可以直接入院，不用事先报批。赔付前仍须由独立复核的医生确认，当时确实需要住院。"
     ],
     "choices": [
       [
-        "Waive approval. Await the necessity review.",
-        "免预先授权，等候必要性复核"
+        "No prior approval. Ask a doctor if he needed to stay.",
+        "不用事先报批，等医生确认是否需要住院"
       ],
       [
-        "Waive both checks. Pay $300 for emergency care.",
-        "急诊免两项审核，赔付 $300"
+        "Skip both checks. Pay $300 for the emergency stay now.",
+        "急诊住院两项都不用查，立即赔付 $300"
       ],
       [
-        "Apply the approval rule. Decline this stay.",
-        "仍须预先授权，拒赔本次住院"
+        "Decline the stay because he didn’t get approval first.",
+        "住院前没有申请批准，拒赔这次住院费"
       ]
     ],
     "hint": [
@@ -1710,8 +1710,8 @@ const CASES = [
       "通常有两项审核。例外条款免除了哪一项？"
     ],
     "why": [
-      "The emergency waives only advance approval. Keep the claim open for the independent review outcome.",
-      "急诊仅免除预先授权。申请保持待审，等待独立复核结果。"
+      "Jun didn’t need permission to go into hospital. His claim stays open until an independent doctor checks whether he needed to stay.",
+      "苏俊急诊入院不用事先报批。先别结案，要等独立复核的医生确认他当时是否需要住院。"
     ],
     "paid": 0,
     "disposition": "pending",
@@ -1726,8 +1726,8 @@ const CASES = [
     ],
     "errors": [
       [
-        "Emergency verification does not replace the outstanding clinical finding.",
-        "急诊核实无法代替尚未出具的临床意见。"
+        "The hospital confirmed an emergency. We still need a doctor to check whether Jun needed to stay.",
+        "医院确认了是急诊。至于当时需不需要住院，还得请医生核实。"
       ],
       [
         "This emergency is exempt from advance approval.",
@@ -1744,8 +1744,8 @@ const CASES = [
       "原始就诊记录"
     ],
     "facts": [
-      "A clinic export fault repeated invoice ID B8 and the timestamp on eight bills. Only this $110 charge has been independently matched to a unique visit. Seven await checks.",
-      "诊所导出错误导致八张账单的发票编号 B8 和时间戳重复。仅这笔 $110 费用已独立核实，对应唯一就诊记录。其余七份仍待核验。"
+      "When the clinic saved eight bills to a file, its software copied the first bill’s number B8 and time onto all eight. An examiner has matched only Lu’s $110 bill to a signed record of her visit. Seven still need checking.",
+      "诊所把八张账单存成文件时，软件把第一张的编号 B8 和时间复制到了每一张上。核查员只核实了范露这张 $110 的账单，跟她的签字就诊记录对得上。另七张还要查。"
     ],
     "rule": [
       "Release each cleared bill in full as verified. Keep other files open until individually checked.",
@@ -1803,12 +1803,12 @@ const CASES = [
       "写给我的明细"
     ],
     "facts": [
-      "Separate inpatient benefit. Itemised bill $600 including a $50 guest fee. Another plan paid $100 towards eligible care. Our policy ledger shows a $50 deductible still due and $340 available.",
-      "独立的住院费用保障。明细账单 $600，内含 $50 陪护费。另一份保单已赔付保障内医疗费用 $100。本保单台账显示尚须扣 $50 免赔额，可用额度 $340。"
+      "Mei’s hospital bill is $600, including a $50 guest fee. Another plan paid $100 towards her care. This policy has a separate $50 deductible for the hospital stay and $340 of cover left.",
+      "乔梅的住院账单是 $600，里面有 $50 陪护费。另一份保险已经报销了 $100 医疗费。这份保单的住院保障另有 $50 免赔额要扣，还剩 $340 额度。"
     ],
     "rule": [
-      "Remove guest charges and other reimbursements. Subtract this policy’s deductible, then pay 80% up to the available balance.",
-      "先剔除陪护费和他保已赔金额，再扣本保单免赔额，按余额的 80% 报销，不超过可用额度。"
+      "Leave out the guest fee and what the other plan paid. Subtract the amount Mei must pay herself (the deductible). Pay 80% of the rest, up to the remaining limit.",
+      "先去掉陪护费和另一份保险赔过的钱，再扣掉乔梅要自己承担的免赔额。剩下的报销 80%，最多不超过剩余额度。"
     ],
     "choices": [
       [
