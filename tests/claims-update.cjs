@@ -22,7 +22,7 @@ for(const l of [0,1]){
   assert.match(c[6].choices[0][l],l?/申诉.*R-6.*签发方/:/R-6.*issuer.*appeal/i)
   assert.ok(c[8].choices.every(t=>t[l].startsWith(l?'更正收件日':'Correct receipt')))
   assert.match(c[20].choices[0][l],l?/专项核查.*八份.*待审/:/Refer.*eight files open/i)
-  assert.match(c[29].choices[0][l],l?/免预先授权.*必要性/:/Waive approval.*necessity/i)
+  assert.match(c[29].choices[0][l],l?/不用事先报批.*医生.*需要住院/:/No prior approval.*doctor.*needed to stay/i)
   assert.match(c[24].hint[l],l?/转诊.*就诊.*6 日.*录入/:/referral.*care.*6 Jan.*Indexing/i)
   assert.doesNotMatch(c[24].hint[l],/upload|上传/i)
   assert.match(c[24].errors[0][l],l?/18 日.*4 日.*6 日/:/18 Jan.*4 Jan.*6 Jan/)

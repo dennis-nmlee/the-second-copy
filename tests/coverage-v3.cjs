@@ -80,6 +80,11 @@ async function audit(engine){
   await p.setViewportSize({width:375,height:667});await p.evaluate(()=>document.documentElement.style.fontSize='100%')
   await click('lang')
  }
+ // Opening the date guide must never stamp a recommendation.
+ await p.locator('main .dateGuide summary').tap()
+ assert.equal(await p.locator('main .dateGuide[open]').count(),1)
+ await p.locator('main .dateGuide summary').press('Enter')
+ assert.deepEqual(await p.evaluate(()=>[run.history.length,document.querySelector('main .dateGuide').open]),[0,false])
  await click('photo',1)
  await check('before')
  await click('close')
@@ -102,7 +107,9 @@ async function audit(engine){
  await check('mixed');await click('close')
  console.log(engine,await finish(32))
  await check('breakdown')
- await p.locator('.math summary').click()
+ // Enter on the calculation should expand it without leaving the review.
+ await p.locator('main .math summary').press('Enter')
+ assert.deepEqual(await p.evaluate(()=>[run.phase,!!document.querySelector('main .math[open]')]),['result',true])
  await click('lang')
  console.log(engine,'formula open after switch',await p.evaluate(()=>document.querySelector('main .math').open))
  await click('lang')
